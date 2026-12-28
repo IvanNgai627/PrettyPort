@@ -222,8 +222,8 @@ footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 
 <script src="catalogue.js"></script>
 <script>
 "use strict";
-/* ============ PrettyPort PP v1.6 — data + pure helpers (testable in Node) ============ */
-var PP_VERSION = "PrettyPort PP v1.6";
+/* ============ PrettyPort PP v1.6.1 — data + pure helpers (testable in Node) ============ */
+var PP_VERSION = "PrettyPort PP v1.6.1";
 var DICT = [
 {n:"Moisturiser",c:"Skincare",step:3,what:"A cream or gel that adds water and seals it into the skin.",use:"Stops skin feeling dry, tight or flaky, and helps makeup sit smoothly instead of clinging to dry patches.",how:"After cleansing (and serum), smooth a pea-to-coin amount over the whole face, morning and night.",result:"Skin feels soft and comfortable; foundation goes on more evenly."},
 {n:"Serum",c:"Skincare",step:2,what:"A thin, concentrated liquid with active ingredients (for example vitamin C or hyaluronic acid). It is the one sometimes mis-heard as “syrup”.",use:"Targets one concern — dullness, dryness, dark spots — with a stronger dose than a cream.",how:"A few drops pressed into clean skin before moisturiser. A little goes a long way.",result:"Over weeks, skin can look brighter or more hydrated, depending on the type."},
@@ -362,17 +362,30 @@ if(typeof BRANDS!=="undefined"){BRANDS.forEach(function(b){
   if(b.logo)PP_KEY_BRAND[b.logo]=b.slug;
   (b.products||[]).forEach(function(p){if(p.img)PP_KEY_BRAND[p.img]=b.slug;});});}
 var PP_CHUNK_STATE={}; /* slug -> "loading" | "done" | "failed" */
+var PP_CHUNK_TRIES={}; /* slug -> load attempts, for retry with cache-bust */
 function brandSlugForKey(k){return PP_KEY_BRAND[k]||"";}
 function ensureBrandPhotos(slug){
   if(!slug||PP_CHUNK_STATE[slug]==="done"||PP_CHUNK_STATE[slug]==="loading")return false;
   if(typeof document==="undefined")return false;
   PP_CHUNK_STATE[slug]="loading";
+  PP_CHUNK_TRIES[slug]=(PP_CHUNK_TRIES[slug]||0)+1;
+  var before=(typeof PP_IMAGES!=="undefined")?Object.keys(PP_IMAGES).length:0;
   var sc=document.createElement("script");
-  sc.src="photos/"+slug+".js";
-  sc.onload=function(){PP_CHUNK_STATE[slug]="done";patchLoadedImages();};
-  sc.onerror=function(){PP_CHUNK_STATE[slug]="failed";};
+  /* Retry attempts cache-bust: a chunk requested before it finished
+     uploading (or a stale cached copy) must not stick as a white box. */
+  sc.src="photos/"+slug+".js"+(PP_CHUNK_TRIES[slug]>1?"?v=1.6.1&r="+PP_CHUNK_TRIES[slug]:"");
+  sc.onload=function(){
+    var after=(typeof PP_IMAGES!=="undefined")?Object.keys(PP_IMAGES).length:0;
+    if(after>before){PP_CHUNK_STATE[slug]="done";patchLoadedImages();}
+    else chunkFailed(slug); /* loaded but added no photos: wrong/stale file */
+  };
+  sc.onerror=function(){chunkFailed(slug);};
   document.head.appendChild(sc);
   return true;}
+function chunkFailed(slug){
+  PP_CHUNK_STATE[slug]="failed";
+  if((PP_CHUNK_TRIES[slug]||0)<3&&typeof setTimeout!=="undefined")
+    setTimeout(function(){ensureBrandPhotos(slug);},1200*(PP_CHUNK_TRIES[slug]||1));}
 function ensurePhotoKey(k){var slug=brandSlugForKey(k);return slug?ensureBrandPhotos(slug):false;}
 function patchLoadedImages(){
   if(typeof document==="undefined"||typeof PP_IMAGES==="undefined")return 0;
@@ -428,9 +441,20 @@ function matchPhotoKey(brand,name){
   if(bestScore<100&&bestScore-secondScore<1)return ""; /* ambiguous — do not guess */
   return imgKey(best.img);}
 function backfillItemPhoto(i){
-  if(!i||i.photo)return i;
+  if(!i)return i;
   i.img=imgKey(i.img);
-  if(!i.img)i.img=matchPhotoKey(i.brand,i.name);
+  /* Repair, not just backfill (v1.6.1): a saved item whose img key is
+     unknown to the current catalogue (stale key from an older version)
+     previously kept that key forever, so its chunk never loaded and the
+     shelf showed a plain white box across reloads. Rematch by brand+name.
+     Example items are ours: always point them at the exact database
+     product so they show the cutout, never an old white-background photo.
+     A user's own uploaded photo is never touched. */
+  if(i.example||!i.img||!PP_KEY_BRAND[i.img]){
+    var m=matchPhotoKey(i.brand,i.name);
+    if(m&&(i.example||!i.photo))i.img=m;
+    else if(m&&!i.img)i.img=m;
+  }
   return i;}
 
 /* ---- Find the exact photo (v1.4): type it -> photo on the shelf ----
@@ -539,7 +563,12 @@ function applyFoundPhoto(item,found){
   if(found.name)item.name=found.name;
   if(found.type)item.type=found.type;
   return item;}
-function itemPhotoSrc(i){if(!i)return "";return i.photo||imgSrc(i.img);}
+function itemPhotoSrc(i){if(!i)return "";
+  /* Examples always show the database cutout (v1.6.1), even if saved state
+     from an older version carries a white-background photo for them. The
+     saved photo itself is left untouched in the data. */
+  if(i.example)return imgSrc(i.img);
+  return i.photo||imgSrc(i.img);}
 function makeDraft(d){d=d||{};
   var photoUrl=(d.photo&&/^https?:\/\//.test(d.photo))?d.photo:"";
   return {brand:String(d.brand||""),type:String(d.type||""),name:String(d.name||""),
@@ -670,7 +699,7 @@ globalThis.PP={PP_VERSION:PP_VERSION,DICT:DICT,BRANDS:BRANDS,normalizeState:norm
  brandCountries:brandCountries,filterBrands:filterBrands,brandDepth:brandDepth,brandTypes:brandTypes,productsFor:productsFor,imgKey:imgKey,imgSrc:imgSrc,matchPhotoKey:matchPhotoKey,backfillItemPhoto:backfillItemPhoto,
  OFFICIAL_SITES:OFFICIAL_SITES,officialSiteFor:officialSiteFor,photoSearchUrls:photoSearchUrls,suggestProducts:suggestProducts,
  validPhotoUrl:validPhotoUrl,obfSearchUrl:obfSearchUrl,parseObfResults:parseObfResults,applyFoundPhoto:applyFoundPhoto,
- itemPhotoSrc:itemPhotoSrc,makeDraft:makeDraft,parseDraft:parseDraft,ensureBrandPhotos:ensureBrandPhotos,ensurePhotoKey:ensurePhotoKey,brandSlugForKey:brandSlugForKey,patchLoadedImages:patchLoadedImages,photoImgTag:photoImgTag,PP_KEY_BRAND:PP_KEY_BRAND,PP_CHUNK_STATE:PP_CHUNK_STATE,PP_IMAGES:(typeof PP_IMAGES!=="undefined"?PP_IMAGES:{})};
+ itemPhotoSrc:itemPhotoSrc,makeDraft:makeDraft,parseDraft:parseDraft,ensureBrandPhotos:ensureBrandPhotos,ensurePhotoKey:ensurePhotoKey,brandSlugForKey:brandSlugForKey,patchLoadedImages:patchLoadedImages,photoImgTag:photoImgTag,PP_KEY_BRAND:PP_KEY_BRAND,PP_CHUNK_STATE:PP_CHUNK_STATE,PP_CHUNK_TRIES:PP_CHUNK_TRIES,chunkFailed:chunkFailed,PP_IMAGES:(typeof PP_IMAGES!=="undefined"?PP_IMAGES:{})};
 /* ============ app (browser only) ============ */
 if(typeof document!=="undefined"&&document.getElementById("view")){
 var LSKEY="prettyport-v1";
@@ -719,9 +748,12 @@ var TYPE_COLORS={"Foundation":"#d9a06b","Lipstick":"#b02a30","Lip Gloss / Tint":
  "Sunscreen / SPF":"#f2c94c","Concealer":"#eac9a4","Powder":"#e8dccb"};
 function itemPhotoHTML(i){
   var src=itemPhotoSrc(i);
-  if(src)return '<img class="ph'+(i.photo?" userphoto":"")+'" src="'+esc(src)+'" alt="" loading="lazy">';
+  if(src)return '<img class="ph'+((i.photo&&!i.example)?" userphoto":"")+'" src="'+esc(src)+'" alt="" loading="lazy">';
   var k=imgKey(i.img);
-  if(k)return photoImgTag(k,"ph","");
+  /* Only known catalogue keys get a loading placeholder; an unknown key
+     would never resolve, so show the honest "?" tile instead of a
+     permanent white box (the key itself is kept in the saved data). */
+  if(k&&PP_KEY_BRAND[k])return photoImgTag(k,"ph","");
   return '<span class="nophoto" aria-hidden="true">?</span>';}
 /* Shelf tiles show ONLY the product standing on the shelf, like real life.
    Name/brand/shade appear when the user taps the product (itemDetail). */

@@ -1,4 +1,4 @@
-# PrettyPort PP v1.6
+# PrettyPort PP v1.6.1
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
