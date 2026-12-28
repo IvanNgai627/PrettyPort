@@ -1,4 +1,4 @@
-# PrettyPort PP v1.8
+# PrettyPort PP v1.8.1
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -42,6 +42,16 @@ Colours · Profile
   code encoding the profile and cosmetic box (including catalogue photo
   references), camera scan (with paste-code fallback), friends, JSON
   export/import backup, and a "Check for updates" button.
+
+**v1.8.1** — stale photo-chunk cache fix. Expanded-brand thumbnails
+  (e.g. MAC) could stay blank because an older service worker served a
+  cached unversioned photos/<brand>.js cache-first (ignoreSearch). Now
+  every chunk URL is versioned with the app version
+  (photos/<brand>.js?v=1.8.1, retries add &r=<attempt>), the service
+  worker matches chunk URLs exactly and purges all older caches on
+  activate (cache prettyport-v1.8.1). No product/photo changes —
+  still 89 brands, 2,649 products. Upload set: index.html,
+  catalogue.js, sw.js, README.md (root files only).
 
 **v1.8** — all-product database, batch 3 (final expansion — every
   remaining "Popular products" brand): +1,066 products (1,583 → 2,649),

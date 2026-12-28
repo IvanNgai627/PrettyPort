@@ -1,11 +1,11 @@
-/* PrettyPort PP v1.8 service worker.
+/* PrettyPort PP v1.8.1 service worker.
    Architecture: catalogue.js is text + logos only (small, network-first so
    new versions/products show up on next open). Product cutout photos live in
    per-brand chunks photos/<brand-slug>.js, loaded lazily by the app only
    when that brand is viewed, then runtime-cached here cache-first so visited
    brands work offline. The whole database can grow to thousands of products
    without the first download growing. */
-var CACHE = "prettyport-v1.8";
+var CACHE = "prettyport-v1.8.1";
 var SHELL = [
   "./",
   "index.html",
@@ -63,9 +63,15 @@ self.addEventListener("fetch", function (e) {
     );
     return;
   }
-  /* Photo chunks + icons/manifest: cache-first runtime cache, then network. */
+  /* Photo chunks: cache-first, but match the FULL versioned URL
+     (photos/mac.js?v=1.8.1). ignoreSearch here was the v1.8 bug: it
+     served a stale unversioned chunk from an old cache, so newly
+     expanded brands showed blank thumbnails. Exact match means a new
+     app version always fetches fresh chunks; activate (above) purges
+     every older cache. Icons/manifest keep ignoreSearch. */
+  var matchOpts = isPhotoChunk(url) ? {} : { ignoreSearch: true };
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+    caches.match(e.request, matchOpts).then(function (hit) {
       if (hit) return hit;
       return fetch(e.request.url, { cache: "no-cache", credentials: "same-origin" }).then(function (res) {
         if (res.ok) {

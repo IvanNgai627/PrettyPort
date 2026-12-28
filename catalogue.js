@@ -1,4 +1,4 @@
-/* PrettyPort PP v1.8 product database — 89 brands, 2649 real products.
+/* PrettyPort PP v1.8.1 product database — 89 brands, 2649 real products.
    Text + brand logos only, so the app opens fast. Product cutout photos
    (transparent, white background removed) live in per-brand chunks
    photos/<brand-slug>.js, loaded lazily when a brand is viewed and then
