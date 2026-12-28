@@ -1,4 +1,4 @@
-# PrettyPort PP v1.7
+# PrettyPort PP v1.8
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -30,10 +30,10 @@ Colours · Profile
   country filter chips, real logo + country flag on each tile, and a
   database-depth label per brand: "Full range" (Canmake 83 — complete
   Hong Kong range; Majolica Majorca 27; Moonshot 12; Louis Vuitton 12 —
-  complete La Beauté makeup line), "Expanded range" (Japan + Korea
-  batch 1, China + France/luxury batch 2, plus Rom&nd 37, Judydoll 36,
-  Maybelline 26), or "Popular products" for the rest. 1,583 products
-  total. Brand → products → detail with the
+  complete La Beauté makeup line; Glossier 32 and Rhode 18 — complete
+  current makeup + hero skincare lines), "Expanded range" (every other
+  brand except Uhue), or "Popular products" (Uhue 5 only — brand ceased
+  operations in 2025). 2,649 products total. Brand → products → detail with the
   cutout product photo on the left and description on the right, plus
   shade names where known.
 - **Colours** — colour board with numbers: foundation undertones
@@ -42,6 +42,32 @@ Colours · Profile
   code encoding the profile and cosmetic box (including catalogue photo
   references), camera scan (with paste-code fallback), friends, JSON
   export/import backup, and a "Check for updates" button.
+
+**v1.8** — all-product database, batch 3 (final expansion — every
+  remaining "Popular products" brand): +1,066 products (1,583 → 2,649),
+  official sources first, every photo a transparent cutout,
+  contact-sheet checked. US prestige: MAC 32, Estée Lauder 32,
+  Clinique 33, Benefit 30, NARS 34, Charlotte Tilbury 34, Pat McGrath
+  Labs 29, Urban Decay 29, Too Faced 29, Tarte 31. US modern/drugstore:
+  Rare Beauty 34, Fenty Beauty 32, Glossier 32 ("Full range"), Milk
+  Makeup 32, Rhode 18 ("Full range" — entire current line), NYX 32,
+  e.l.f. 32, Revlon 32, L'Oréal Paris 32, Maybelline topped up to 34.
+  Europe/Canada: Bourjois 34, Kiko Milano 34, Artdeco 34, Catrice 34,
+  Essence 34, Rimmel 34, Barry M 34, Revolution 31, Lise Watier 34
+  (all official sources). Asia-Pacific: 1028 32, heme 32, Solone 32,
+  Mistine 32, Cathy Doll 32, 4U2 32, Australis 32, Natio 32. All
+  batch-3 brands except Glossier/Rhode are "Expanded range"
+  (comprehensive makeup + hero skincare, not literally every
+  SKU/refill/limited edition — most of these ranges run far past 34
+  SKUs). Uhue (5) is now the only "Popular products" brand, because it
+  ceased operations in 2025. Where official stores were bot-blocked
+  (MAC/Estée Lauder/Clinique/Benefit/Too Faced/Urban Decay/Pat McGrath,
+  NYX/e.l.f./L'Oréal Paris/Maybelline, heme/Mistine/Cathy Doll/4U2/
+  Natio), authorised retailer pack shots (Ulta/Sephora/Cosmed/
+  Eveandboy/YesStyle/Myer) were used and recorded per product in
+  catalogue-src/expand-v18-a.json, expand-v18-b.json, expand-v18-c.json,
+  expand-v18-d.json. Upload set: index.html, catalogue.js, sw.js,
+  README.md + 37 changed photos/*.js chunks.
 
 **v1.7** — all-product database, batch 2 (China + France/luxury):
   +602 products (981 → 1,583), official sources first, every photo a
