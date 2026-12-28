@@ -1,31 +1,16 @@
-/* PrettyPort PP v1.1 service worker — cache-first app shell */
-var CACHE = "prettyport-v1.1.0";
+/* PrettyPort PP v1.2 service worker — precache app shell + packed catalogue.
+   All brand logos and product photos are base64 data URIs inside catalogue.js,
+   so there are no separate image files to cache. */
+var CACHE = "prettyport-v1.2.1";
 var SHELL = [
   "./",
   "index.html",
+  "catalogue.js",
   "manifest.webmanifest",
   "icon.svg",
   "icon-192.png",
   "icon-512.png",
-  "apple-touch-icon.png",
-  "brands/chanel.png",
-  "brands/dior.png",
-  "brands/louis-vuitton.png",
-  "brands/make-up-for-ever.png",
-  "brands/ysl-beauty.png",
-  "brands/lancome.png",
-  "brands/mac.png",
-  "brands/nars.png",
-  "brands/estee-lauder.png",
-  "brands/clinique.png",
-  "brands/shiseido.png",
-  "brands/sk-ii.png",
-  "brands/canmake.png",
-  "brands/romand.png",
-  "brands/etude.png",
-  "brands/3ce.png",
-  "brands/charlotte-tilbury.png",
-  "brands/rare-beauty.png"
+  "apple-touch-icon.png"
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); })
