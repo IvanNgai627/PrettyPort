@@ -189,8 +189,8 @@ footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 
 <script src="catalogue.js"></script>
 <script>
 "use strict";
-/* ============ PrettyPort PP v1.2 — data + pure helpers (testable in Node) ============ */
-var PP_VERSION = "PrettyPort PP v1.2";
+/* ============ PrettyPort PP v1.3 — data + pure helpers (testable in Node) ============ */
+var PP_VERSION = "PrettyPort PP v1.3";
 var DICT = [
 {n:"Moisturiser",c:"Skincare",step:3,what:"A cream or gel that adds water and seals it into the skin.",use:"Stops skin feeling dry, tight or flaky, and helps makeup sit smoothly instead of clinging to dry patches.",how:"After cleansing (and serum), smooth a pea-to-coin amount over the whole face, morning and night.",result:"Skin feels soft and comfortable; foundation goes on more evenly."},
 {n:"Serum",c:"Skincare",step:2,what:"A thin, concentrated liquid with active ingredients (for example vitamin C or hyaluronic acid). It is the one sometimes mis-heard as “syrup”.",use:"Targets one concern — dullness, dryness, dark spots — with a stronger dose than a cream.",how:"A few drops pressed into clean skin before moisturiser. A little goes a long way.",result:"Over weeks, skin can look brighter or more hydrated, depending on the type."},
@@ -315,6 +315,54 @@ function imgSrc(v){if(!v||typeof v!=="string")return "";
   if(v.indexOf("data:")===0||/^https?:\/\//.test(v))return v;
   var k=imgKey(v);
   return (k&&typeof PP_IMAGES!=="undefined"&&PP_IMAGES[k])||"";}
+
+/* Photo backfill (v1.3): items saved by v1.0/v1.1 (including the seed Examples)
+   have no img key, so their shelf tiles showed "Add a photo" placeholders.
+   Match brand + name against the catalogue and fill in the exact product
+   photo key. Never overwrites a user-uploaded photo or an existing img. */
+function normWords(v){return String(v||"").toLowerCase().replace(/&/g," and ")
+  .replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean);}
+function brandKey(v){var words=normWords(String(v||"").replace(/&/g,"")).filter(function(w){
+    return ["beauty","cosmetics","paris","labs","lab"].indexOf(w)<0;});
+  var k=words.join("");
+  if(k==="romnd")k="romand";
+  if(k==="sk2")k="skii";
+  return k;}
+function matchPhotoKey(brand,name){
+  if(typeof BRANDS==="undefined"||!brand||!name)return "";
+  var bk=brandKey(brand);
+  var b=null;
+  for(var i=0;i<BRANDS.length;i++){if(brandKey(BRANDS[i].name)===bk){b=BRANDS[i];break;}}
+  if(!b)return "";
+  var brandWords=normWords(b.name);
+  var words=normWords(name).filter(function(w){return brandWords.indexOf(w)<0;});
+  if(!words.length)words=normWords(name);
+  if(!words.length)return "";
+  var joined=words.join(" ");
+  var best=null,bestScore=0,secondScore=0;
+  b.products.forEach(function(pr){
+    var pw=normWords(pr.name),pj=pw.join(" "),score=0;
+    if(pj===joined)score=100;
+    else{
+      var common=words.filter(function(w){return pw.indexOf(w)>=0;}).length;
+      var shorter=Math.min(words.length,pw.length);
+      var generic=["lipstick","foundation","mascara","blush","powder","serum","cream","tint","gloss","palette","primer","concealer","eyeshadow","eyeliner","moisturiser","moisturizer","cushion","balm","oil","spray","pencil","liner"];
+      if(common===shorter&&(shorter>=2||(words.length===1&&words[0].length>=6&&generic.indexOf(words[0])<0)))
+        score=80+10*(shorter/Math.max(words.length,pw.length));
+      else if(common>=2&&common/shorter>=0.75)
+        score=60+10*(common/shorter);
+    }
+    if(score>bestScore){secondScore=bestScore;bestScore=score;best=pr;}
+    else if(score>secondScore)secondScore=score;
+  });
+  if(!best||bestScore<60)return "";
+  if(bestScore<100&&bestScore-secondScore<1)return ""; /* ambiguous — do not guess */
+  return imgKey(best.img);}
+function backfillItemPhoto(i){
+  if(!i||i.photo)return i;
+  i.img=imgKey(i.img);
+  if(!i.img)i.img=matchPhotoKey(i.brand,i.name);
+  return i;}
 function seedState(){return {profile:null,customBrands:[],customTypes:[],friends:[],
  items:[
   {id:uid(),owner:"main",brand:"Rom&nd",type:"Lip Gloss / Tint",name:"Juicy Lasting Tint",shade:"06 Fig Fig",note:"Example — an everyday lip colour.",photo:"",img:"p:romand-juicy-lasting-tint",example:true},
@@ -333,8 +381,8 @@ function seedState(){return {profile:null,customBrands:[],customTypes:[],friends
     {label:"Lips",brand:"Chanel",text:"Rouge Coco, Rose"},
     {label:"Others",brand:"Rare Beauty",text:"Soft Pinch Blush, Happy"}]}]};}
 function normalizeState(state){
-  (state.items||[]).forEach(function(i){i.owner="main";i.img=imgKey(i.img);});
-  (state.friends||[]).forEach(function(f){(f.items||[]).forEach(function(i){i.owner="main";i.img=imgKey(i.img);});});
+  (state.items||[]).forEach(function(i){i.owner="main";backfillItemPhoto(i);});
+  (state.friends||[]).forEach(function(f){(f.items||[]).forEach(function(i){i.owner="main";backfillItemPhoto(i);});});
   return state;}
 function shelfGroupFor(type){
   var base=["Primer","Colour Corrector","Foundation","BB / CC Cream","Concealer","Powder","Setting Spray","Blush","Bronzer","Highlighter","Contour"];
@@ -386,7 +434,7 @@ function b64urlDecode(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%
 function encodeProfileCode(state){var p=state.profile||{};
   var payload={app:"PrettyPort",v:1,name:p.name||"",username:p.username||"",bio:p.bio||"",
     items:(state.items||[]).filter(function(i){return !i.example;}).map(function(i){
-      return {o:"main",b:i.brand,t:i.type,n:i.name,s:i.shade,g:imgKey(i.img)};})};
+      return {o:"main",b:i.brand,t:i.type,n:i.name,s:i.shade,g:imgKey(i.img)||(i.photo?"":matchPhotoKey(i.brand,i.name))};})};
   return "PP1:"+b64urlEncode(JSON.stringify(payload));}
 function decodeProfileCode(code){code=String(code||"").trim();
   var json;
@@ -396,7 +444,7 @@ function decodeProfileCode(code){code=String(code||"").trim();
   var p=JSON.parse(json);
   if(!p||p.app!=="PrettyPort")throw new Error("That code is not a PrettyPort profile code.");
   return {name:p.name||"",username:p.username||"",bio:p.bio||"",
-    items:(p.items||[]).map(function(i){return{owner:"main",brand:i.b||"",type:i.t||"",name:i.n||"",shade:i.s||"",img:imgKey(i.g)};})};}
+    items:(p.items||[]).map(function(i){return backfillItemPhoto({owner:"main",brand:i.b||"",type:i.t||"",name:i.n||"",shade:i.s||"",img:imgKey(i.g)});})};}
 function serializeBackup(state){return JSON.stringify({app:"PrettyPort",kind:"backup",v:1,state:state},null,2);}
 function parseBackup(text){var data=JSON.parse(text);
   if(!data||data.app!=="PrettyPort"||!data.state)throw new Error("That file is not a PrettyPort backup.");
@@ -416,7 +464,7 @@ globalThis.PP={PP_VERSION:PP_VERSION,DICT:DICT,BRANDS:BRANDS,normalizeState:norm
  allTypeNames:allTypeNames,filterDict:filterDict,filledRows:filledRows,buildShareText:buildShareText,
  encodeProfileCode:encodeProfileCode,decodeProfileCode:decodeProfileCode,serializeBackup:serializeBackup,
  parseBackup:parseBackup,shadesFor:shadesFor,productCount:productCount,colourCount:colourCount,esc:esc,
- brandCountries:brandCountries,filterBrands:filterBrands,imgKey:imgKey,imgSrc:imgSrc,PP_IMAGES:(typeof PP_IMAGES!=="undefined"?PP_IMAGES:{})};
+ brandCountries:brandCountries,filterBrands:filterBrands,imgKey:imgKey,imgSrc:imgSrc,matchPhotoKey:matchPhotoKey,backfillItemPhoto:backfillItemPhoto,PP_IMAGES:(typeof PP_IMAGES!=="undefined"?PP_IMAGES:{})};
 /* ============ app (browser only) ============ */
 if(typeof document!=="undefined"&&document.getElementById("view")){
 var LSKEY="prettyport-v1";
@@ -768,7 +816,7 @@ function renderProfile(){var p=state.profile;
   if(!p){view.innerHTML='<h2>Profile</h2><p class="lead">Create your profile so anyone can scan your QR code and see the makeup in your box. PrettyPort is for girls and boys — anyone who uses makeup. Only your name is required.</p>'+
     profileFormHTML({},true)+
     '<div style="margin-top:20px"><button class="btn pink block" onclick="PPapp.createProfile()">Create profile</button></div>'+
-    scanSectionHTML()+friendsHTML()+backupHTML()+versionFooter();
+    scanSectionHTML()+friendsHTML()+backupHTML()+updateHTML()+versionFooter();
     bindProfilePhoto();return;}
   var myItems=state.items.filter(function(i){return !i.example;});
   view.innerHTML='<h2>Profile</h2>'+
@@ -786,8 +834,18 @@ function renderProfile(){var p=state.profile;
   '<h3>My cosmetic box ('+myItems.length+')</h3>'+
   (myItems.length?myItems.map(function(i){return '<div class="prodrow" style="cursor:default">'+((i.photo||imgSrc(i.img))?'<img class="thumb" src="'+esc(i.photo||imgSrc(i.img))+'" alt="" loading="lazy">':'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+' · '+esc(shelfGroupFor(i.type))+' shelf'+'</div></span></div>';}).join("")
     :'<div class="empty">Your box is empty. Add items on the Box page and they will appear in your QR code.</div>')+
-  scanSectionHTML()+friendsHTML()+backupHTML()+versionFooter();
+  scanSectionHTML()+friendsHTML()+backupHTML()+updateHTML()+versionFooter();
   drawQR();}
+function updateHTML(){return '<h3>App updates</h3><p class="smallprint">PrettyPort checks for a new version by itself when you open it. If a friend says there is an update and you cannot see it yet, tap this button — it fetches the newest version and restarts the app. Your box, posts and profile stay saved on this phone.</p>'+
+ '<button class="btn ghost block" onclick="PPapp.checkUpdates()">Check for updates</button>';}
+function checkUpdates(){save();toast("Checking for updates…");
+  if(!("serviceWorker" in navigator)){location.reload();return;}
+  navigator.serviceWorker.getRegistration().then(function(reg){
+    if(!reg){location.reload();return;}
+    return reg.update().then(function(){
+      if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
+      setTimeout(function(){location.reload();},700);});
+  }).catch(function(){location.reload();});}
 function versionFooter(){return '<footer class="ver">'+PP_VERSION+'<br>'+
   'Account and data live on this phone only. Cloud accounts and sync across phones (like Certport) are phase two — '+
   'use Export backup below before changing phone.</footer>';}
@@ -919,10 +977,19 @@ window.PPapp={go:go,closeSheet:closeSheet,addItemForm:addItemForm,saveItem:saveI
  colourDetail:colourDetail,composeForm:composeForm,addOthersRow:addOthersRow,savePost:savePost,
  deletePost:deletePost,sharePost:sharePost,copyShare:copyShare,createProfile:createProfile,
  editProfile:editProfile,saveProfile:saveProfile,copyCode:copyCode,startScan:startScan,pasteScan:pasteScan,
- saveFriend:saveFriend,viewFriend:viewFriend,deleteFriend:deleteFriend,exportBackup:exportBackup,importClick:importClick};
+ saveFriend:saveFriend,viewFriend:viewFriend,deleteFriend:deleteFriend,exportBackup:exportBackup,importClick:importClick,checkUpdates:checkUpdates};
 renderTabs();render();
-if("serviceWorker" in navigator){window.addEventListener("load",function(){
-  navigator.serviceWorker.register("sw.js").catch(function(){});});}
+if("serviceWorker" in navigator){
+  var hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){
+    if(!hadController)return; /* first install — no reload needed */
+    try{if(sessionStorage.getItem("pp-reloaded"))return;
+      sessionStorage.setItem("pp-reloaded","1");}catch(e){}
+    location.reload();});
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("sw.js").then(function(reg){
+      reg.update().catch(function(){});
+    }).catch(function(){});});}
 }
 </script>
 </body>

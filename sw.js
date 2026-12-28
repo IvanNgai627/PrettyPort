@@ -1,7 +1,11 @@
-/* PrettyPort PP v1.2 service worker — precache app shell + packed catalogue.
-   All brand logos and product photos are base64 data URIs inside catalogue.js,
-   so there are no separate image files to cache. */
-var CACHE = "prettyport-v1.2.1";
+/* PrettyPort PP v1.3 service worker.
+   Reliable updating: the app page (index.html) and catalogue.js are
+   network-first, so a new version shows up on the next open instead of
+   being stuck behind the cache; the cached copy is the offline fallback.
+   Icons/manifest stay cache-first. All brand logos and product photos are
+   base64 data URIs inside catalogue.js, so there are no separate image
+   files to cache. */
+var CACHE = "prettyport-v1.3.0";
 var SHELL = [
   "./",
   "index.html",
@@ -13,8 +17,13 @@ var SHELL = [
   "apple-touch-icon.png"
 ];
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); })
-    .then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+      return Promise.all(SHELL.map(function (path) {
+        return fetch(path, { cache: "no-cache" }).then(function (res) {
+          if (res.ok) return c.put(path, res);
+        }).catch(function () {});
+      }));
+    }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
@@ -22,12 +31,22 @@ self.addEventListener("activate", function (e) {
       .map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
+self.addEventListener("message", function (e) {
+  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
+});
+function isAppFile(url) {
+  return url.pathname.endsWith("/") ||
+    url.pathname.endsWith("/index.html") ||
+    url.pathname.endsWith("/catalogue.js");
+}
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
-  e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
-      if (hit) return hit;
-      return fetch(e.request).then(function (res) {
+  var url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return; /* CDN etc: browser default */
+  if (e.request.mode === "navigate" || isAppFile(url)) {
+    /* Network-first: always try for the newest app, fall back to cache offline. */
+    e.respondWith(
+      fetch(e.request.url, { cache: "no-cache", credentials: "same-origin" }).then(function (res) {
         if (res.ok) {
           var copy = res.clone();
           caches.open(CACHE).then(function (c) { return c.put(e.request, copy); })
@@ -35,8 +54,24 @@ self.addEventListener("fetch", function (e) {
         }
         return res;
       }).catch(function () {
-        if (e.request.mode === "navigate") return caches.match("index.html");
-        return Response.error();
+        return caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+          return hit || caches.match("index.html");
+        });
+      })
+    );
+    return;
+  }
+  /* Everything else (icons, manifest): cache-first, then network. */
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+      if (hit) return hit;
+      return fetch(e.request.url, { cache: "no-cache", credentials: "same-origin" }).then(function (res) {
+        if (res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { return c.put(e.request, copy); })
+            .catch(function () {});
+        }
+        return res;
       });
     })
   );

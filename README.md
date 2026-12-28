@@ -1,4 +1,4 @@
-# PrettyPort PP v1.2
+# PrettyPort PP v1.3
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -29,8 +29,15 @@ Colours · Profile
   (Cold/Warm/Neutral/Olive × depth 1–6), lip, blush and eyeshadow colours.
 - **Profile** — local profile (only name required), QR code + copyable text
   code encoding the profile and cosmetic box (including catalogue photo
-  references), camera scan (with paste-code fallback), friends, and JSON
-  export/import backup.
+  references), camera scan (with paste-code fallback), friends, JSON
+  export/import backup, and a "Check for updates" button.
+
+**v1.3** — items saved by older versions (including the seed Examples) that
+  had no photo reference now get their exact catalogue product photo back
+  automatically (matched by brand + name; your own uploaded photos are never
+  overwritten). Updating is reliable: the app page and catalogue are
+  network-first with an offline cache fallback, the app checks for a new
+  version on open, and Profile has a "Check for updates" button.
 
 ## Brand logos and product photos
 
