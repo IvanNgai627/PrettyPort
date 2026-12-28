@@ -1,4 +1,4 @@
-# PrettyPort PP v1.4
+# PrettyPort PP v1.5
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -8,36 +8,59 @@ icon is a placeholder "PP" monogram. Full English.
 **Pages** (bottom tab bar): Box · Dictionary · Feed (centre) · Brands ·
 Colours · Profile
 
-- **Box** — your vanity organiser with clear shelves (Base & cheeks · Eyes ·
-  Lips · Skincare · Other) and drawers. Everything you own stands on its
-  shelf with its real product photo (exact packaging, never cropped or
-  stretched). Add from the catalogue to carry the exact photo over, or add
-  manually with your own photo; no photo shows a clean brand-logo
-  placeholder, never a cartoon. Typing a brand + product name in the
-  add-item form offers live catalogue matches with their exact photo;
-  for products not in the catalogue, "Find photo" searches the Open
-  Beauty Facts product database live, links to the brand's official
-  site first (then web photo search) in a new tab without losing the
-  half-filled form (saved as a draft), and accepts a pasted photo link
-  from the official site. Existing placeholder items get the same
-  "Find photo" flow from their detail page.
+- **Box** — your vanity organiser with clear shelves (Base & cheeks ·
+  Eyes · Lips · Skincare · Other) and drawers. Products stand on the
+  shelf like real life: transparent cutout photos (no white background,
+  no tile, soft shadow, baseline aligned) and NO name underneath —
+  tap a product to see its name, brand and shade. Adding is a database
+  selection, never a web search: Brand (searchable, logo + flag) →
+  Type (only types that brand really has in our database, with counts)
+  → Product (every product of that brand + type, cutout photos) →
+  Shade → shelf. "Can't find it? Add manually" is a small fallback with
+  optional own photo. Existing items without a photo get the same
+  database picker from their detail page.
 - **Dictionary** — 24 makeup types in plain words: what it is, what it's for,
   how to use it, and the result. Search + category filter.
 - **Feed** — Instagram-like posts of everyday makeup looks. Default optional
   rows (Foundation / Eyeliner / Lips / Others), unlimited extra Others rows,
   brand picker per row (all 89 brands), and a "Share brands used" button.
-- **Brands** — 89 brands from 12 countries (United States 17, Japan 14, South Korea 13, France 12, China 12, Italy 4, United Kingdom 4, Taiwan 3, Thailand 3, Germany 3, Australia 2, Canada 2),
-  search + country filter chips, real logo + country flag on each tile.
-  Brand → real named products → product detail with the real product photo
-  on the left (exact packaging and printed text) and description on the
-  right, plus popular shade names. Original 18 brands carry 5 products each;
-  newer brands carry 2 each (Canmake carries 7) — 234 products total.
+- **Brands** — 89 brands from 12 countries (United States 17, Japan 14,
+  South Korea 13, France 12, China 12, Italy 4, United Kingdom 4,
+  Taiwan 3, Thailand 3, Germany 3, Australia 2, Canada 2), search +
+  country filter chips, real logo + country flag on each tile, and a
+  database-depth label per brand: "Full range" (Canmake — its complete
+  Hong Kong range, 83 products from canmake.com.hk), "Expanded range"
+  (Rom&nd 25, Judydoll 26, Maybelline 26), or "Popular products" for
+  the rest. 378 products total. Brand → products → detail with the
+  cutout product photo on the left and description on the right, plus
+  shade names where known.
 - **Colours** — colour board with numbers: foundation undertones
   (Cold/Warm/Neutral/Olive × depth 1–6), lip, blush and eyeshadow colours.
 - **Profile** — local profile (only name required), QR code + copyable text
   code encoding the profile and cosmetic box (including catalogue photo
   references), camera scan (with paste-code fallback), friends, JSON
   export/import backup, and a "Check for updates" button.
+
+**v1.5** — products look like they are really on your shelf, and nobody
+  has to search the web themselves. (1) Every catalogue product photo is
+  now a transparent cutout: white/light background removed with
+  edge-connected flood fill (so white tubes and clear compacts are not
+  eaten), trimmed to the product, standing directly on the glass shelf
+  with a soft shadow and no name underneath — tap to see the name.
+  A handful of lifestyle-background shots (e.g. Pink Bear blush palette,
+  Canmake hair mist) keep their backdrop where a clean cutout was not
+  possible. (2) Add-to-box is a database selection: Brand → Type (only
+  types that brand really has, with counts) → Product → Shade. The
+  database grew from 234 to 378 products: Canmake full Hong Kong range
+  (83 products, list/prices from official canmake.com.hk, photos from
+  official Canmake USA / official distributor; refills and limited
+  packaging duplicates excluded), Rom&nd expanded to 25, Judydoll to
+  26, Maybelline to 26 (official stores; Maybelline shades not listed).
+  Per-product sources: catalogue-src/canmake-full.json,
+  expand-romand.json, expand-judydoll.json, expand-maybelline.json.
+  catalogue.js is ~6.0 MB (~4.4 MB gzipped) with 378 cutouts + 89 logos
+  packed as data URIs; first load downloads it once, then it is cached
+  for offline use.
 
 **v1.4** — type it and the exact photo stands on your shelf, even with
   no photo to upload: live catalogue suggestions while typing, a live

@@ -1,11 +1,11 @@
-/* PrettyPort PP v1.4 service worker.
+/* PrettyPort PP v1.5 service worker.
    Reliable updating: the app page (index.html) and catalogue.js are
    network-first, so a new version shows up on the next open instead of
    being stuck behind the cache; the cached copy is the offline fallback.
    Icons/manifest stay cache-first. All brand logos and product photos are
    base64 data URIs inside catalogue.js, so there are no separate image
    files to cache. */
-var CACHE = "prettyport-v1.4.0";
+var CACHE = "prettyport-v1.5.0";
 var SHELL = [
   "./",
   "index.html",
