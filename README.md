@@ -1,4 +1,4 @@
-# PrettyPort PP v1.8.1
+# PrettyPort PP v1.9
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -38,10 +38,46 @@ Colours · Profile
   shade names where known.
 - **Colours** — colour board with numbers: foundation undertones
   (Cold/Warm/Neutral/Olive × depth 1–6), lip, blush and eyeshadow colours.
-- **Profile** — local profile (only name required), QR code + copyable text
-  code encoding the profile and cosmetic box (including catalogue photo
-  references), camera scan (with paste-code fallback), friends, JSON
-  export/import backup, and a "Check for updates" button.
+- **Profile** — a shareable, decoratable profile card (only name required;
+  optional username, title, bio and photo hide cleanly when blank) with
+  avatar, product/brand/shelf stats, a mini shelf of your top products and
+  the QR code on the card. Decorate it: 10 background themes (pearl, blush,
+  lavender, mint, sky, peach, butter, sunset, rosewood, black luxe), ribbon
+  choices (none, bow, ribbon banner, lace edge, sparkle), frame styles and
+  accent colours, with live preview. Download or share the card as an image.
+  The design travels inside the QR/text code (tiny theme/ribbon/frame/accent
+  ids), so a friend who scans sees your card exactly as decorated; scanned
+  friends and saved friends show their decorated card too. Camera scan (with
+  paste-code fallback), friends, JSON export/import backup (design and
+  appearance included), and a "Check for updates" button.
+- **Settings** (gear, top-right) — appearance: Light (classic white) / Dark /
+  follow System, plus six app-background tints (white, blush, cream,
+  lavender, mint, sky; deep versions in dark mode). Dark mode covers every
+  page — vanity shelves become deep glass, product cutouts keep popping with
+  no white boxes, brand logos sit on soft light chips so dark lettering stays
+  readable, and the QR code stays on white so it always scans. The choice
+  persists on the phone (and in backups); default is light. Settings also
+  houses Check for updates and export/import.
+
+**v1.9** — profile card + settings/dark mode. The profile is now a
+  shareable card in the Certport QR-card spirit: avatar/initial, name,
+  optional username/title/bio (blank fields hide), member-since for new
+  profiles, products/brands/shelves stats, a mini shelf of top product
+  cutouts, and the QR code on the card itself. Decorate editor with live
+  preview: 10 background themes, ribbon (none/bow/banner/lace/sparkle),
+  frame (none/fine/double/stitched/gold) and accent colour; design saved in
+  profile.decor, included in export/import, and packed into the QR payload
+  as a compact 4-id array so scanning friends see the decorated card
+  (old codes without it decode with the default design). Download/share the
+  card as a 1080×1350 canvas image including decorations, mini shelf and QR.
+  Plus a top-right gear opening Settings: Light / Dark / System appearance
+  and six app-background tints, persisted (localStorage + backup), default
+  light; dark mode restyles every page (deep-glass shelves, dark product
+  panels, readable logos, white QR) with a pre-paint script so there is no
+  flash. Settings also houses Check for updates and export/import; the
+  Profile-page paths still work. No product changes — still 89 brands,
+  2,649 products. Upload set: index.html, catalogue.js, sw.js, README.md
+  (root files only).
 
 **v1.8.1** — stale photo-chunk cache fix. Expanded-brand thumbnails
   (e.g. MAC) could stay blank because an older service worker served a

@@ -13,13 +13,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="PrettyPort">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>try{var _ppa=JSON.parse(localStorage.getItem("prettyport-appearance")||"{}");
+var _ppm=["light","dark","system"].indexOf(_ppa.mode)>=0?_ppa.mode:"light";
+var _ppd=_ppm==="dark"||(_ppm==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+document.documentElement.dataset.theme=_ppd?"dark":"light";
+document.documentElement.dataset.bg=["white","blush","cream","lavender","mint","sky"].indexOf(_ppa.bg)>=0?_ppa.bg:"white";
+}catch(e){document.documentElement.dataset.theme="light";document.documentElement.dataset.bg="white";}</script>
 <style>
-:root{--ink:#111;--muted:#6b6b6b;--line:#e7e7e7;--soft:#f6f6f6;--pink:#e75480;--pinksoft:#fdf0f4;--radius:16px}
+:root{--ink:#111;--muted:#6b6b6b;--line:#e7e7e7;--soft:#f6f6f6;--pink:#e75480;--pinksoft:#fdf0f4;--radius:16px;--bg:#ffffff;--surface:#ffffff;--field:#ffffff;--bar:rgba(255,255,255,.96);--chipborder:#d8d8d8;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
-header.top{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+header.top{position:sticky;top:0;background:var(--bar);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
 header.top .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px}
 .logo{width:38px;height:38px;border:2px solid var(--ink);border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:-.5px;flex:none}
 .logo i{color:var(--pink);font-style:normal}
@@ -30,19 +36,19 @@ h3{font-size:16px;margin:20px 0 8px}
 p.lead{color:var(--muted);font-size:14px;line-height:1.5;margin:4px 0 14px}
 button{font:inherit;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:14.5px}
-.btn.ghost{background:#fff;color:var(--ink);border-color:#cfcfcf}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:#cfcfcf}
 .btn.pink{background:var(--pink);border-color:var(--pink)}
 .btn.small{min-height:40px;padding:7px 14px;font-size:13.5px}
 .btn.block{width:100%}
-.btn.danger{background:#fff;color:#c0392b;border-color:#e5b4ae}
+.btn.danger{background:var(--surface);color:#c0392b;border-color:#e5b4ae}
 .btn:active{opacity:.75}
 .rowflex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;background:#fff}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;background:var(--surface)}
 .smallprint{color:var(--muted);font-size:12.5px;line-height:1.55}
 .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;background:var(--pinksoft);color:var(--pink);border:1px solid #f6cfdd;border-radius:999px;padding:2px 8px;vertical-align:middle}
 .pill.grey{background:var(--soft);color:var(--muted);border-color:var(--line)}
 /* bottom tab bar */
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bar);border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs .inner{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
 nav.tabs button{background:none;border:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9a9a9a;font-size:10.5px;font-weight:600;padding:6px 0 4px}
 nav.tabs button svg{width:23px;height:23px}
@@ -86,14 +92,14 @@ img[data-imgkey]{transition:opacity .25s}
 /* forms */
 label.f{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
 label.f .opt{color:var(--muted);font-weight:500}
-input[type=text],input[type=search],textarea,select{width:100%;min-height:46px;border:1px solid #d8d8d8;border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input[type=text],input[type=search],textarea,select{width:100%;min-height:46px;border:1px solid var(--chipborder);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;background:var(--field);color:var(--ink)}
 textarea{min-height:74px;resize:vertical}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
 .seg{display:flex;gap:8px}
-.seg button{flex:1;min-height:46px;border-radius:12px;border:1px solid #d8d8d8;background:#fff;font-weight:600;font-size:14.5px}
+.seg button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--chipborder);background:var(--surface);color:var(--ink);font-weight:600;font-size:14.5px}
 .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #d8d8d8;background:#fff;font-size:13.5px;font-weight:600}
+.chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--chipborder);background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:600}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .photoprev{max-width:160px;max-height:160px;border-radius:12px;display:none;margin-top:8px;border:1px solid var(--line)}
 .filebtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1px dashed #bbb;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;background:var(--soft)}
@@ -101,7 +107,7 @@ input[type=file].hidden{position:absolute;opacity:0;width:1px;height:1px;overflo
 /* sheet */
 .sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}
 .sheetbg.open{display:block}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92dvh;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92dvh;overflow-y:auto;background:var(--surface);border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
 .sheet h3{margin-top:2px;font-size:18px}
 .sheet .x{float:right;border:0;background:var(--soft);width:40px;height:40px;border-radius:50%;font-size:17px}
 /* dictionary */
@@ -114,18 +120,18 @@ input[type=file].hidden{position:absolute;opacity:0;width:1px;height:1px;overflo
 .dictitem .ln{margin:3px 0}
 /* brands */
 .brandgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
-.brandtile{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 6px 12px;text-align:center;min-height:128px;width:100%}
+.brandtile{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:14px 6px 12px;text-align:center;min-height:128px;width:100%}
 .mono{width:52px;height:52px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px;position:relative}
-.mono .flag{position:absolute;right:-7px;bottom:-4px;font-size:17px;background:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.mono .flag{position:absolute;right:-7px;bottom:-4px;font-size:17px;background:var(--surface);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
 .logowrap{position:relative;display:flex;align-items:center;justify-content:center;height:66px;margin:0 auto 8px;max-width:100%}
 .logowrap img.logoimg{max-width:100%;max-height:66px;width:auto;height:auto;object-fit:contain;border-radius:8px}
 .logowrap .mono{display:none;margin:0}
-.logowrap .flag{position:absolute;right:-2px;bottom:-6px;font-size:16px;background:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);z-index:2}
+.logowrap .flag{position:absolute;right:-2px;bottom:-6px;font-size:16px;background:var(--surface);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);z-index:2}
 .logowrap.small{height:52px;margin:0;min-width:92px}
 .logowrap.small img.logoimg{max-height:52px}
 .brandtile .bn{font-weight:700;font-size:13.5px;line-height:1.3}
 .brandtile .bc{color:var(--muted);font-size:11.5px;margin-top:2px}
-.prodrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:13px 2px;min-height:56px}
+.prodrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:13px 2px;min-height:56px}
 .prodrow .dot{width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px}
 .prodrow img.thumb{width:52px;height:62px;object-fit:contain;background:linear-gradient(180deg,#fbf7f8,#f3ecee);border:0;border-radius:10px;flex:none;filter:drop-shadow(0 3px 3px rgba(55,75,85,.25))}
 .prodrow .pt{font-weight:600;font-size:15px}
@@ -142,7 +148,7 @@ input[type=file].hidden{position:absolute;opacity:0;width:1px;height:1px;overflo
 .proddesc h3{margin:0 0 4px;font-size:17px}
 .proddesc .ln{margin:5px 0}
 .shades{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.shade{min-height:42px;display:inline-flex;align-items:center;gap:7px;border:1px solid #d8d8d8;background:#fff;border-radius:999px;padding:6px 12px 6px 7px;font-size:13px;font-weight:600}
+.shade{min-height:42px;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--chipborder);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px 6px 7px;font-size:13px;font-weight:600}
 .shade .sw{width:24px;height:24px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex:none}
 .shade.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 /* colours */
@@ -153,7 +159,7 @@ input[type=file].hidden{position:absolute;opacity:0;width:1px;height:1px;overflo
 /* feed */
 .post{border-bottom:1px solid var(--line);padding:16px 0}
 .posthead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.avatar{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;overflow:hidden}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .posthead .who{font-weight:700;font-size:15px}
 .posthead .when{color:var(--muted);font-size:12px}
@@ -170,13 +176,13 @@ input[type=file].hidden{position:absolute;opacity:0;width:1px;height:1px;overflo
 .qrbox img,.qrbox canvas{max-width:230px;width:230px;height:auto}
 textarea.code{font-size:11px;min-height:64px;word-break:break-all}
 video.scan{width:100%;border-radius:16px;background:#000;display:none}
-.friendrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:12px 2px;min-height:60px}
+.friendrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px 2px;min-height:60px}
 .kv{font-size:14.5px;line-height:1.65}
 .kv b{display:inline-block;min-width:96px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;z-index:60;display:none;max-width:92vw;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .suggest{margin:8px 0}
 .suggest .sglabel{font-size:12.5px;color:var(--muted);font-weight:700;margin:6px 0}
-.cand{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin:7px 0;min-height:64px}
+.cand{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin:7px 0;min-height:64px}
 .cand img{width:46px;height:56px;object-fit:contain;background:linear-gradient(180deg,#fbf7f8,#f3ecee);border:0;border-radius:9px;flex:none}
 .cand .ct{font-weight:650;font-size:14.5px;line-height:1.3}
 .cand .cs{color:var(--muted);font-size:12.5px;line-height:1.35}
@@ -193,20 +199,139 @@ a.btn{text-decoration:none}
 .picksteps span.on{background:var(--ink);color:#fff}
 .picksteps span.done{background:var(--pinksoft);color:var(--pink)}
 .brandlist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.pickbrand{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px;min-height:64px;width:100%}
+.pickbrand{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:10px;min-height:64px;width:100%}
 .pickbrand img{width:54px;height:38px;object-fit:contain;flex:none}
 .pickbrand .pb{font-weight:700;font-size:14px;line-height:1.25}
 .pickbrand .pd{color:var(--muted);font-size:11.5px;line-height:1.3}
 .typegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.picktype{border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 12px;text-align:left;min-height:64px;width:100%}
+.picktype{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 12px;text-align:left;min-height:64px;width:100%}
 .picktype b{font-size:15px}.picktype span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .prodgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;margin:14px 0}
-.pickprod{background:none;border:0;padding:6px 2px;text-align:center;width:100%;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:150px}
+.pickprod{background:none;border:0;color:var(--ink);padding:6px 2px;text-align:center;width:100%;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:150px}
 .pickprod img{max-width:86px;height:104px;width:auto;object-fit:contain;filter:drop-shadow(0 7px 5px rgba(55,75,85,.35))}
 .pickprod .pn{font-size:11.5px;font-weight:650;line-height:1.3;margin-top:7px}
 .pickprod .pt2{font-size:10.5px;color:var(--muted)}
 .pickprod:active{background:var(--pinksoft)}
 .depthlabel{font-size:11px;font-weight:700;color:var(--pink)}
+
+/* profile card (v1.9): shareable, decoratable, QR on the card */
+.pcard{position:relative;border-radius:26px;padding:20px 18px 16px;margin:14px 0;overflow:hidden;
+ box-shadow:0 16px 36px rgba(70,40,60,.20);isolation:isolate}
+.pcard::after{content:"";position:absolute;inset:9px;border-radius:20px;pointer-events:none;z-index:4}
+.pcard.pc-frame-thin::after{border:1.5px solid var(--pc-accent)}
+.pcard.pc-frame-double::after{border:5px double var(--pc-accent)}
+.pcard.pc-frame-dashed::after{border:2px dashed var(--pc-accent)}
+.pcard.pc-frame-gold::after{border:2.5px solid #c9a227;box-shadow:inset 0 0 0 1px rgba(201,162,39,.45)}
+.pc-lace{position:absolute;left:0;right:0;height:16px;z-index:2;pointer-events:none;opacity:.95;
+ background-image:radial-gradient(circle at 9px 0,rgba(255,255,255,.95) 8px,transparent 9px);
+ background-size:18px 16px;background-repeat:repeat-x}
+.pc-lace.top{top:0}.pc-lace.bottom{bottom:0;transform:scaleY(-1)}
+.pc-banner{position:absolute;top:26px;right:-52px;transform:rotate(38deg);z-index:5;background:var(--pc-accent);
+ color:#fff;font-size:11px;font-weight:800;letter-spacing:1.6px;padding:7px 56px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.pc-bow{position:absolute;top:12px;right:14px;width:64px;height:44px;z-index:5;filter:drop-shadow(0 4px 5px rgba(70,40,60,.30))}
+.pc-spark{position:absolute;z-index:1;color:var(--pc-accent);pointer-events:none;line-height:1}
+.pc-top{position:relative;z-index:3;display:flex;align-items:center;gap:9px}
+.pc-logo{width:34px;height:34px;border:2px solid currentColor;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;letter-spacing:-.5px;flex:none;background:rgba(255,255,255,.35)}
+.pc-logo i{color:var(--pc-accent);font-style:normal}
+.pc-brand{font-weight:800;font-size:15.5px;letter-spacing:-.2px}
+.pc-since{margin-left:auto;font-size:11.5px;color:var(--pc-muted);font-weight:650;text-align:right}
+.pc-main{position:relative;z-index:3;display:flex;gap:14px;align-items:center;margin-top:18px}
+.pc-avatar{width:76px;height:76px;border-radius:50%;background:var(--pc-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:32px;flex:none;overflow:hidden;border:3px solid rgba(255,255,255,.75);box-shadow:0 6px 14px rgba(70,40,60,.25)}
+.pc-avatar img{width:100%;height:100%;object-fit:cover}
+.pc-name{font-weight:850;font-size:25px;letter-spacing:-.4px;line-height:1.12;word-break:break-word}
+.pc-user{color:var(--pc-muted);font-size:13.5px;font-weight:650;margin-top:2px}
+.pc-title{display:inline-block;margin-top:7px;background:var(--pc-soft);color:var(--pc-accent);border:1px solid var(--pc-accent);
+ border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.3px}
+.pc-bio{position:relative;z-index:3;font-size:14px;line-height:1.55;margin:13px 2px 0}
+.pc-stats{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+.pc-stat{background:var(--pc-soft);border-radius:15px;padding:10px 6px 8px;text-align:center}
+.pc-stat b{display:block;font-size:21px;letter-spacing:-.4px;line-height:1.1}
+.pc-stat span{font-size:10.5px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:var(--pc-muted)}
+.pc-bottom{position:relative;z-index:3;display:flex;gap:14px;align-items:flex-end;margin-top:16px}
+.pc-shelf{flex:1;min-width:0}
+.pc-shelflabel{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--pc-muted);margin:0 2px 4px}
+.pc-shelfrow{display:flex;align-items:flex-end;gap:4px;min-height:82px;padding:0 2px}
+.pc-shelfrow img{height:80px;max-width:19%;width:auto;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(55,45,60,.35))}
+.pc-shelfrow img.userphoto{width:56px;object-fit:cover;border-radius:9px}
+.pc-plank{height:8px;border-radius:4px;background:linear-gradient(180deg,#ffffff,#cfdde2 55%,#aec4cc);box-shadow:0 4px 7px rgba(70,90,100,.30),inset 0 1px 0 #fff}
+.pc-shelfempty{color:var(--pc-muted);font-size:12.5px;line-height:1.45;padding:18px 4px 10px}
+.pc-qr{flex:none;background:#fff;border-radius:16px;padding:9px;text-align:center;box-shadow:0 8px 18px rgba(70,40,60,.20)}
+.pc-qr img,.pc-qr canvas{width:104px!important;height:104px!important;display:block}
+.pc-qr .empty{padding:22px 4px;font-size:11.5px;width:104px}
+.pc-qrcap{color:#555;font-size:10px;font-weight:750;letter-spacing:.4px;margin-top:6px}
+.pc-foot{position:relative;z-index:3;display:flex;justify-content:space-between;gap:10px;margin-top:13px;font-size:11px;color:var(--pc-muted);font-weight:650}
+.decorgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:9px 0 4px}
+.decorgrid.wide{grid-template-columns:repeat(3,1fr)}
+.decoropt{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:7px 4px 6px;text-align:center;font-size:11px;font-weight:700;line-height:1.25;min-height:58px;width:100%}
+.decoropt.on{border-color:var(--pink);box-shadow:0 0 0 1.5px var(--pink)}
+.decoropt .sw{display:block;height:28px;border-radius:9px;margin-bottom:5px;border:1px solid rgba(0,0,0,.10)}
+.decoropt .dot{display:block;width:26px;height:26px;border-radius:50%;margin:1px auto 5px;border:1px solid rgba(0,0,0,.12)}
+.decorlabel{font-size:13px;font-weight:800;margin:16px 0 2px}
+
+/* appearance: background tints + dark mode (v1.9) */
+html[data-bg="blush"]{--bg:#fff7f9}html[data-bg="cream"]{--bg:#fffaf1}
+html[data-bg="lavender"]{--bg:#f8f6ff}html[data-bg="mint"]{--bg:#f3fbf6}
+html[data-bg="sky"]{--bg:#f3f9ff}
+.gearbtn{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+ background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.gearbtn svg{width:22px;height:22px}
+.gearbtn:active{opacity:.7}
+html[data-theme="dark"]{--ink:#f3f0f3;--muted:#a79da6;--line:#2d2a31;--soft:#201e24;
+ --pink:#f27ba4;--pinksoft:#2e1f29;--surface:#17161b;--field:#201e24;
+ --bar:rgba(15,14,18,.96);--chipborder:#3b3844;color-scheme:dark}
+html[data-theme="dark"][data-bg="white"]{--bg:#100f13}
+html[data-theme="dark"][data-bg="blush"]{--bg:#171016}
+html[data-theme="dark"][data-bg="cream"]{--bg:#171310}
+html[data-theme="dark"][data-bg="lavender"]{--bg:#131019}
+html[data-theme="dark"][data-bg="mint"]{--bg:#0f1713}
+html[data-theme="dark"][data-bg="sky"]{--bg:#0f141c}
+html[data-theme="dark"] .btn{background:#f3f0f3;color:#141316;border-color:#f3f0f3}
+html[data-theme="dark"] .btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+html[data-theme="dark"] .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--chipborder)}
+html[data-theme="dark"] .btn.danger{background:var(--surface);color:#ff9d94;border-color:#5c3532}
+html[data-theme="dark"] nav.tabs button{color:#8d8590}
+html[data-theme="dark"] nav.tabs button.on,html[data-theme="dark"] nav.tabs button.feedbtn{color:var(--ink)}
+html[data-theme="dark"] nav.tabs button.feedbtn .disc{background:#f3f0f3;color:#141316;border-color:var(--bg)}
+html[data-theme="dark"] nav.tabs button.feedbtn.on .disc{background:var(--pink);color:#fff}
+html[data-theme="dark"] .seg button.on,html[data-theme="dark"] .chip.on{background:#f3f0f3;color:#141316;border-color:#f3f0f3}
+html[data-theme="dark"] .picksteps span.on{background:#f3f0f3;color:#141316}
+html[data-theme="dark"] input:focus,html[data-theme="dark"] textarea:focus,html[data-theme="dark"] select:focus{outline-color:var(--pink)}
+html[data-theme="dark"] ::placeholder{color:#7d7580}
+html[data-theme="dark"] .sheet .x{background:var(--soft);color:var(--ink)}
+html[data-theme="dark"] .toast{background:#f3f0f3;color:#141316}
+html[data-theme="dark"] .pill{background:var(--pinksoft);border-color:#4d3040}
+html[data-theme="dark"] .pill.grey{background:var(--soft);border-color:var(--line)}
+/* vanity organiser in the dark: deep glass shelves, cutouts still pop */
+html[data-theme="dark"] .vanity{border-color:#333c42;
+ background:linear-gradient(180deg,#1b2026 0%,#161b20 55%,#12171c 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -14px 24px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.4)}
+html[data-theme="dark"] .mirrorbar{background:linear-gradient(90deg,#232b31,#39434b 45%,#232b31);border-color:#333c42}
+html[data-theme="dark"] .shelflabel b{color:#a8bcc4}
+html[data-theme="dark"] .item:active{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .item img.ph{filter:drop-shadow(0 8px 6px rgba(0,0,0,.75))}
+html[data-theme="dark"] .item .nophoto{border-color:#48565f;background:rgba(255,255,255,.05);color:#8fa3aa}
+html[data-theme="dark"] img.phload{background:radial-gradient(ellipse 60% 88% at 50% 55%,rgba(190,210,220,.35),rgba(190,210,220,.10) 68%,transparent 72%)}
+html[data-theme="dark"] .glassplank{background:linear-gradient(180deg,#4a585f,#2e3a40 55%,#232d32);
+ box-shadow:0 4px 7px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+html[data-theme="dark"] .drawer{border-color:#333c42;background:linear-gradient(180deg,#20262c,#181e23);color:#a8bcc4}
+html[data-theme="dark"] .drawer .knob{background:linear-gradient(180deg,#7d5568,#5f3f4f);border-color:#6e4a5b}
+/* product panels: deep gradient, never a white box behind a cutout */
+html[data-theme="dark"] .prodrow img.thumb,html[data-theme="dark"] .cand img{
+ background:linear-gradient(180deg,#242128,#1a181e);filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+html[data-theme="dark"] .prodphoto .panel{background:linear-gradient(180deg,#242128,#19171d)}
+html[data-theme="dark"] .prodphoto img.real{filter:drop-shadow(0 10px 8px rgba(0,0,0,.7))}
+html[data-theme="dark"] .pickprod img{filter:drop-shadow(0 7px 5px rgba(0,0,0,.7))}
+html[data-theme="dark"] .pickprod:active{background:var(--pinksoft)}
+html[data-theme="dark"] .matchprev{background:#16241b;border-color:#2c4a36}
+html[data-theme="dark"] .findbox{border-color:#4d3040}
+/* brand logos are often dark lettering: soft light chip keeps them readable */
+html[data-theme="dark"] .logowrap img.logoimg{background:#f6f3f6;padding:4px}
+html[data-theme="dark"] .pickbrand img{background:#f6f3f6;border-radius:8px;padding:3px}
+html[data-theme="dark"] .swatch span{background:rgba(20,18,22,.78);color:#fff}
+html[data-theme="dark"] .shade.on{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+html[data-theme="dark"] .prodrow .chev{color:#5c5560}
+html[data-theme="dark"] .filebtn{background:var(--soft);border-color:#4a4552;color:var(--ink)}
+html[data-theme="dark"] .pcard{box-shadow:0 16px 36px rgba(0,0,0,.55)}
 footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 8px}
 </style>
 </head>
@@ -214,6 +339,7 @@ footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 
 <header class="top"><div class="wrap">
   <div class="logo" aria-hidden="true">P<i>P</i></div>
   <div><h1>PrettyPort PP</h1><div class="sub" id="headsub">Everything you own, on show</div></div>
+  <button class="gearbtn" aria-label="Settings" onclick="PPapp.openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></button>
 </div></header>
 <main class="wrap" id="view" aria-live="polite"></main>
 <div class="sheetbg" id="sheetbg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
@@ -222,9 +348,9 @@ footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 
 <script src="catalogue.js"></script>
 <script>
 "use strict";
-/* ============ PrettyPort PP v1.8.1 — data + pure helpers (testable in Node) ============ */
-var PP_VERSION = "PrettyPort PP v1.8.1";
-var PP_CHUNK_VERSION = "1.8.1"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
+/* ============ PrettyPort PP v1.9 — data + pure helpers (testable in Node) ============ */
+var PP_VERSION = "PrettyPort PP v1.9";
+var PP_CHUNK_VERSION = "1.9"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
 var DICT = [
 {n:"Moisturiser",c:"Skincare",step:3,what:"A cream or gel that adds water and seals it into the skin.",use:"Stops skin feeling dry, tight or flaky, and helps makeup sit smoothly instead of clinging to dry patches.",how:"After cleansing (and serum), smooth a pea-to-coin amount over the whole face, morning and night.",result:"Skin feels soft and comfortable; foundation goes on more evenly."},
 {n:"Serum",c:"Skincare",step:2,what:"A thin, concentrated liquid with active ingredients (for example vitamin C or hyaluronic acid). It is the one sometimes mis-heard as “syrup”.",use:"Targets one concern — dullness, dryness, dark spots — with a stronger dose than a cream.",how:"A few drops pressed into clean skin before moisturiser. A little goes a long way.",result:"Over weeks, skin can look brighter or more hydrated, depending on the type."},
@@ -581,7 +707,7 @@ function parseDraft(text){
     var out=makeDraft(d);
     if(!out.brand&&!out.type&&!out.name&&!out.shade&&!out.note&&!out.img&&!out.photo)return null;
     return out;}catch(e){return null;}}
-function seedState(){return {profile:null,customBrands:[],customTypes:[],friends:[],
+function seedState(){return {profile:null,settings:defaultAppearance(),customBrands:[],customTypes:[],friends:[],
  items:[
   {id:uid(),owner:"main",brand:"Rom&nd",type:"Lip Gloss / Tint",name:"Juicy Lasting Tint",shade:"06 Fig Fig",note:"Example — an everyday lip colour.",photo:"",img:"p:romand-juicy-lasting-tint",example:true},
   {id:uid(),owner:"main",brand:"Make Up For Ever",type:"Foundation",name:"HD Skin Foundation",shade:"Warm 2",note:"Example — check the shade number on the bottle.",photo:"",img:"p:make-up-for-ever-hd-skin-foundation",example:true},
@@ -599,8 +725,11 @@ function seedState(){return {profile:null,customBrands:[],customTypes:[],friends
     {label:"Lips",brand:"Chanel",text:"Rouge Coco, Rose"},
     {label:"Others",brand:"Rare Beauty",text:"Soft Pinch Blush, Happy"}]}]};}
 function normalizeState(state){
+  state.settings=normalizeAppearance(state.settings);
+  if(state.profile)state.profile.decor=normalizeCardDecor(state.profile.decor);
   (state.items||[]).forEach(function(i){i.owner="main";backfillItemPhoto(i);});
-  (state.friends||[]).forEach(function(f){(f.items||[]).forEach(function(i){i.owner="main";backfillItemPhoto(i);});});
+  (state.friends||[]).forEach(function(f){f.decor=normalizeCardDecor(f.decor);
+    (f.items||[]).forEach(function(i){i.owner="main";backfillItemPhoto(i);});});
   return state;}
 function shelfGroupFor(type){
   var base=["Primer","Colour Corrector","Foundation","BB / CC Cream","Concealer","Powder","Setting Spray","Blush","Bronzer","Highlighter","Contour"];
@@ -642,6 +771,89 @@ function buildShareText(post){var rows=filledRows(post);
   if(post.caption)lines.push(post.caption);
   rows.forEach(function(r){lines.push(r.label+": "+[r.brand,r.text].filter(function(x){return x&&x.trim();}).join(" — "));});
   return lines.join("\n");}
+
+/* ---- Profile card decoration (v1.9) ----
+   The profile is a shareable card (Certport QR-card spirit, PrettyPort
+   beauty style). Decoration is tiny ids only — theme / ribbon / frame /
+   accent — saved in profile.decor, carried in export/import, and packed
+   into the QR payload as a 4-item array so a friend who scans sees the
+   card exactly as its owner decorated it. */
+var CARD_THEMES=[
+ {id:"pearl",name:"Pearl white",bg:"linear-gradient(150deg,#ffffff,#f7eef2 58%,#fdf6ee)",stops:["#ffffff","#f7eef2","#fdf6ee"],ink:"#1c1a1c",muted:"#7a6d74",soft:"rgba(255,255,255,.72)",accent:"pink"},
+ {id:"blush",name:"Blush pink",bg:"linear-gradient(150deg,#fff2f6,#ffd9e6 58%,#ffc4d6)",stops:["#fff2f6","#ffd9e6","#ffc4d6"],ink:"#3d1f2b",muted:"#96687a",soft:"rgba(255,255,255,.62)",accent:"rose"},
+ {id:"lavender",name:"Lavender",bg:"linear-gradient(150deg,#f4f0ff,#ddd2fb 58%,#c9b8f5)",stops:["#f4f0ff","#ddd2fb","#c9b8f5"],ink:"#2c2340",muted:"#71648f",soft:"rgba(255,255,255,.58)",accent:"lilac"},
+ {id:"mint",name:"Mint",bg:"linear-gradient(150deg,#f0fdf7,#c9f2dd 58%,#a9e6c6)",stops:["#f0fdf7","#c9f2dd","#a9e6c6"],ink:"#17352a",muted:"#5c7d6e",soft:"rgba(255,255,255,.60)",accent:"mint"},
+ {id:"sky",name:"Sky",bg:"linear-gradient(150deg,#eff7ff,#c9e4fb 58%,#a9d2f5)",stops:["#eff7ff","#c9e4fb","#a9d2f5"],ink:"#1a2f45",muted:"#5f7a94",soft:"rgba(255,255,255,.60)",accent:"sky"},
+ {id:"peach",name:"Peach",bg:"linear-gradient(150deg,#fff6ee,#ffe0c7 58%,#ffc9a3)",stops:["#fff6ee","#ffe0c7","#ffc9a3"],ink:"#40281a",muted:"#96755c",soft:"rgba(255,255,255,.60)",accent:"peach"},
+ {id:"butter",name:"Butter",bg:"linear-gradient(150deg,#fffdf0,#fdf0bd 58%,#fbe38e)",stops:["#fffdf0","#fdf0bd","#fbe38e"],ink:"#3d3414",muted:"#8a7c4d",soft:"rgba(255,255,255,.62)",accent:"gold"},
+ {id:"sunset",name:"Sunset",bg:"linear-gradient(150deg,#ffe9d6,#ffb3c2 52%,#c9a7eb)",stops:["#ffe9d6","#ffb3c2","#c9a7eb"],ink:"#3a2033",muted:"#7d5a74",soft:"rgba(255,255,255,.55)",accent:"rose"},
+ {id:"rosewood",name:"Rosewood",bg:"linear-gradient(150deg,#5a2e3e,#7d4055 58%,#4a2434)",stops:["#5a2e3e","#7d4055","#4a2434"],ink:"#fff5f8",muted:"#e3bcc9",soft:"rgba(255,255,255,.14)",accent:"pink"},
+ {id:"noir",name:"Black luxe",bg:"linear-gradient(150deg,#2b2b30,#141416 58%,#23201c)",stops:["#2b2b30","#141416","#23201c"],ink:"#faf7f0",muted:"#b8b0a2",soft:"rgba(255,255,255,.10)",accent:"gold"}];
+var CARD_RIBBONS=[
+ {id:"none",name:"None"},{id:"bow",name:"Bow"},{id:"banner",name:"Ribbon banner"},
+ {id:"lace",name:"Lace edge"},{id:"sparkle",name:"Sparkle"}];
+var CARD_FRAMES=[
+ {id:"none",name:"No frame"},{id:"thin",name:"Fine line"},{id:"double",name:"Double line"},
+ {id:"dashed",name:"Stitched"},{id:"gold",name:"Gold"}];
+var CARD_ACCENTS=[
+ {id:"pink",name:"Pink",hex:"#e75480"},{id:"rose",name:"Rose",hex:"#c94f6d"},
+ {id:"lilac",name:"Lilac",hex:"#8b6fc7"},{id:"mint",name:"Mint",hex:"#2e9e72"},
+ {id:"sky",name:"Sky",hex:"#3d7fc4"},{id:"peach",name:"Peach",hex:"#e07f45"},
+ {id:"gold",name:"Gold",hex:"#b8912a"},{id:"noir",name:"Black",hex:"#1c1c1e"}];
+function cardTheme(id){for(var i=0;i<CARD_THEMES.length;i++)if(CARD_THEMES[i].id===id)return CARD_THEMES[i];return CARD_THEMES[0];}
+function cardAccent(id){for(var i=0;i<CARD_ACCENTS.length;i++)if(CARD_ACCENTS[i].id===id)return CARD_ACCENTS[i];return null;}
+function defaultCardDecor(){return {theme:"blush",ribbon:"bow",frame:"thin",accent:""};}
+function normalizeCardDecor(d){
+  var out=defaultCardDecor();
+  if(Array.isArray(d))d={theme:d[0],ribbon:d[1],frame:d[2],accent:d[3]};
+  if(!d||typeof d!=="object")return out;
+  if(CARD_THEMES.some(function(t){return t.id===d.theme;}))out.theme=d.theme;
+  if(CARD_RIBBONS.some(function(r){return r.id===d.ribbon;}))out.ribbon=d.ribbon;
+  if(CARD_FRAMES.some(function(f){return f.id===d.frame;}))out.frame=d.frame;
+  out.accent=cardAccent(d.accent)?d.accent:"";
+  return out;}
+function cardDecorColors(decor){
+  var d=normalizeCardDecor(decor),t=cardTheme(d.theme);
+  var a=cardAccent(d.accent)||cardAccent(t.accent)||CARD_ACCENTS[0];
+  return {decor:d,theme:t,accent:a,accentHex:a.hex};}
+function profileStats(items){
+  items=(items||[]).filter(function(i){return i&&!i.example;});
+  var brands={},shelves={};
+  items.forEach(function(i){
+    if(i.brand)brands[String(i.brand).toLowerCase()]=1;
+    shelves[shelfGroupFor(i.type)]=1;});
+  return {products:items.length,brands:Object.keys(brands).length,
+    shelves:Object.keys(shelves).length};}
+function cardShelfItems(items,limit){
+  limit=limit||5;
+  var own=(items||[]).filter(function(i){return i&&!i.example;});
+  var withPhoto=own.filter(function(i){return (imgKey(i.img)&&PP_KEY_BRAND[imgKey(i.img)])||i.photo;});
+  return (withPhoto.length?withPhoto:own).slice(0,limit);}
+function memberSinceLabel(v){
+  var m=/^(\d{4})-(\d{2})/.exec(String(v||""));
+  if(!m)return "";
+  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var mi=parseInt(m[2],10)-1;
+  return (mi>=0&&mi<12)?("Member since "+months[mi]+" "+m[1]):"";}
+
+/* ---- appearance / settings (v1.9): light, dark, or follow system ---- */
+var APP_BACKGROUNDS=[
+ {id:"white",name:"White",light:"#ffffff",dark:"#100f13"},
+ {id:"blush",name:"Blush",light:"#fff7f9",dark:"#171016"},
+ {id:"cream",name:"Cream",light:"#fffaf1",dark:"#171310"},
+ {id:"lavender",name:"Lavender",light:"#f8f6ff",dark:"#131019"},
+ {id:"mint",name:"Mint",light:"#f3fbf6",dark:"#0f1713"},
+ {id:"sky",name:"Sky",light:"#f3f9ff",dark:"#0f141c"}];
+function defaultAppearance(){return {mode:"light",bg:"white"};}
+function normalizeAppearance(a){
+  var out=defaultAppearance();
+  if(!a||typeof a!=="object")return out;
+  if(["light","dark","system"].indexOf(a.mode)>=0)out.mode=a.mode;
+  if(APP_BACKGROUNDS.some(function(b){return b.id===a.bg;}))out.bg=a.bg;
+  return out;}
+function resolveAppearance(a,systemDark){
+  a=normalizeAppearance(a);
+  return a.mode==="dark"||(a.mode==="system"&&!!systemDark)?"dark":"light";}
 function b64urlEncode(str){var bytes=new TextEncoder().encode(str);var bin="";
   bytes.forEach(function(b){bin+=String.fromCharCode(b);});
   return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
@@ -650,7 +862,10 @@ function b64urlDecode(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   return new TextDecoder().decode(bytes);}
 function encodeProfileCode(state){var p=state.profile||{};
+  var decor=normalizeCardDecor(p.decor);
   var payload={app:"PrettyPort",v:1,name:p.name||"",username:p.username||"",bio:p.bio||"",
+    ti:p.title||undefined,ms:/^\d{4}-\d{2}/.test(p.createdAt||"")?p.createdAt.slice(0,7):undefined,
+    d:[decor.theme,decor.ribbon,decor.frame,decor.accent],
     items:(state.items||[]).filter(function(i){return !i.example;}).map(function(i){
       var url=(i.photo&&/^https?:\/\//.test(i.photo)&&i.photo.length<=280)?i.photo:"";
       return {o:"main",b:i.brand,t:i.type,n:i.name,s:i.shade,
@@ -663,13 +878,14 @@ function decodeProfileCode(code){code=String(code||"").trim();
   else throw new Error("That code does not look like a PrettyPort code.");
   var p=JSON.parse(json);
   if(!p||p.app!=="PrettyPort")throw new Error("That code is not a PrettyPort profile code.");
-  return {name:p.name||"",username:p.username||"",bio:p.bio||"",
+  return {name:p.name||"",username:p.username||"",bio:p.bio||"",title:p.ti||"",
+    memberSince:p.ms||"",decor:normalizeCardDecor(p.d),
     items:(p.items||[]).map(function(i){return backfillItemPhoto({owner:"main",brand:i.b||"",type:i.t||"",name:i.n||"",shade:i.s||"",img:imgKey(i.g),photo:validPhotoUrl(i.u||"")});})};}
 function serializeBackup(state){return JSON.stringify({app:"PrettyPort",kind:"backup",v:1,state:state},null,2);}
 function parseBackup(text){var data=JSON.parse(text);
   if(!data||data.app!=="PrettyPort"||!data.state)throw new Error("That file is not a PrettyPort backup.");
   var s=data.state;
-  return normalizeState({profile:s.profile||null,items:s.items||[],posts:s.posts||[],friends:s.friends||[],
+  return normalizeState({profile:s.profile||null,settings:s.settings,items:s.items||[],posts:s.posts||[],friends:s.friends||[],
     customBrands:s.customBrands||[],customTypes:s.customTypes||[]});}
 function productCount(){return BRANDS.reduce(function(a,b){return a+b.products.length;},0);}
 /* database selection helpers: brand -> types it really has -> products */
@@ -702,7 +918,12 @@ globalThis.PP={PP_VERSION:PP_VERSION,DICT:DICT,BRANDS:BRANDS,normalizeState:norm
  brandCountries:brandCountries,filterBrands:filterBrands,brandDepth:brandDepth,brandTypes:brandTypes,productsFor:productsFor,imgKey:imgKey,imgSrc:imgSrc,matchPhotoKey:matchPhotoKey,backfillItemPhoto:backfillItemPhoto,
  OFFICIAL_SITES:OFFICIAL_SITES,officialSiteFor:officialSiteFor,photoSearchUrls:photoSearchUrls,suggestProducts:suggestProducts,
  validPhotoUrl:validPhotoUrl,obfSearchUrl:obfSearchUrl,parseObfResults:parseObfResults,applyFoundPhoto:applyFoundPhoto,
- itemPhotoSrc:itemPhotoSrc,makeDraft:makeDraft,parseDraft:parseDraft,ensureBrandPhotos:ensureBrandPhotos,ensurePhotoKey:ensurePhotoKey,brandSlugForKey:brandSlugForKey,patchLoadedImages:patchLoadedImages,photoImgTag:photoImgTag,PP_KEY_BRAND:PP_KEY_BRAND,PP_CHUNK_STATE:PP_CHUNK_STATE,PP_CHUNK_TRIES:PP_CHUNK_TRIES,chunkFailed:chunkFailed,PP_IMAGES:(typeof PP_IMAGES!=="undefined"?PP_IMAGES:{})};
+ itemPhotoSrc:itemPhotoSrc,makeDraft:makeDraft,
+ CARD_THEMES:CARD_THEMES,CARD_RIBBONS:CARD_RIBBONS,CARD_FRAMES:CARD_FRAMES,CARD_ACCENTS:CARD_ACCENTS,
+ defaultCardDecor:defaultCardDecor,normalizeCardDecor:normalizeCardDecor,cardDecorColors:cardDecorColors,
+ profileStats:profileStats,cardShelfItems:cardShelfItems,memberSinceLabel:memberSinceLabel,
+ APP_BACKGROUNDS:APP_BACKGROUNDS,defaultAppearance:defaultAppearance,
+ normalizeAppearance:normalizeAppearance,resolveAppearance:resolveAppearance,parseDraft:parseDraft,ensureBrandPhotos:ensureBrandPhotos,ensurePhotoKey:ensurePhotoKey,brandSlugForKey:brandSlugForKey,patchLoadedImages:patchLoadedImages,photoImgTag:photoImgTag,PP_KEY_BRAND:PP_KEY_BRAND,PP_CHUNK_STATE:PP_CHUNK_STATE,PP_CHUNK_TRIES:PP_CHUNK_TRIES,chunkFailed:chunkFailed,PP_IMAGES:(typeof PP_IMAGES!=="undefined"?PP_IMAGES:{})};
 /* ============ app (browser only) ============ */
 if(typeof document!=="undefined"&&document.getElementById("view")){
 var LSKEY="prettyport-v1";
@@ -1226,6 +1447,7 @@ function profileFormHTML(p,isNew){return (isNew?
   '<button class="btn ghost block" onclick="PPapp.importClick()">Import backup file</button></div>':"")+
   '<label class="f" for="pfName">Name</label><input type="text" id="pfName" placeholder="e.g. Mei" value="'+esc(p.name||"")+'">'+
   '<label class="f" for="pfUser">Username <span class="opt">(optional)</span></label><input type="text" id="pfUser" placeholder="e.g. mei.makeup" value="'+esc(p.username||"")+'">'+
+  '<label class="f" for="pfTitle">Title <span class="opt">(optional, shown on your card)</span></label><input type="text" id="pfTitle" placeholder="e.g. Lip tint lover" value="'+esc(p.title||"")+'">'+
   '<label class="f" for="pfBio">Bio <span class="opt">(optional)</span></label><textarea id="pfBio" placeholder="e.g. Warm 2, loves Korean lip tints">'+esc(p.bio||"")+'</textarea>'+
   '<label class="f">Profile photo <span class="opt">(optional)</span></label>'+
   '<label class="filebtn" for="pfPhoto">Choose photo</label><input class="hidden" type="file" id="pfPhoto" accept="image/*">'+
@@ -1235,28 +1457,284 @@ function bindProfilePhoto(){pendingProfilePhoto=null;
   input.addEventListener("change",function(e){
     fileToPhoto(e.target.files[0],500,function(d){pendingProfilePhoto=d;
       var prev=document.getElementById("pfPrev");prev.src=d;prev.style.display="block";});});}
+
+/* ---- profile card rendering (v1.9) ---- */
+function bowSVG(accent){
+  return '<svg class="pc-bow" viewBox="0 0 64 44" aria-hidden="true">'+
+  '<path d="M32 22 C20 6 4 4 3 14 C2 25 18 28 32 22 Z" fill="'+accent+'"/>'+
+  '<path d="M32 22 C44 6 60 4 61 14 C62 25 46 28 32 22 Z" fill="'+accent+'"/>'+
+  '<path d="M29 25 L22 42 L29 38 L33 43 L34 26 Z" fill="'+accent+'" opacity=".82"/>'+
+  '<path d="M35 25 L42 42 L35 38 L31 43 L30 26 Z" fill="'+accent+'" opacity=".82"/>'+
+  '<circle cx="32" cy="22" r="6.5" fill="'+accent+'"/>'+
+  '<circle cx="32" cy="22" r="6.5" fill="rgba(255,255,255,.28)"/></svg>';}
+function cardDecorHTML(decor,accentHex){
+  if(decor.ribbon==="bow")return bowSVG(accentHex);
+  if(decor.ribbon==="banner")return '<div class="pc-banner" aria-hidden="true">PRETTYPORT</div>';
+  if(decor.ribbon==="lace")return '<div class="pc-lace top" aria-hidden="true"></div><div class="pc-lace bottom" aria-hidden="true"></div>';
+  if(decor.ribbon==="sparkle"){
+    var pts=[[8,16,17],[88,10,13],[76,30,20],[14,72,14],[92,66,17],[58,8,11],[34,88,13],[84,88,11]];
+    return pts.map(function(p){return '<span class="pc-spark" aria-hidden="true" style="left:'+p[0]+'%;top:'+p[1]+'%;font-size:'+p[2]+'px;opacity:.75">✦</span>';}).join("");}
+  return "";}
+function profileCardHTML(person,items,opts){
+  opts=opts||{};person=person||{};
+  var c=cardDecorColors(person.decor),d=c.decor,t=c.theme;
+  var stats=profileStats(items),shelf=cardShelfItems(items,5);
+  var since=memberSinceLabel(person.memberSince||person.createdAt);
+  var shelfHTML=shelf.length?
+    '<div class="pc-shelfrow">'+shelf.map(function(i){
+      var src=itemPhotoSrc(i),k=imgKey(i.img);
+      if(src)return '<img class="'+((i.photo&&!i.example)?"userphoto":"")+'" src="'+esc(src)+'" alt="" loading="lazy">';
+      if(k&&PP_KEY_BRAND[k])return photoImgTag(k,"","");
+      return '<img src="'+PP_PIXEL+'" alt="" aria-hidden="true">';}).join("")+'</div><div class="pc-plank"></div>'
+    :'<div class="pc-shelfempty">My shelf is waiting for its first product.</div><div class="pc-plank"></div>';
+  return '<div class="pcard pc-frame-'+d.frame+'" style="background:'+t.bg+';color:'+t.ink+
+    ';--pc-accent:'+c.accentHex+';--pc-muted:'+t.muted+';--pc-soft:'+t.soft+'" aria-label="PrettyPort profile card for '+esc(person.name||"")+'">'+
+  cardDecorHTML(d,c.accentHex)+
+  '<div class="pc-top"><span class="pc-logo" aria-hidden="true">P<i>P</i></span>'+
+  '<span class="pc-brand">PrettyPort PP</span>'+
+  (since?'<span class="pc-since">'+esc(since)+'</span>':"")+'</div>'+
+  '<div class="pc-main"><span class="pc-avatar">'+
+  (person.photo?'<img src="'+esc(person.photo)+'" alt="Profile photo of '+esc(person.name||"")+'">':esc((person.name||"?").slice(0,1).toUpperCase()))+'</span>'+
+  '<div style="min-width:0"><div class="pc-name">'+esc(person.name||"PrettyPort user")+'</div>'+
+  (person.username?'<div class="pc-user">@'+esc(String(person.username).replace(/^@/,""))+'</div>':"")+
+  (person.title?'<span class="pc-title">'+esc(person.title)+'</span>':"")+'</div></div>'+
+  (person.bio?'<p class="pc-bio">'+esc(person.bio)+'</p>':"")+
+  '<div class="pc-stats">'+
+  '<div class="pc-stat"><b>'+stats.products+'</b><span>Products</span></div>'+
+  '<div class="pc-stat"><b>'+stats.brands+'</b><span>Brands</span></div>'+
+  '<div class="pc-stat"><b>'+stats.shelves+'</b><span>Shelves</span></div></div>'+
+  '<div class="pc-bottom"><div class="pc-shelf"><div class="pc-shelflabel">On my shelf</div>'+shelfHTML+'</div>'+
+  (opts.qr?'<div class="pc-qr"><div id="qrTarget" aria-label="QR code for your PrettyPort profile"></div><div class="pc-qrcap">SCAN MY BOX</div></div>'
+          :'<div class="pc-qr" aria-hidden="true"><div style="width:104px;height:104px;display:flex;align-items:center;justify-content:center;color:#111"><span class="pc-logo" style="width:54px;height:54px;font-size:20px;border-color:#111">P<i style="color:'+c.accentHex+'">P</i></span></div><div class="pc-qrcap">PRETTYPORT PP</div></div>')+
+  '</div>'+
+  '<div class="pc-foot"><span>'+(opts.qr?"Scan to see my cosmetic box":"My cosmetic box, on show")+'</span><span>PrettyPort PP</span></div>'+
+  '</div>';}
+function decorateSheetHTML(){
+  var p=state.profile,items=state.items.filter(function(i){return !i.example;});
+  var d=normalizeCardDecor(p.decor);
+  function opt(group,id,name,inner){
+    return '<button class="decoropt'+(d[group]===id?" on":"")+'" aria-pressed="'+(d[group]===id)+
+      '" onclick="PPapp.setDecor(\''+group+'\',\''+id+'\')">'+inner+esc(name)+'</button>';}
+  return '<h3>Decorate your card</h3>'+
+  '<p class="smallprint">Tap to preview live. Your design is saved on this phone and travels inside your QR code, so friends see your card exactly like this.</p>'+
+  '<div id="decorPreview">'+profileCardHTML(p,items,{})+'</div>'+
+  '<div class="decorlabel">Background</div><div class="decorgrid wide">'+
+  CARD_THEMES.map(function(t){return opt("theme",t.id,t.name,'<span class="sw" style="background:'+t.bg+'"></span>');}).join("")+'</div>'+
+  '<div class="decorlabel">Ribbon</div><div class="decorgrid">'+
+  CARD_RIBBONS.map(function(r){return opt("ribbon",r.id,r.name,'<span class="sw" style="background:'+
+    (r.id==="none"?"#f2f2f2":r.id==="lace"?"repeating-radial-gradient(circle at 7px 0,#fff 6px,#f3c9d8 7px)":
+     r.id==="sparkle"?"#fff7e0":cardDecorColors(d).accentHex)+'"></span>');}).join("")+'</div>'+
+  '<div class="decorlabel">Frame</div><div class="decorgrid">'+
+  CARD_FRAMES.map(function(f){return opt("frame",f.id,f.name,'<span class="sw" style="background:#fff;'+
+    (f.id==="none"?"":f.id==="double"?"border:4px double "+cardDecorColors(d).accentHex:
+     f.id==="dashed"?"border:2px dashed "+cardDecorColors(d).accentHex:
+     f.id==="gold"?"border:2.5px solid #c9a227":"border:1.5px solid "+cardDecorColors(d).accentHex)+'"></span>');}).join("")+'</div>'+
+  '<div class="decorlabel">Accent colour</div><div class="decorgrid">'+
+  '<button class="decoropt'+(!d.accent?" on":"")+'" aria-pressed="'+(!d.accent)+'" onclick="PPapp.setDecor(\'accent\',\'\')"><span class="dot" style="background:linear-gradient(135deg,#e75480,#8b6fc7,#2e9e72)"></span>Theme</button>'+
+  CARD_ACCENTS.map(function(a){return opt("accent",a.id,a.name,'<span class="dot" style="background:'+a.hex+'"></span>');}).join("")+'</div>'+
+  '<div style="margin-top:20px"><button class="btn pink block" onclick="PPapp.doneDecorate()">Done</button></div>';}
+function openDecorate(){if(!state.profile)return;openSheet(decorateSheetHTML());}
+function setDecor(group,value){
+  if(!state.profile)return;
+  var d=normalizeCardDecor(state.profile.decor);d[group]=value;
+  state.profile.decor=normalizeCardDecor(d);save();
+  var top=sheet.scrollTop;sheet.innerHTML='<button class="x" aria-label="Close" onclick="PPapp.closeSheet()">✕</button>'+decorateSheetHTML();
+  sheet.scrollTop=top;}
+function doneDecorate(){closeSheet();render();toast("Card design saved.");}
+/* ---- download / share the card as an image (canvas) ---- */
+function loadCardImage(src){
+  return new Promise(function(resolve){
+    if(!src){resolve(null);return;}
+    var img=new Image();
+    if(/^https?:\/\//.test(src))img.crossOrigin="anonymous";
+    img.onload=function(){resolve(img);};
+    img.onerror=function(){resolve(null);};
+    img.src=src;});}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function wrapCardText(ctx,text,maxWidth,maxLines){
+  var words=String(text||"").split(/\s+/).filter(Boolean),lines=[],line="";
+  words.forEach(function(w){
+    var test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w;}
+    else line=test;});
+  if(line)lines.push(line);
+  if(lines.length>maxLines){lines=lines.slice(0,maxLines);
+    lines[maxLines-1]=lines[maxLines-1].replace(/\s+\S*$/,"")+"…";}
+  return lines;}
+function drawCardCanvas(){
+  var p=state.profile,items=state.items.filter(function(i){return !i.example;});
+  var c=cardDecorColors(p.decor),d=c.decor,t=c.theme,stats=profileStats(items);
+  var shelf=cardShelfItems(items,5);
+  shelf.forEach(function(i){var k=imgKey(i.img);if(k)ensurePhotoKey(k);});
+  var wait=new Promise(function(resolve){
+    var tries=0;(function check(){
+      var ready=shelf.every(function(i){var k=imgKey(i.img);
+        return i.photo||!k||(typeof PP_IMAGES!=="undefined"&&PP_IMAGES[k]);});
+      if(ready||++tries>25)resolve();else setTimeout(check,120);})();});
+  return wait.then(function(){
+    var jobs=[loadCardImage(p.photo||"")].concat(shelf.map(function(i){
+      return loadCardImage(itemPhotoSrc(i));}));
+    return Promise.all(jobs);
+  }).then(function(imgs){
+    var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    var ctx=cv.getContext("2d");
+    rr(ctx,0,0,W,H,72);ctx.clip();
+    var g=ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,t.stops[0]);g.addColorStop(.58,t.stops[1]);g.addColorStop(1,t.stops[2]);
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=t.ink;ctx.strokeStyle=t.ink;
+    var F='-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+    /* decorations */
+    if(d.ribbon==="lace"){ctx.fillStyle="rgba(255,255,255,.95)";
+      for(var x=24;x<W;x+=44){ctx.beginPath();ctx.arc(x,0,21,0,Math.PI);ctx.fill();
+        ctx.beginPath();ctx.arc(x,H,21,Math.PI,2*Math.PI);ctx.fill();}}
+    if(d.ribbon==="sparkle"){ctx.fillStyle=c.accentHex;ctx.globalAlpha=.8;
+      [[90,210,44],[950,150,34],[830,400,50],[150,960,36],[990,900,44],[630,110,28],[370,1180,34],[910,1180,28]]
+      .forEach(function(pt){ctx.font=pt[2]+"px "+F;ctx.fillText("✦",pt[0],pt[1]);});
+      ctx.globalAlpha=1;}
+    if(d.ribbon==="banner"){ctx.save();ctx.translate(W-40,120);ctx.rotate(.66);
+      ctx.fillStyle=c.accentHex;ctx.fillRect(-260,-34,520,68);
+      ctx.fillStyle="#fff";ctx.font="800 30px "+F;ctx.textAlign="center";
+      ctx.fillText("P R E T T Y P O R T",0,11);ctx.restore();ctx.textAlign="left";}
+    if(d.ribbon==="bow"){ctx.save();ctx.translate(W-150,86);ctx.fillStyle=c.accentHex;
+      ctx.beginPath();ctx.ellipse(-62,0,66,40,-.5,0,2*Math.PI);ctx.fill();
+      ctx.beginPath();ctx.ellipse(62,0,66,40,.5,0,2*Math.PI);ctx.fill();
+      ctx.globalAlpha=.82;
+      ctx.beginPath();ctx.moveTo(-14,18);ctx.lineTo(-44,104);ctx.lineTo(-6,82);ctx.lineTo(8,108);ctx.lineTo(8,20);ctx.fill();
+      ctx.beginPath();ctx.moveTo(14,18);ctx.lineTo(44,104);ctx.lineTo(6,82);ctx.lineTo(-8,108);ctx.lineTo(-8,20);ctx.fill();
+      ctx.globalAlpha=1;ctx.beginPath();ctx.arc(0,0,27,0,2*Math.PI);ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.28)";ctx.beginPath();ctx.arc(0,0,27,0,2*Math.PI);ctx.fill();
+      ctx.restore();}
+    /* header */
+    ctx.lineWidth=5;rr(ctx,64,58,82,82,24);ctx.stroke();
+    ctx.font="800 40px "+F;ctx.fillStyle=t.ink;ctx.fillText("P",86,114);
+    ctx.fillStyle=c.accentHex;ctx.fillText("P",112,114);
+    ctx.fillStyle=t.ink;ctx.font="800 44px "+F;ctx.fillText("PrettyPort PP",172,116);
+    var since=memberSinceLabel(p.createdAt);
+    if(since){ctx.font="650 30px "+F;ctx.fillStyle=t.muted;ctx.textAlign="right";
+      ctx.fillText(since,W-64,112);ctx.textAlign="left";}
+    /* avatar + name */
+    var avatar=imgs[0];
+    ctx.save();ctx.beginPath();ctx.arc(158,308,94,0,2*Math.PI);ctx.clip();
+    if(avatar){var sc=Math.max(188/avatar.width,188/avatar.height);
+      ctx.drawImage(avatar,158-avatar.width*sc/2,308-avatar.height*sc/2,avatar.width*sc,avatar.height*sc);}
+    else{ctx.fillStyle=c.accentHex;ctx.fillRect(64,214,188,188);
+      ctx.fillStyle="#fff";ctx.font="800 92px "+F;ctx.textAlign="center";
+      ctx.fillText((p.name||"?").slice(0,1).toUpperCase(),158,342);ctx.textAlign="left";}
+    ctx.restore();
+    ctx.lineWidth=7;ctx.strokeStyle="rgba(255,255,255,.8)";
+    ctx.beginPath();ctx.arc(158,308,94,0,2*Math.PI);ctx.stroke();
+    ctx.fillStyle=t.ink;ctx.font="850 68px "+F;
+    var nameLines=wrapCardText(ctx,p.name||"PrettyPort user",700,2);
+    nameLines.forEach(function(ln,i){ctx.fillText(ln,292,292+i*74);});
+    var ny=292+nameLines.length*74;
+    if(p.username){ctx.font="650 38px "+F;ctx.fillStyle=t.muted;
+      ctx.fillText("@"+String(p.username).replace(/^@/,""),292,ny+6);ny+=58;}
+    if(p.title){ctx.font="800 32px "+F;
+      var tw=ctx.measureText(p.title).width+52;
+      ctx.fillStyle=t.soft;rr(ctx,292,ny-8,Math.min(tw,700),56,28);ctx.fill();
+      ctx.lineWidth=2.5;ctx.strokeStyle=c.accentHex;rr(ctx,292,ny-8,Math.min(tw,700),56,28);ctx.stroke();
+      ctx.fillStyle=c.accentHex;ctx.fillText(p.title,318,ny+30);ny+=78;}
+    if(p.bio){ctx.font="400 39px "+F;ctx.fillStyle=t.ink;
+      wrapCardText(ctx,p.bio,952,2).forEach(function(ln,i){ctx.fillText(ln,64,492+i*54);});}
+    /* stats */
+    var labels=[[stats.products,"PRODUCTS"],[stats.brands,"BRANDS"],[stats.shelves,"SHELVES"]];
+    labels.forEach(function(sv,i){
+      var x=64+i*330;ctx.fillStyle=t.soft;rr(ctx,x,612,292,138,34);ctx.fill();
+      ctx.fillStyle=t.ink;ctx.font="850 62px "+F;ctx.textAlign="center";
+      ctx.fillText(String(sv[0]),x+146,686);
+      ctx.font="750 27px "+F;ctx.fillStyle=t.muted;ctx.fillText(sv[1],x+146,726);
+      ctx.textAlign="left";});
+    /* mini shelf */
+    ctx.font="800 28px "+F;ctx.fillStyle=t.muted;ctx.fillText("O N   M Y   S H E L F",64,836);
+    var shelfImgs=imgs.slice(1),baseY=1096;
+    if(shelfImgs.some(Boolean)){
+      shelfImgs.forEach(function(img,i){
+        if(!img)return;
+        var maxW=118,maxH=218,sc2=Math.min(maxW/img.width,maxH/img.height);
+        var w=img.width*sc2,h=img.height*sc2,x=64+i*128+(118-w)/2;
+        ctx.save();ctx.shadowColor="rgba(55,45,60,.4)";ctx.shadowBlur=14;ctx.shadowOffsetY=10;
+        ctx.drawImage(img,x,baseY-h,w,h);ctx.restore();});
+    }else{ctx.font="400 34px "+F;ctx.fillStyle=t.muted;
+      wrapCardText(ctx,"My shelf is waiting for its first product.",600,2)
+        .forEach(function(ln,i){ctx.fillText(ln,64,960+i*48);});}
+    var pg=ctx.createLinearGradient(0,baseY,0,baseY+22);
+    pg.addColorStop(0,"#ffffff");pg.addColorStop(.55,"#cfdde2");pg.addColorStop(1,"#aec4cc");
+    ctx.fillStyle=pg;rr(ctx,56,baseY,640,22,10);ctx.fill();
+    /* QR */
+    ctx.fillStyle="#ffffff";rr(ctx,736,806,280,330,36);ctx.fill();
+    var qrEl=document.querySelector("#qrTarget canvas")||document.querySelector("#qrTarget img");
+    if(qrEl){try{ctx.drawImage(qrEl,758,828,236,236);}catch(e){qrEl=null;}}
+    if(!qrEl){ctx.fillStyle="#111";ctx.font="800 54px "+F;ctx.textAlign="center";
+      ctx.fillText("PP",876,958);ctx.font="650 27px "+F;ctx.fillStyle="#555";
+      ctx.fillText("Code in the app",876,1004);ctx.textAlign="left";}
+    ctx.fillStyle="#555";ctx.font="750 26px "+F;ctx.textAlign="center";
+    ctx.fillText("SCAN MY BOX",876,1108);ctx.textAlign="left";
+    /* footer */
+    ctx.font="650 30px "+F;ctx.fillStyle=t.muted;
+    ctx.fillText("Scan to see my cosmetic box",64,1246);
+    ctx.textAlign="right";ctx.fillText("PrettyPort PP",W-64,1246);ctx.textAlign="left";
+    /* frame on top */
+    if(d.frame!=="none"){
+      ctx.strokeStyle=d.frame==="gold"?"#c9a227":c.accentHex;
+      ctx.lineWidth=d.frame==="double"?12:d.frame==="dashed"?6:4;
+      ctx.setLineDash(d.frame==="dashed"?[16,12]:[]);
+      rr(ctx,30,30,W-60,H-60,54);ctx.stroke();ctx.setLineDash([]);}
+    return cv;});}
+function downloadCard(){
+  if(!state.profile)return;
+  toast("Making your card image…");
+  drawCardCanvas().then(function(cv){
+    cv.toBlob(function(blob){
+      if(!blob){toast("Card image could not be made.");return;}
+      var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+      a.download="prettyport-card.png";document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},600);
+      toast("Card image downloaded.");},"image/png");})
+  .catch(function(){toast("Card image could not be made.");});}
+function shareCard(){
+  if(!state.profile)return;
+  drawCardCanvas().then(function(cv){
+    cv.toBlob(function(blob){
+      if(!blob){toast("Card image could not be made.");return;}
+      var file=null;
+      try{file=new File([blob],"prettyport-card.png",{type:"image/png"});}catch(e){}
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+        navigator.share({files:[file],title:"My PrettyPort PP card",
+          text:"Scan my PrettyPort PP card to see my cosmetic box."}).catch(function(){});
+      }else{
+        var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+        a.download="prettyport-card.png";document.body.appendChild(a);a.click();
+        setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},600);
+        toast("Sharing is not available here — card image downloaded instead.");}
+    },"image/png");})
+  .catch(function(){toast("Card image could not be made.");});}
 function renderProfile(){var p=state.profile;
-  if(!p){view.innerHTML='<h2>Profile</h2><p class="lead">Create your profile so anyone can scan your QR code and see the makeup in your box. PrettyPort is for girls and boys — anyone who uses makeup. Only your name is required.</p>'+
+  if(!p){view.innerHTML='<h2>Profile</h2><p class="lead">Create your profile card so anyone can scan your QR code and see the makeup in your box. PrettyPort is for girls and boys — anyone who uses makeup. Only your name is required — then decorate your card your way.</p>'+
     profileFormHTML({},true)+
     '<div style="margin-top:20px"><button class="btn pink block" onclick="PPapp.createProfile()">Create profile</button></div>'+
     scanSectionHTML()+friendsHTML()+backupHTML()+updateHTML()+versionFooter();
     bindProfilePhoto();return;}
   var myItems=state.items.filter(function(i){return !i.example;});
-  view.innerHTML='<h2>Profile</h2>'+
-  '<div class="card"><div class="rowflex"><span class="avatar" style="width:56px;height:56px;font-size:22px">'+
-  (p.photo?'<img src="'+p.photo+'" alt="Profile photo of '+esc(p.name)+'">':esc(p.name.slice(0,1)))+'</span>'+
-  '<div><div style="font-weight:800;font-size:18px">'+esc(p.name)+'</div>'+
-  (p.username?'<div class="sub">@'+esc(p.username.replace(/^@/,""))+'</div>':"")+'</div></div>'+
-  (p.bio?'<p style="line-height:1.55;margin:12px 0 0">'+esc(p.bio)+'</p>':"")+
-  '<div style="margin-top:14px"><button class="btn ghost small" onclick="PPapp.editProfile()">Edit profile</button></div></div>'+
-  '<h3>My QR code</h3><p class="smallprint">Let a friend scan this with PrettyPort (Profile page → Scan) and they will see your name and the '+myItems.length+' item(s) in your cosmetic box. Your own uploaded photos are not included in the QR code, to keep it scannable — catalogue products carry a tiny photo reference, and linked photos found online are included when the link is short, so the exact product photo still shows on their phone.</p>'+
-  '<div class="card qrbox"><div id="qrTarget" aria-label="QR code for your PrettyPort profile"></div><div id="qrMsg" class="smallprint"></div></div>'+
+  view.innerHTML='<h2>My profile card</h2>'+
+  '<p class="lead">Your shareable PrettyPort card. A friend scans the QR code on the card (PrettyPort → Profile → Scan) and sees your name and the '+myItems.length+' item(s) in your cosmetic box, with your card design.</p>'+
+  profileCardHTML(p,myItems,{qr:true})+
+  '<div id="qrMsg" class="smallprint" style="text-align:center"></div>'+
+  '<div class="rowflex" style="margin-top:12px">'+
+  '<button class="btn pink" style="flex:1" onclick="PPapp.openDecorate()">Decorate card</button>'+
+  '<button class="btn" style="flex:1" onclick="PPapp.downloadCard()">Download image</button></div>'+
+  '<div class="rowflex" style="margin-top:10px">'+
+  '<button class="btn ghost" style="flex:1" onclick="PPapp.shareCard()">Share card</button>'+
+  '<button class="btn ghost" style="flex:1" onclick="PPapp.editProfile()">Edit profile</button></div>'+
+  '<p class="smallprint" style="margin-top:14px">Your own uploaded product photos are not included in the QR code, to keep it scannable — catalogue products carry a tiny photo reference, and linked photos found online are included when the link is short, so the exact product photo still shows on their phone.</p>'+
   '<label class="f" for="myCode">Or share this text code instead</label>'+
   '<textarea class="code" id="myCode" readonly></textarea>'+
   '<button class="btn ghost block" onclick="PPapp.copyCode()">Copy my code</button>'+
   '<h3>My cosmetic box ('+myItems.length+')</h3>'+
   (myItems.length?myItems.map(function(i){return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(i)||imgKey(i.img)?(i.photo?'<img class="thumb" src="'+esc(i.photo)+'" alt="" loading="lazy">':photoImgTag(i.img,"thumb","")):'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+' · '+esc(shelfGroupFor(i.type))+' shelf'+'</div></span></div>';}).join("")
-    :'<div class="empty">Your box is empty. Add items on the Box page and they will appear in your QR code.</div>')+
+    :'<div class="empty">Your box is empty. Add items on the Box page and they will appear on your card and in your QR code.</div>')+
   scanSectionHTML()+friendsHTML()+backupHTML()+updateHTML()+versionFooter();
   drawQR();}
 function updateHTML(){return '<h3>App updates</h3><p class="smallprint">PrettyPort checks for a new version by itself when you open it. If a friend says there is an update and you cannot see it yet, tap this button — it fetches the newest version and restarts the app. Your box, posts and profile stay saved on this phone.</p>'+
@@ -1280,7 +1758,7 @@ function drawQR(){var code=encodeProfileCode(state);
     target.innerHTML='<div class="empty">Too much for one QR code</div>';return;}
   if(code.length>1800)msg.textContent="Your box is large, so this QR code is dense — hold the phones steady and close, or share the text code below.";
   if(typeof QRCode!=="undefined"){try{target.innerHTML="";
-    new QRCode(target,{text:code,width:230,height:230,correctLevel:QRCode.CorrectLevel.M});}
+    new QRCode(target,{text:code,width:208,height:208,correctLevel:QRCode.CorrectLevel.M});}
     catch(e){target.innerHTML='<div class="empty">QR code could not be drawn — use the text code below.</div>';}}
   else target.innerHTML='<div class="empty">QR library did not load (no internet?) — use the text code below.</div>';}
 function copyCode(){var ta=document.getElementById("myCode");ta.select();
@@ -1290,8 +1768,10 @@ function copyCode(){var ta=document.getElementById("myCode");ta.select();
 function createProfile(){var name=document.getElementById("pfName").value.trim();
   if(!name){toast("Only your name is required — please add it.");return;}
   state.profile={name:name,username:document.getElementById("pfUser").value.trim(),
-    bio:document.getElementById("pfBio").value.trim(),photo:pendingProfilePhoto||""};
-  save();render();toast("Profile created. Your QR code is ready below.");}
+    title:document.getElementById("pfTitle").value.trim(),
+    bio:document.getElementById("pfBio").value.trim(),photo:pendingProfilePhoto||"",
+    decor:defaultCardDecor(),createdAt:new Date().toISOString().slice(0,10)};
+  save();render();toast("Profile created. Decorate your card below.");}
 function editProfile(){var p=state.profile;
   openSheet('<h3>Edit profile</h3>'+profileFormHTML(p,false)+
   '<div class="rowflex" style="margin-top:20px"><button class="btn pink" style="flex:1" onclick="PPapp.saveProfile()">Save</button>'+
@@ -1299,9 +1779,12 @@ function editProfile(){var p=state.profile;
   bindProfilePhoto();}
 function saveProfile(){var name=document.getElementById("pfName").value.trim();
   if(!name){toast("Name cannot be empty.");return;}
+  var old=state.profile||{};
   state.profile={name:name,username:document.getElementById("pfUser").value.trim(),
+    title:document.getElementById("pfTitle").value.trim(),
     bio:document.getElementById("pfBio").value.trim(),
-    photo:pendingProfilePhoto!==null?pendingProfilePhoto:(state.profile.photo||"")};
+    photo:pendingProfilePhoto!==null?pendingProfilePhoto:(old.photo||""),
+    decor:normalizeCardDecor(old.decor),createdAt:old.createdAt||""};
   save();closeSheet();render();toast("Profile saved.");}
 function scanSectionHTML(){return '<h3>Scan a friend’s QR code</h3>'+
  '<p class="smallprint">Scan a friend’s PrettyPort QR code to see the makeup in their box. '+
@@ -1316,10 +1799,8 @@ function scanSectionHTML(){return '<h3>Scan a friend’s QR code</h3>'+
  '<div id="scannedBox"></div>';}
 function showScanned(data){ui.scanned=data;var box=document.getElementById("scannedBox");
   if(!box)return;
-  box.innerHTML='<div class="card"><b>'+esc(data.name||"PrettyPort user")+'</b>'+
-  (data.username?' <span class="sub">@'+esc(data.username.replace(/^@/,""))+'</span>':"")+
-  (data.bio?'<p class="smallprint">'+esc(data.bio)+'</p>':"")+
-  '<h3 style="margin-top:12px">Their cosmetic box ('+data.items.length+')</h3>'+
+  box.innerHTML=profileCardHTML(data,data.items,{})+
+  '<div class="card"><h3 style="margin-top:0">Their cosmetic box ('+data.items.length+')</h3>'+
   (data.items.length?data.items.map(function(i){
      return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(i)||imgKey(i.img)?(i.photo?'<img class="thumb" src="'+esc(i.photo)+'" alt="" loading="lazy">':photoImgTag(i.img,"thumb","")):'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+'</div></span></div>';}).join("")
     :'<div class="empty">Their box is empty.</div>')+
@@ -1340,10 +1821,9 @@ function friendsHTML(){if(!state.friends.length)return "";
    '<div class="sub">'+f.items.length+' item(s) in their box — tap to view</div></span></button>'+
    '<button class="removerow" onclick="PPapp.deleteFriend('+i+')">Remove</button></div>';}).join("");}
 function viewFriend(i){var f=state.friends[i];if(!f)return;
-  openSheet('<h3>'+esc(f.name)+'</h3>'+(f.username?'<div class="sub">@'+esc(f.username.replace(/^@/,""))+'</div>':"")+
-  (f.bio?'<p style="line-height:1.55">'+esc(f.bio)+'</p>':"")+
+  openSheet(profileCardHTML(f,f.items,{})+
   '<h3>Their cosmetic box ('+f.items.length+')</h3>'+
-  (f.items.length?f.items.map(function(it){return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(it)?'<img class="thumb" src="'+esc(itemPhotoSrc(it))+'" alt="" loading="lazy">':'<span class="dot" style="background:'+(TYPE_COLORS[it.type]||"#c9a0b4")+'">'+esc((it.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(it.name||it.type)+'</span><div class="ps">'+esc([it.brand,it.type,it.shade].filter(Boolean).join(" · "))+'</div></span></div>';}).join("")
+  (f.items.length?f.items.map(function(it){return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(it)||imgKey(it.img)?(it.photo?'<img class="thumb" src="'+esc(itemPhotoSrc(it))+'" alt="" loading="lazy">':photoImgTag(it.img,"thumb","")):'<span class="dot" style="background:'+(TYPE_COLORS[it.type]||"#c9a0b4")+'">'+esc((it.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(it.name||it.type)+'</span><div class="ps">'+esc([it.brand,it.type,it.shade].filter(Boolean).join(" · "))+'</div></span></div>';}).join("")
    :'<div class="empty">Their box is empty.</div>'));}
 function deleteFriend(i){state.friends.splice(i,1);save();render();toast("Friend removed.");}
 function backupHTML(){return '<h3>Backup</h3><p class="smallprint">Export saves your profile, box, posts and friends as one file. Import brings it back on a new phone or after reinstalling.</p>'+
@@ -1360,7 +1840,7 @@ function importClick(){var input=document.getElementById("importFile");
   input.onchange=function(){var file=input.files[0];if(!file)return;
     file.text().then(function(text){try{var imported=parseBackup(text);
       if(!confirm("Replace everything on this phone with this backup?"))return;
-      state=imported;save();render();toast("Backup imported.");}
+      state=imported;appearance=normalizeAppearance(state.settings);applyAppearance();render();toast("Backup imported.");}
       catch(e){toast(e.message||"That file could not be imported.");}});};
   input.click();}
 /* camera scan: BarcodeDetector, else jsQR */
@@ -1394,16 +1874,63 @@ function startScan(){var video=document.getElementById("scanVideo"),msg=document
       s.onerror=function(){msg.textContent="Scanner could not load (no internet?). Paste their text code below instead.";};
       document.head.appendChild(s);}
   }).catch(function(){msg.textContent="Camera permission was not given. You can paste their text code below instead.";});}
+
+/* ---- settings / appearance (v1.9) ---- */
+var appearance=defaultAppearance();
+try{var _savedApp=localStorage.getItem("prettyport-appearance");
+  appearance=normalizeAppearance(_savedApp?JSON.parse(_savedApp):state.settings);}
+catch(e){appearance=normalizeAppearance(state.settings);}
+function systemPrefersDark(){
+  return !!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);}
+function applyAppearance(persist){
+  appearance=normalizeAppearance(appearance);
+  var resolved=resolveAppearance(appearance,systemPrefersDark());
+  document.documentElement.dataset.theme=resolved;
+  document.documentElement.dataset.bg=appearance.bg;
+  var bg=APP_BACKGROUNDS.filter(function(b){return b.id===appearance.bg;})[0]||APP_BACKGROUNDS[0];
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute("content",resolved==="dark"?bg.dark:bg.light);
+  if(persist!==false){
+    try{localStorage.setItem("prettyport-appearance",JSON.stringify(appearance));}catch(e){}
+    state.settings=appearance;save();}
+  return resolved;}
+if(window.matchMedia){
+  var _mq=matchMedia("(prefers-color-scheme: dark)");
+  var _mqFn=function(){if(appearance.mode==="system")applyAppearance(false);};
+  if(_mq.addEventListener)_mq.addEventListener("change",_mqFn);
+  else if(_mq.addListener)_mq.addListener(_mqFn);}
+function settingsSheetHTML(){
+  var modes=[["light","Light"],["dark","Dark"],["system","System"]];
+  return '<h3>Settings</h3>'+
+  '<div class="decorlabel" style="margin-top:6px">Appearance</div>'+
+  '<p class="smallprint">Light is the classic white PrettyPort look. Dark is easy on the eyes at night — your shelves, dictionary, feed, brands, colours and profile card all follow. System follows your phone.</p>'+
+  '<div class="seg" role="group" aria-label="Appearance mode">'+
+  modes.map(function(m){return '<button class="'+(appearance.mode===m[0]?"on":"")+'" aria-pressed="'+(appearance.mode===m[0])+
+    '" onclick="PPapp.setAppearanceMode(\''+m[0]+'\')">'+m[1]+'</button>';}).join("")+'</div>'+
+  '<div class="decorlabel">App background</div>'+
+  '<p class="smallprint">A soft tint behind everything. In dark mode the same tint becomes a deep version. Your profile card keeps its own colours.</p>'+
+  '<div class="decorgrid" style="grid-template-columns:repeat(3,1fr)">'+
+  APP_BACKGROUNDS.map(function(b){
+    return '<button class="decoropt'+(appearance.bg===b.id?" on":"")+'" aria-pressed="'+(appearance.bg===b.id)+
+    '" onclick="PPapp.setAppearanceBg(\''+b.id+'\')"><span class="sw" style="background:linear-gradient(135deg,'+b.light+' 50%,'+b.dark+' 50%)"></span>'+b.name+'</button>';}).join("")+'</div>'+
+  updateHTML()+backupHTML()+
+  '<p class="smallprint" style="margin-top:16px">'+PP_VERSION+' · Account and data live on this phone only. Cloud accounts and sync across phones are phase two.</p>';}
+function openSettings(){openSheet(settingsSheetHTML());}
+function refreshSettings(){var top=sheet.scrollTop;
+  sheet.innerHTML='<button class="x" aria-label="Close" onclick="PPapp.closeSheet()">✕</button>'+settingsSheetHTML();
+  sheet.scrollTop=top;}
+function setAppearanceMode(mode){appearance.mode=mode;applyAppearance();refreshSettings();}
+function setAppearanceBg(bg){appearance.bg=bg;applyAppearance();refreshSettings();}
 window.PPapp={go:go,closeSheet:closeSheet,addItemForm:addItemForm,manualAddForm:manualAddForm,pickBrandStep:pickBrandStep,pickBrand:pickBrand,pickTypeStep:pickTypeStep,pickType:pickType,pickProductStep:pickProductStep,pickProduct:pickProduct,pickShadeChoice:pickShadeChoice,confirmPick:confirmPick,saveItem:saveItem,
  itemDetail:itemDetail,deleteItem:deleteItem,clearEx:clearEx,pickerOther:pickerOther,dictCat:dictCat,brandCountry:brandCountry,
  openBrand:openBrand,backBrands:backBrands,openProduct:openProduct,pickShade:pickShade,addThisToBox:addThisToBox,
  colourDetail:colourDetail,composeForm:composeForm,addOthersRow:addOthersRow,savePost:savePost,
  deletePost:deletePost,sharePost:sharePost,copyShare:copyShare,createProfile:createProfile,
  editProfile:editProfile,saveProfile:saveProfile,copyCode:copyCode,startScan:startScan,pasteScan:pasteScan,
- saveFriend:saveFriend,viewFriend:viewFriend,deleteFriend:deleteFriend,exportBackup:exportBackup,importClick:importClick,checkUpdates:checkUpdates,
+ saveFriend:saveFriend,viewFriend:viewFriend,openSettings:openSettings,setAppearanceMode:setAppearanceMode,setAppearanceBg:setAppearanceBg,openDecorate:openDecorate,setDecor:setDecor,doneDecorate:doneDecorate,downloadCard:downloadCard,shareCard:shareCard,deleteFriend:deleteFriend,exportBackup:exportBackup,importClick:importClick,checkUpdates:checkUpdates,
  pickSuggestion:pickSuggestion,
  findPhotoForm:findPhotoForm,startFresh:startFresh};
-renderTabs();render();
+applyAppearance(false);renderTabs();render();
 if("serviceWorker" in navigator){
   var hadController=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange",function(){
