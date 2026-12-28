@@ -222,8 +222,8 @@ footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 
 <script src="catalogue.js"></script>
 <script>
 "use strict";
-/* ============ PrettyPort PP v1.6.1 — data + pure helpers (testable in Node) ============ */
-var PP_VERSION = "PrettyPort PP v1.6.1";
+/* ============ PrettyPort PP v1.7 — data + pure helpers (testable in Node) ============ */
+var PP_VERSION = "PrettyPort PP v1.7";
 var DICT = [
 {n:"Moisturiser",c:"Skincare",step:3,what:"A cream or gel that adds water and seals it into the skin.",use:"Stops skin feeling dry, tight or flaky, and helps makeup sit smoothly instead of clinging to dry patches.",how:"After cleansing (and serum), smooth a pea-to-coin amount over the whole face, morning and night.",result:"Skin feels soft and comfortable; foundation goes on more evenly."},
 {n:"Serum",c:"Skincare",step:2,what:"A thin, concentrated liquid with active ingredients (for example vitamin C or hyaluronic acid). It is the one sometimes mis-heard as “syrup”.",use:"Targets one concern — dullness, dryness, dark spots — with a stronger dose than a cream.",how:"A few drops pressed into clean skin before moisturiser. A little goes a long way.",result:"Over weeks, skin can look brighter or more hydrated, depending on the type."},
@@ -373,7 +373,7 @@ function ensureBrandPhotos(slug){
   var sc=document.createElement("script");
   /* Retry attempts cache-bust: a chunk requested before it finished
      uploading (or a stale cached copy) must not stick as a white box. */
-  sc.src="photos/"+slug+".js"+(PP_CHUNK_TRIES[slug]>1?"?v=1.6.1&r="+PP_CHUNK_TRIES[slug]:"");
+  sc.src="photos/"+slug+".js"+(PP_CHUNK_TRIES[slug]>1?"?v=1.7&r="+PP_CHUNK_TRIES[slug]:"");
   sc.onload=function(){
     var after=(typeof PP_IMAGES!=="undefined")?Object.keys(PP_IMAGES).length:0;
     if(after>before){PP_CHUNK_STATE[slug]="done";patchLoadedImages();}

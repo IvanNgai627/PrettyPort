@@ -1,4 +1,4 @@
-/* PrettyPort PP v1.6.1 product database — 89 brands, 981 real products.
+/* PrettyPort PP v1.7 product database — 89 brands, 1583 real products.
    Text + brand logos only, so the app opens fast. Product cutout photos
    (transparent, white background removed) live in per-brand chunks
    photos/<brand-slug>.js, loaded lazily when a brand is viewed and then
@@ -46,6 +46,7 @@ var BRANDS = [
   "knownFor": "Seoul's fashion-forward makeup label, known for its lip tints and neutral palettes.",
   "mono": "3CE",
   "color": "#444444",
+  "depth": "expanded",
   "products": [
    {
     "name": "Velvet Lip Tint",
@@ -500,8 +501,7 @@ var BRANDS = [
      "Chill Mint"
     ]
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "4U2",
@@ -548,6 +548,7 @@ var BRANDS = [
   "knownFor": "Minimal Tokyo brand by Kosé, known for single eyeshadows you can customise.",
   "mono": "A",
   "color": "#111111",
+  "depth": "expanded",
   "products": [
    {
     "name": "The Eyeshadow Pearl",
@@ -795,8 +796,7 @@ var BRANDS = [
     "desc": "A cleansing oil that resets skin by removing makeup and daily impurities.",
     "shades": []
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Armani Beauty",
@@ -807,6 +807,7 @@ var BRANDS = [
   "knownFor": "Giorgio Armani makeup known for Luminous Silk foundation.",
   "mono": "AB",
   "color": "#444444",
+  "depth": "expanded",
   "products": [
    {
     "name": "Luminous Silk Foundation",
@@ -821,6 +822,276 @@ var BRANDS = [
     "img": "p:armani-beauty-lip-maestro",
     "desc": "Velvet matte liquid lipstick with intense colour.",
     "shades": []
+   },
+   {
+    "name": "Power Fabric+ Foundation",
+    "type": "Foundation",
+    "img": "p:armani-beauty-power-fabric-foundation",
+    "desc": "A longwear matte foundation with full coverage and a weightless second-skin feel.",
+    "shades": [
+     "2",
+     "4",
+     "6",
+     "8"
+    ]
+   },
+   {
+    "name": "Designer Glow Foundation",
+    "type": "Foundation",
+    "img": "p:armani-beauty-designer-glow-foundation",
+    "desc": "A radiant revitalising foundation that brightens skin with a silky glow.",
+    "shades": [
+     "1",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   {
+    "name": "Skin Tint Longwear & Care",
+    "type": "BB / CC Cream",
+    "img": "p:armani-beauty-skin-tint-longwear-care",
+    "desc": "A tinted serum with light coverage and skincare care for a fresh natural finish.",
+    "shades": [
+     "2",
+     "4",
+     "6",
+     "8"
+    ]
+   },
+   {
+    "name": "Luminous Silk Concealer",
+    "type": "Concealer",
+    "img": "p:armani-beauty-luminous-silk-concealer",
+    "desc": "A hydrating brightening concealer that covers dark circles with a luminous finish.",
+    "shades": [
+     "2",
+     "4",
+     "6",
+     "8"
+    ]
+   },
+   {
+    "name": "Luminous Silk Illuminating Primer",
+    "type": "Primer",
+    "img": "p:armani-beauty-luminous-silk-illuminating-primer",
+    "desc": "A glow-extending primer that smooths skin and boosts foundation radiance.",
+    "shades": [
+     "Original"
+    ]
+   },
+   {
+    "name": "Luminous Silk Glow Fusion Powder",
+    "type": "Powder",
+    "img": "p:armani-beauty-luminous-silk-glow-fusion-powder",
+    "desc": "A silky glow powder that sets makeup and adds soft luminosity without shine.",
+    "shades": [
+     "2",
+     "4",
+     "6",
+     "8"
+    ]
+   },
+   {
+    "name": "Luminous Silk Glow Blush",
+    "type": "Blush",
+    "img": "p:armani-beauty-luminous-silk-glow-blush",
+    "desc": "A silky powder blush that gives cheeks a radiant, healthy flush.",
+    "shades": [
+     "50 Euphoric",
+     "51 Amore",
+     "52 Ecstasy"
+    ]
+   },
+   {
+    "name": "Luminous Silk Cheek Tint",
+    "type": "Blush",
+    "img": "p:armani-beauty-luminous-silk-cheek-tint",
+    "desc": "A lightweight liquid blush tint that melts into skin for a natural flush.",
+    "shades": [
+     "50.5 Rosy Peach",
+     "53 Bold Pink",
+     "62 Delicate Mauve"
+    ]
+   },
+   {
+    "name": "Luminous Silk Cheek Tint Shine",
+    "type": "Blush",
+    "img": "p:armani-beauty-luminous-silk-cheek-tint-shine",
+    "desc": "A shiny liquid blush that adds colour and glow in one swipe.",
+    "shades": [
+     "50S Rosy Peach Shine",
+     "53S Bold Pink Shine"
+    ]
+   },
+   {
+    "name": "Dolci Blush",
+    "type": "Blush",
+    "img": "p:armani-beauty-dolci-blush",
+    "desc": "A sweet-toned blush for a soft, fresh pop of colour on cheeks.",
+    "shades": [
+     "Dolci"
+    ]
+   },
+   {
+    "name": "Luminous Silk Bronzing Powder",
+    "type": "Bronzer",
+    "img": "p:armani-beauty-luminous-silk-bronzing-powder",
+    "desc": "A silky bronzing powder for a natural, sun-kissed warmth.",
+    "shades": [
+     "90",
+     "100",
+     "110"
+    ]
+   },
+   {
+    "name": "Luminous Silk Acqua Highlighter",
+    "type": "Highlighter",
+    "img": "p:armani-beauty-luminous-silk-acqua-highlighter",
+    "desc": "A water-based liquid highlighter that gives a fresh, dewy glow.",
+    "shades": [
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   {
+    "name": "Fluid Sheer Glow Enhancer",
+    "type": "Highlighter",
+    "img": "p:armani-beauty-fluid-sheer-glow-enhancer",
+    "desc": "A sheer glow enhancer that can be mixed with foundation or used as highlighter and blush.",
+    "shades": [
+     "2",
+     "7",
+     "8",
+     "10"
+    ]
+   },
+   {
+    "name": "Lip Power Lipstick",
+    "type": "Lipstick",
+    "img": "p:armani-beauty-lip-power-lipstick",
+    "desc": "A longwear satin lipstick with vivid colour and a comfortable, hydrating feel.",
+    "shades": [
+     "400 Four Hundred",
+     "102 Romanza",
+     "104 Selfless",
+     "502 Desire"
+    ]
+   },
+   {
+    "name": "Lip Power Matte Lipstick",
+    "type": "Lipstick",
+    "img": "p:armani-beauty-lip-power-matte-lipstick",
+    "desc": "A matte lipstick with intense colour and a soft, non-drying finish.",
+    "shades": [
+     "111 Sand",
+     "400 Four Hundred",
+     "108 In Love"
+    ]
+   },
+   {
+    "name": "Lip Maestro Satin Lipstick",
+    "type": "Lipstick",
+    "img": "p:armani-beauty-lip-maestro-satin-lipstick",
+    "desc": "A satin liquid lipstick with rich colour and a luminous, comfortable finish.",
+    "shades": [
+     "400",
+     "107",
+     "206"
+    ]
+   },
+   {
+    "name": "Prisma Glass Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:armani-beauty-prisma-glass-lip-gloss",
+    "desc": "A glossy lip gloss that gives glass-like shine with a cushiony feel.",
+    "shades": [
+     "01 Clear Shine",
+     "02 Candy Halo",
+     "07 Nude Glow"
+    ]
+   },
+   {
+    "name": "Prisma Flash Lip Balm",
+    "type": "Lip Balm",
+    "img": "p:armani-beauty-prisma-flash-lip-balm",
+    "desc": "A glossy colour lip balm that nourishes lips with a hint of shine.",
+    "shades": [
+     "01",
+     "02",
+     "03"
+    ]
+   },
+   {
+    "name": "Eye Tint Liquid Eyeshadow",
+    "type": "Eyeshadow",
+    "img": "p:armani-beauty-eye-tint-liquid-eyeshadow",
+    "desc": "A long-lasting liquid eyeshadow that blends easily and sets without creasing.",
+    "shades": [
+     "11 Rose Ashes",
+     "12 Gold Ashes",
+     "22M Cashew",
+     "27 Sunset"
+    ]
+   },
+   {
+    "name": "Eyes to Kill Stellar Eyeshadow",
+    "type": "Eyeshadow",
+    "img": "p:armani-beauty-eyes-to-kill-stellar-eyeshadow",
+    "desc": "A shimmering powder eyeshadow with intense sparkle and smooth payoff.",
+    "shades": [
+     "2 Halo",
+     "4 Amethyst",
+     "5 Midnight"
+    ]
+   },
+   {
+    "name": "Vertigo Lift Mascara",
+    "type": "Mascara",
+    "img": "p:armani-beauty-vertigo-lift-mascara",
+    "desc": "A lengthening mascara that lifts and separates lashes for a wide-eye look.",
+    "shades": [
+     "Black"
+    ]
+   },
+   {
+    "name": "Smooth Silk Eye Pencil",
+    "type": "Eyeliner",
+    "img": "p:armani-beauty-smooth-silk-eye-pencil",
+    "desc": "A smooth eye pencil that glides on for soft or smoky definition.",
+    "shades": [
+     "4 Black",
+     "12 Brown"
+    ]
+   },
+   {
+    "name": "Eye & Brow Maestro",
+    "type": "Brow Pencil / Gel",
+    "img": "p:armani-beauty-eye-brow-maestro",
+    "desc": "A multi-use cream for brows, eyeliner, eyeshadow and contour in one pot.",
+    "shades": [
+     "2 Wenge Wood",
+     "4 Amaretto"
+    ]
+   },
+   {
+    "name": "Crema Nera Supreme Reviving Cream",
+    "type": "Moisturiser",
+    "img": "p:armani-beauty-crema-nera-supreme-reviving-cream",
+    "desc": "A luxury anti-ageing cream that firms, smooths and revives skin radiance.",
+    "shades": [
+     "Original"
+    ]
+   },
+   {
+    "name": "Sì Eau de Parfum",
+    "type": "Fragrance",
+    "img": "p:armani-beauty-si-eau-de-parfum",
+    "desc": "A modern chypre perfume with blackcurrant, rose and vanilla notes.",
+    "shades": [
+     "Original"
+    ]
    }
   ]
  },
@@ -894,6 +1165,7 @@ var BRANDS = [
   "knownFor": "Korean brand famous for Clean It Zero cleansing balm.",
   "mono": "BC",
   "color": "#5b8c5a",
+  "depth": "expanded",
   "products": [
    {
     "name": "Clean It Zero Cleansing Balm Original",
@@ -1165,8 +1437,7 @@ var BRANDS = [
     "desc": "A hydrating serum-primer that boosts glow under makeup.",
     "shades": []
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Barry M",
@@ -1267,6 +1538,7 @@ var BRANDS = [
   "knownFor": "Cute, affordable Japanese drugstore makeup with surprisingly good quality.",
   "mono": "Ca",
   "color": "#e75480",
+  "fullRange": true,
   "products": [
    {
     "name": "Mermaid Skin Gel UV (Oil Block)",
@@ -2220,8 +2492,7 @@ var BRANDS = [
      "Berry Bloom"
     ]
    }
-  ],
-  "fullRange": true
+  ]
  },
  {
   "name": "Carslan",
@@ -2232,6 +2503,7 @@ var BRANDS = [
   "knownFor": "Long-running Chinese makeup brand known for mascara and base makeup.",
   "mono": "C",
   "color": "#111111",
+  "depth": "expanded",
   "products": [
    {
     "name": "Dual-Head Mascara",
@@ -2251,6 +2523,249 @@ var BRANDS = [
      "01",
      "02",
      "03"
+    ]
+   },
+   {
+    "name": "Black Magnet Soft Focus Foundation",
+    "type": "Foundation",
+    "img": "p:carslan-black-magnet-soft-focus-foundation",
+    "desc": "A soft-focus liquid foundation that controls oil and blurs pores with long-lasting coverage.",
+    "shades": [
+     "P02"
+    ]
+   },
+   {
+    "name": "Black Magnet Loose Powder",
+    "type": "Powder",
+    "img": "p:carslan-black-magnet-loose-powder",
+    "desc": "A loose setting powder that absorbs oil and keeps makeup matte and fresh.",
+    "shades": [
+     "01",
+     "02",
+     "03"
+    ]
+   },
+   {
+    "name": "Black Magnet Pressed Powder",
+    "type": "Powder",
+    "img": "p:carslan-black-magnet-pressed-powder",
+    "desc": "A pressed setting powder that controls shine and blurs pores for a soft-focus finish.",
+    "shades": [
+     "01 Dry Skin",
+     "02 Oily Skin",
+     "03 Sensitive Skin"
+    ]
+   },
+   {
+    "name": "Black Magnet Primer Cream",
+    "type": "Primer",
+    "img": "p:carslan-black-magnet-primer-cream",
+    "desc": "A moisturising primer cream that grips makeup and helps it last longer.",
+    "shades": []
+   },
+   {
+    "name": "Black Magnet Cushion Foundation",
+    "type": "Foundation",
+    "img": "p:carslan-black-magnet-cushion-foundation",
+    "desc": "A cushion foundation with oil control for a smooth, long-wearing base.",
+    "shades": [
+     "01"
+    ]
+   },
+   {
+    "name": "Black Magnet Setting Spray",
+    "type": "Setting Spray",
+    "img": "p:carslan-black-magnet-setting-spray",
+    "desc": "A setting spray that locks makeup in place and controls shine.",
+    "shades": []
+   },
+   {
+    "name": "Little Milk Cat Foundation",
+    "type": "Foundation",
+    "img": "p:carslan-little-milk-cat-foundation",
+    "desc": "A moisturising cat-themed foundation for dry skin with a dewy, even finish.",
+    "shades": [
+     "N01"
+    ]
+   },
+   {
+    "name": "Little Night Cat Foundation",
+    "type": "Foundation",
+    "img": "p:carslan-little-night-cat-foundation",
+    "desc": "A long-wearing cat-themed foundation for oily skin with oil control.",
+    "shades": [
+     "N01"
+    ]
+   },
+   {
+    "name": "Little Mixed Cat Foundation",
+    "type": "Foundation",
+    "img": "p:carslan-little-mixed-cat-foundation",
+    "desc": "A cat-themed foundation for combination skin that balances moisture and oil control.",
+    "shades": [
+     "W01"
+    ]
+   },
+   {
+    "name": "Little Mixed Cat Cushion Foundation",
+    "type": "Foundation",
+    "img": "p:carslan-little-mixed-cat-cushion-foundation",
+    "desc": "A cushion foundation for combination skin with a fresh, even finish.",
+    "shades": [
+     "P01"
+    ]
+   },
+   {
+    "name": "White Magnet Sunscreen Foundation",
+    "type": "Foundation",
+    "img": "p:carslan-white-magnet-sunscreen-foundation",
+    "desc": "A sunscreen foundation that protects skin while evening out skin tone.",
+    "shades": [
+     "01"
+    ]
+   },
+   {
+    "name": "White Magnet Sunscreen Pressed Powder",
+    "type": "Powder",
+    "img": "p:carslan-white-magnet-sunscreen-pressed-powder",
+    "desc": "A pressed powder with sun protection that sets makeup and controls shine.",
+    "shades": [
+     "01",
+     "02"
+    ]
+   },
+   {
+    "name": "White Magnet Sunscreen Loose Powder",
+    "type": "Powder",
+    "img": "p:carslan-white-magnet-sunscreen-loose-powder",
+    "desc": "A loose powder with sun protection for a soft, matte setting finish.",
+    "shades": [
+     "01",
+     "02"
+    ]
+   },
+   {
+    "name": "White Ampoule Foundation",
+    "type": "Foundation",
+    "img": "p:carslan-white-ampoule-foundation",
+    "desc": "An essence ampoule foundation for a moisturised, radiant base.",
+    "shades": [
+     "P01"
+    ]
+   },
+   {
+    "name": "Black Obsidian Foundation",
+    "type": "Foundation",
+    "img": "p:carslan-black-obsidian-foundation",
+    "desc": "A premium liquid foundation for a smooth, polished, long-wearing base.",
+    "shades": [
+     "P01"
+    ]
+   },
+   {
+    "name": "All-Star Tone-Up Cream Moisturizing",
+    "type": "Primer",
+    "img": "p:carslan-all-star-tone-up-cream-moisturizing",
+    "desc": "A tone-up cream that brightens skin tone with a moisturising, natural finish.",
+    "shades": []
+   },
+   {
+    "name": "Dual-Core Lipstick",
+    "type": "Lipstick",
+    "img": "p:carslan-dual-core-lipstick",
+    "desc": "A dual-core lipstick with a nourishing centre for colour and lip care in one.",
+    "shades": [
+     "17"
+    ]
+   },
+   {
+    "name": "Velvet Matte Lipstick",
+    "type": "Lipstick",
+    "img": "p:carslan-velvet-matte-lipstick",
+    "desc": "A velvet matte lipstick with rich colour and a soft, smooth finish.",
+    "shades": [
+     "16"
+    ]
+   },
+   {
+    "name": "Water Kiss Lipstick",
+    "type": "Lipstick",
+    "img": "p:carslan-water-kiss-lipstick",
+    "desc": "A watery glossy lipstick for juicy, shiny lip colour.",
+    "shades": [
+     "W01"
+    ]
+   },
+   {
+    "name": "Mist Kiss Lipstick",
+    "type": "Lipstick",
+    "img": "p:carslan-mist-kiss-lipstick",
+    "desc": "A misty matte lipstick for soft, blurred lip colour.",
+    "shades": [
+     "M04",
+     "M06",
+     "M33",
+     "M35"
+    ]
+   },
+   {
+    "name": "Essence Lipstick Sheer Glow",
+    "type": "Lipstick",
+    "img": "p:carslan-essence-lipstick-sheer-glow",
+    "desc": "A sheer essence lipstick that colours lips with a light, glossy glow.",
+    "shades": [
+     "J301"
+    ]
+   },
+   {
+    "name": "Tinted Lip Essence",
+    "type": "Lip Gloss / Tint",
+    "img": "p:carslan-tinted-lip-essence",
+    "desc": "A tinted lip essence that moisturises lips with a glossy wash of colour.",
+    "shades": [
+     "G101"
+    ]
+   },
+   {
+    "name": "Wave Lipstick Pen",
+    "type": "Lipstick",
+    "img": "p:carslan-wave-lipstick-pen",
+    "desc": "A wave-shaped lipstick pen with watery glow colour and a hydrating feel.",
+    "shades": [
+     "G01 Lazy Brown",
+     "G02 Jubilant Apricot",
+     "G03 Joyful Peach",
+     "G04 Cool Pink",
+     "G05 Unfettered Rose",
+     "G06 Bright Lychee"
+    ]
+   },
+   {
+    "name": "Big Eye Lengthening Mascara",
+    "type": "Mascara",
+    "img": "p:carslan-big-eye-lengthening-mascara",
+    "desc": "A lengthening mascara for bigger-looking eyes with defined, curled lashes.",
+    "shades": [
+     "Black",
+     "Brown"
+    ]
+   },
+   {
+    "name": "Big Eye 9-Colour Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:carslan-big-eye-9-colour-eyeshadow-palette",
+    "desc": "A nine-colour eyeshadow palette for bigger-looking eyes with matte and shimmer shades.",
+    "shades": [
+     "01"
+    ]
+   },
+   {
+    "name": "Triangular Eyebrow Pencil",
+    "type": "Brow Pencil / Gel",
+    "img": "p:carslan-triangular-eyebrow-pencil",
+    "desc": "A triangular-tip eyebrow pencil for natural, hair-like brow strokes.",
+    "shades": [
+     "01"
     ]
    }
   ]
@@ -2324,6 +2839,7 @@ var BRANDS = [
   "knownFor": "Affordable Japanese drugstore makeup famous for glow and primers.",
   "mono": "C",
   "color": "#444444",
+  "depth": "expanded",
   "products": [
    {
     "name": "Pearl Glow Highlight",
@@ -2695,8 +3211,7 @@ var BRANDS = [
      "20 Green"
     ]
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Chanel",
@@ -2707,6 +3222,7 @@ var BRANDS = [
   "knownFor": "French luxury house famous for timeless lipstick, foundation and the interlocking-CC compact.",
   "mono": "Ch",
   "color": "#111111",
+  "depth": "expanded",
   "products": [
    {
     "name": "Rouge Coco Lipstick",
@@ -2763,6 +3279,330 @@ var BRANDS = [
     "type": "Serum",
     "img": "p:chanel-hydra-beauty-micro-serum",
     "desc": "A hydrating face serum with tiny camellia micro-droplets that melt into skin. It helps skin feel plumper and look more radiant.",
+    "shades": []
+   },
+   {
+    "name": "Le Rouge Duo Ultra Tenue Liquid Lip Colour",
+    "type": "Lipstick",
+    "img": "p:chanel-le-rouge-duo-ultra-tenue-liquid-lip-colour",
+    "desc": "A double-ended liquid lipstick with intense colour on one side and a clear gloss on the other. It is made to stay put through the day without drying lips out.",
+    "shades": [
+     "40 Light Rose",
+     "43 Sensual Rose",
+     "47 Daring Red",
+     "48 Soft Rose",
+     "69 Tender Beige",
+     "112 Chic Rosewood"
+    ]
+   },
+   {
+    "name": "Les Beiges Water-Fresh Tint",
+    "type": "Foundation",
+    "img": "p:chanel-les-beiges-water-fresh-tint",
+    "desc": "A very light skin tint with tiny pigment droplets that burst as you blend. It evens tone gently and leaves a fresh, bare-skin glow.",
+    "shades": [
+     "LIGHT",
+     "Medium Light",
+     "MEDIUM",
+     "Medium Plus",
+     "Light Deep",
+     "Medium Deep"
+    ]
+   },
+   {
+    "name": "Rouge Coco Hydra Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:chanel-rouge-coco-hydra-gloss",
+    "desc": "A hydrating, high-shine lip gloss with a smooth, non-sticky feel. It adds sheer colour and a polished glossy finish.",
+    "shades": [
+     "BOURG.",
+     "ICING",
+     "Impertinent",
+     "432 Cristal",
+     "434 Reflet",
+     "436 Solaire"
+    ]
+   },
+   {
+    "name": "Ultra Le Teint Foundation",
+    "type": "Foundation",
+    "img": "p:chanel-ultra-le-teint-foundation",
+    "desc": "A long-wear foundation with a flawless matte finish that still feels comfortable. It gives buildable coverage for a smooth, even complexion.",
+    "shades": [
+     "BD01",
+     "B10",
+     "BD11",
+     "BR12",
+     "B20",
+     "BD21"
+    ]
+   },
+   {
+    "name": "Rouge Coco Flash",
+    "type": "Lipstick",
+    "img": "p:chanel-rouge-coco-flash",
+    "desc": "A shiny, balm-like lipstick that glides on with sheer-to-medium colour. It keeps lips feeling soft with a glossy finish.",
+    "shades": [
+     "78 Emotion",
+     "91 Bohème",
+     "82 Live",
+     "84 Immédiat",
+     "56 Moment",
+     "97 Ferveur"
+    ]
+   },
+   {
+    "name": "N°1 de Chanel Revitalizing Foundation",
+    "type": "Foundation",
+    "img": "p:chanel-n1-de-chanel-revitalizing-foundation",
+    "desc": "A skincare-infused foundation with red camellia extract for a radiant, even finish. It covers lightly while helping skin look smoother.",
+    "shades": [
+     "BD01",
+     "B10",
+     "BR12",
+     "B20",
+     "BR22",
+     "BD21"
+    ]
+   },
+   {
+    "name": "Le Crayon Lèvres Lip Pencil",
+    "type": "Lip Liner",
+    "img": "p:chanel-le-crayon-levres-lip-pencil",
+    "desc": "A precise lip pencil for outlining and filling lips before lipstick. It helps stop colour feathering and makes lipstick last longer.",
+    "shades": [
+     "Clear 152",
+     "Beige Naturel 156",
+     "Rose Naturel 158",
+     "Pivoine 164",
+     "Nude Brun 162",
+     "Rose Vif 166"
+    ]
+   },
+   {
+    "name": "Les Beiges Healthy Glow Natural Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:chanel-les-beiges-healthy-glow-natural-eyeshadow-palette",
+    "desc": "A five-shade eyeshadow palette in soft, natural tones. The shades blend easily for a fresh, sun-kissed eye look.",
+    "shades": [
+     "WARM",
+     "SOFT",
+     "COOL"
+    ]
+   },
+   {
+    "name": "Stylo Yeux Waterproof Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:chanel-stylo-yeux-waterproof-eyeliner",
+    "desc": "A waterproof eyeliner pencil that glides on smoothly and stays in place. It is good for lining the lash line or waterline without smudging.",
+    "shades": [
+     "10 Ébène",
+     "20 Espresso",
+     "36 Prune Intense",
+     "38 Bleu Métal",
+     "42 Gris Graphite",
+     "46 Vert Émeraude"
+    ]
+   },
+   {
+    "name": "N°1 de Chanel Lip and Cheek Balm",
+    "type": "Blush",
+    "img": "p:chanel-n1-de-chanel-lip-and-cheek-balm",
+    "desc": "A multi-use balm that adds a sheer flush of colour to cheeks and lips. It melts into skin for a natural, dewy finish.",
+    "shades": [
+     "1 Red Camellia",
+     "2 Healthy Pink",
+     "3 Vital Beige",
+     "4 Wakeup Pink",
+     "5 Lively Rosewood",
+     "6 Berry Boost"
+    ]
+   },
+   {
+    "name": "Baume Essentiel Glow Stick",
+    "type": "Highlighter",
+    "img": "p:chanel-baume-essentiel-glow-stick",
+    "desc": "A sheer glow stick that adds a wet-looking shine to cheekbones and eyelids. It gives skin a fresh, highlighted finish without glitter.",
+    "shades": [
+     "ROSÉE",
+     "Scintillement",
+     "Sculpting"
+    ]
+   },
+   {
+    "name": "Ultra Le Teint Le Correcteur Concealer",
+    "type": "Concealer",
+    "img": "p:chanel-ultra-le-teint-le-correcteur-concealer",
+    "desc": "A long-wear concealer that covers dark circles and blemishes with a natural matte finish. A little goes a long way.",
+    "shades": [
+     "BD01",
+     "BR02",
+     "B10",
+     "BD11",
+     "BR12",
+     "B20"
+    ]
+   },
+   {
+    "name": "Rouge Allure Velvet",
+    "type": "Lipstick",
+    "img": "p:chanel-rouge-allure-velvet",
+    "desc": "Chanel's luminous matte lipstick in the click-open black case. It gives intense colour with a soft, velvety finish.",
+    "shades": [
+     "76 Versatile",
+     "77 Affranchie",
+     "78 Inimitable",
+     "79 Élégante",
+     "45 Intense",
+     "47 Flamboyante"
+    ]
+   },
+   {
+    "name": "Les 4 Ombres Eyeshadow Quad",
+    "type": "Eyeshadow",
+    "img": "p:chanel-les-4-ombres-eyeshadow-quad",
+    "desc": "The classic four-shade eyeshadow compact in the black CC case. Each quad mixes matte and shimmer shades for a complete eye look.",
+    "shades": [
+     "79 Spices",
+     "266 Tissé Essentiel"
+    ]
+   },
+   {
+    "name": "Les Beiges Water-Fresh Blush",
+    "type": "Blush",
+    "img": "p:chanel-les-beiges-water-fresh-blush",
+    "desc": "A light gel blush with pigment droplets that blend into a sheer, fresh flush. It looks like natural colour coming through skin.",
+    "shades": [
+     "Intense Coral",
+     "Light Peach",
+     "Light Pink",
+     "Warm Pink"
+    ]
+   },
+   {
+    "name": "Joues Contraste Intense Cream-To-Powder Blush",
+    "type": "Blush",
+    "img": "p:chanel-joues-contraste-intense-cream-to-powder-blush",
+    "desc": "A cream-to-powder blush with stronger colour payoff than the classic powder. It blends smoothly and sets to a soft matte finish.",
+    "shades": [
+     "Rose Radiant",
+     "Beige Éclatant",
+     "Rose Ardent",
+     "Grenat Profond",
+     "Rouge Franc"
+    ]
+   },
+   {
+    "name": "Rouge Allure Liquid Velvet",
+    "type": "Lipstick",
+    "img": "p:chanel-rouge-allure-liquid-velvet",
+    "desc": "An intense matte liquid lipstick with a blurring, smoothing effect. It wears for hours while feeling light on lips.",
+    "shades": [
+     "238 Emotive",
+     "242 Saisissante",
+     "244 Palpitante",
+     "202 Secrète",
+     "224 Passionnante",
+     "226 Séduisante"
+    ]
+   },
+   {
+    "name": "Ombre Essentielle Eyeshadow",
+    "type": "Eyeshadow",
+    "img": "p:chanel-ombre-essentielle-eyeshadow",
+    "desc": "A single long-wearing eyeshadow in matte, satin and metallic finishes. It can be worn alone or layered for more depth.",
+    "shades": [
+     "220 Blanc Perle",
+     "222 Jade Facetté",
+     "228 Rose Charnel",
+     "232 Lilas Poudré",
+     "234 Beige Sable",
+     "236 Brun Talpa"
+    ]
+   },
+   {
+    "name": "Noir Allure Mascara",
+    "type": "Mascara",
+    "img": "p:chanel-noir-allure-mascara",
+    "desc": "A volumising mascara in a sleek black-and-gold tube. It builds full, defined lashes with a deep black finish.",
+    "shades": [
+     "10 Noir"
+    ]
+   },
+   {
+    "name": "Inimitable Mascara",
+    "type": "Mascara",
+    "img": "p:chanel-inimitable-mascara",
+    "desc": "A multi-effect mascara for volume, length, curl and separation in one. The brush coats each lash for a defined, fanned-out look.",
+    "shades": [
+     "10 Noir"
+    ]
+   },
+   {
+    "name": "La Base Illuminatrice Primer",
+    "type": "Primer",
+    "img": "p:chanel-la-base-illuminatrice-primer",
+    "desc": "A glowing makeup primer that smooths skin and adds radiance before foundation. It helps makeup apply more evenly and last longer.",
+    "shades": []
+   },
+   {
+    "name": "Poudre Universelle Libre Loose Powder",
+    "type": "Powder",
+    "img": "p:chanel-poudre-universelle-libre-loose-powder",
+    "desc": "A fine loose setting powder for a natural, shine-free finish. It sets makeup without looking heavy or cakey.",
+    "shades": [
+     "10 Translucent",
+     "12 Light Medium",
+     "20 Medium",
+     "30 Medium Plus",
+     "40 Intense Medium",
+     "50 Medium Plus"
+    ]
+   },
+   {
+    "name": "Stylo Sourcils Haute Précision Brow Pencil",
+    "type": "Brow Pencil / Gel",
+    "img": "p:chanel-stylo-sourcils-haute-precision-brow-pencil",
+    "desc": "A microfine eyebrow pencil for drawing hair-like strokes. It fills sparse areas precisely with a natural finish.",
+    "shades": [
+     "150 Auburn"
+    ]
+   },
+   {
+    "name": "Le Vernis Nail Colour",
+    "type": "Nail Polish",
+    "img": "p:chanel-le-vernis-nail-colour",
+    "desc": "A long-wear nail polish in Chanel's signature glass bottle. It gives glossy colour with a smooth, even finish.",
+    "shades": [
+     "147 Incendiaire"
+    ]
+   },
+   {
+    "name": "UV Essentiel SPF 50 Sunscreen",
+    "type": "Sunscreen / SPF",
+    "img": "p:chanel-uv-essentiel-spf-50-sunscreen",
+    "desc": "A lightweight daily sunscreen with SPF 50 that sits well under makeup. It protects against UV while keeping skin comfortable.",
+    "shades": []
+   },
+   {
+    "name": "La Mousse Cleansing Cream-To-Foam",
+    "type": "Cleanser",
+    "img": "p:chanel-la-mousse-cleansing-cream-to-foam",
+    "desc": "A rich cleansing cream that turns into a soft foam with water. It removes makeup and impurities without leaving skin tight.",
+    "shades": []
+   },
+   {
+    "name": "Le Lift Crème",
+    "type": "Moisturiser",
+    "img": "p:chanel-le-lift-creme",
+    "desc": "A firming face cream aimed at wrinkles and loss of firmness. It leaves skin feeling smoother and more supple.",
+    "shades": []
+   },
+   {
+    "name": "Coco Mademoiselle Eau de Parfum",
+    "type": "Fragrance",
+    "img": "p:chanel-coco-mademoiselle-eau-de-parfum",
+    "desc": "Chanel's famous fresh-oriental perfume with orange, jasmine and patchouli. A bright, elegant scent that works day or night.",
     "shades": []
    }
   ]
@@ -2852,6 +3692,7 @@ var BRANDS = [
   "knownFor": "French skincare-led brand known for Double Serum and lip oils.",
   "mono": "C",
   "color": "#b76e79",
+  "depth": "expanded",
   "products": [
    {
     "name": "Lip Comfort Oil",
@@ -2866,6 +3707,311 @@ var BRANDS = [
     "img": "p:clarins-double-serum",
     "desc": "Anti-ageing face serum in a double-chamber bottle.",
     "shades": []
+   },
+   {
+    "name": "Joli Rouge Lipstick",
+    "type": "Lipstick",
+    "img": "p:clarins-joli-rouge-lipstick",
+    "desc": "A creamy satin lipstick that gives rich colour with a caring, comfortable feel. The refillable case can be kept and refilled.",
+    "shades": [
+     "742 Joli Rouge",
+     "705 Soft Berry",
+     "757 Nude Brick",
+     "744 Plum"
+    ]
+   },
+   {
+    "name": "Joli Rouge Velvet Lipstick",
+    "type": "Lipstick",
+    "img": "p:clarins-joli-rouge-velvet-lipstick",
+    "desc": "The velvet-matte version of Joli Rouge, with intense colour and a soft luminous matte finish.",
+    "shades": [
+     "742V Joli Rouge",
+     "705V Soft Berry",
+     "760V Pink Cranberry"
+    ]
+   },
+   {
+    "name": "Natural Lip Perfector",
+    "type": "Lip Gloss / Tint",
+    "img": "p:clarins-natural-lip-perfector",
+    "desc": "A hydrating lip gloss that adds sheer colour, shine and a plumper-looking finish.",
+    "shades": [
+     "01 Rose Shimmer",
+     "05 Candy Shimmer",
+     "19 Intense Smoky Rose",
+     "21 Soft Pink Glow"
+    ]
+   },
+   {
+    "name": "Water Lip Stain",
+    "type": "Lip Gloss / Tint",
+    "img": "p:clarins-water-lip-stain",
+    "desc": "A water-light lip stain that colours lips for hours without transfer. Layer it for a stronger tint.",
+    "shades": [
+     "01 Rose Water",
+     "03 Red Water",
+     "04 Violet Water",
+     "09 Deep Red Water"
+    ]
+   },
+   {
+    "name": "Lip Oil Balm",
+    "type": "Lip Balm",
+    "img": "p:clarins-lip-oil-balm",
+    "desc": "Clarins' lip oil turned into a balm stick for soft, shiny, nourished lips with a hint of colour.",
+    "shades": [
+     "01 Pale Pink",
+     "02 Pitaya",
+     "03 Lychee",
+     "04 Almond"
+    ]
+   },
+   {
+    "name": "Skin Illusion Foundation SPF 15",
+    "type": "Foundation",
+    "img": "p:clarins-skin-illusion-foundation-spf-15",
+    "desc": "A lightweight liquid foundation with a natural radiant finish that lets skin look like skin.",
+    "shades": [
+     "103 Ivory",
+     "105 Nude",
+     "108 Sand",
+     "110 Honey"
+    ]
+   },
+   {
+    "name": "Skin Illusion Velvet Foundation",
+    "type": "Foundation",
+    "img": "p:clarins-skin-illusion-velvet-foundation",
+    "desc": "A hydrating foundation with a natural matte velvet finish and buildable coverage.",
+    "shades": [
+     "103N Ivory",
+     "105N Nude",
+     "108N Sand"
+    ]
+   },
+   {
+    "name": "Skin Illusion Full Coverage Foundation",
+    "type": "Foundation",
+    "img": "p:clarins-skin-illusion-full-coverage-foundation",
+    "desc": "A longwear matte foundation with full coverage that still feels comfortable on skin.",
+    "shades": [
+     "105N Nude",
+     "108N Sand",
+     "110N Honey",
+     "114N Cappuccino"
+    ]
+   },
+   {
+    "name": "Skin Illusion Tinted Moisturizer SPF 25",
+    "type": "BB / CC Cream",
+    "img": "p:clarins-skin-illusion-tinted-moisturizer-spf-25",
+    "desc": "A tinted moisturiser with hyaluronic acid that evens skin tone with a radiant finish and SPF 25.",
+    "shades": [
+     "01 Light",
+     "02 Light Medium",
+     "03 Medium",
+     "04 Medium Deep"
+    ]
+   },
+   {
+    "name": "Tinted Oleo-Serum",
+    "type": "Foundation",
+    "img": "p:clarins-tinted-oleo-serum",
+    "desc": "A tinted serum foundation with nourishing oils for a fresh, dewy, skin-like glow.",
+    "shades": [
+     "01",
+     "02",
+     "03",
+     "04"
+    ]
+   },
+   {
+    "name": "Double Serum Foundation",
+    "type": "Foundation",
+    "img": "p:clarins-double-serum-foundation",
+    "desc": "A 2-in-1 serum foundation inspired by Double Serum, with luminous satin coverage and age-defying care.",
+    "shades": [
+     "L3N",
+     "L5N",
+     "M1N",
+     "M3N"
+    ]
+   },
+   {
+    "name": "Instant Concealer",
+    "type": "Concealer",
+    "img": "p:clarins-instant-concealer",
+    "desc": "A smoothing longwear concealer that brightens dark circles and covers blemishes.",
+    "shades": [
+     "01 Light",
+     "02 Medium",
+     "03 Medium Deep"
+    ]
+   },
+   {
+    "name": "SOS Primer",
+    "type": "Primer",
+    "img": "p:clarins-sos-primer",
+    "desc": "A colour-correcting primer that neutralises redness, dullness or sallowness before foundation.",
+    "shades": [
+     "00 Universal Light",
+     "01 Rose",
+     "02 Peach",
+     "04 Green",
+     "05 Lavender"
+    ]
+   },
+   {
+    "name": "Instant Smooth Perfecting Touch",
+    "type": "Primer",
+    "img": "p:clarins-instant-smooth-perfecting-touch",
+    "desc": "A smoothing primer balm that blurs pores and fine lines so makeup glides on evenly.",
+    "shades": [
+     "Universal"
+    ]
+   },
+   {
+    "name": "Joli Blush",
+    "type": "Blush",
+    "img": "p:clarins-joli-blush",
+    "desc": "A silky powder blush that gives cheeks a fresh, healthy flush of colour.",
+    "shades": [
+     "01 Cheeky Baby",
+     "02 Cheeky Pink",
+     "03 Cheeky Rose",
+     "05 Cheeky Boum"
+    ]
+   },
+   {
+    "name": "Ever Bronze Bronzing Powder",
+    "type": "Bronzer",
+    "img": "p:clarins-ever-bronze-bronzing-powder",
+    "desc": "A bronzing powder for a natural sun-kissed glow with a soft matte finish.",
+    "shades": [
+     "01 Light",
+     "02 Medium",
+     "03 Deep"
+    ]
+   },
+   {
+    "name": "Ever Matte Compact Powder",
+    "type": "Powder",
+    "img": "p:clarins-ever-matte-compact-powder",
+    "desc": "A mattifying compact powder that sets makeup and controls shine through the day.",
+    "shades": [
+     "01 Very Light",
+     "02 Light",
+     "03 Medium"
+    ]
+   },
+   {
+    "name": "Fix' Make-Up Setting Spray",
+    "type": "Setting Spray",
+    "img": "p:clarins-fix-make-up-setting-spray",
+    "desc": "A hydrating setting spray that locks makeup in place and refreshes skin with a fine mist.",
+    "shades": [
+     "Original"
+    ]
+   },
+   {
+    "name": "Wonder Perfect Mascara 4D",
+    "type": "Mascara",
+    "img": "p:clarins-wonder-perfect-mascara-4d",
+    "desc": "A 4D mascara that lengthens, curls, defines and volumises lashes in one stroke.",
+    "shades": [
+     "01 Perfect Black",
+     "02 Perfect Brown"
+    ]
+   },
+   {
+    "name": "Supra Volume Mascara",
+    "type": "Mascara",
+    "img": "p:clarins-supra-volume-mascara",
+    "desc": "A volumising mascara that builds fuller, thicker-looking lashes while caring for them.",
+    "shades": [
+     "01 Intense Black",
+     "02 Intense Brown"
+    ]
+   },
+   {
+    "name": "Wonder Volume Mascara XXL",
+    "type": "Mascara",
+    "img": "p:clarins-wonder-volume-mascara-xxl",
+    "desc": "An extreme-volume mascara for bold, dramatic lashes with intense black colour.",
+    "shades": [
+     "01 Extreme Black"
+    ]
+   },
+   {
+    "name": "Ombre Skin Eyeshadow",
+    "type": "Eyeshadow",
+    "img": "p:clarins-ombre-skin-eyeshadow",
+    "desc": "A creamy powder eyeshadow in skin-toned shades for soft everyday eye looks.",
+    "shades": [
+     "01 Soft Beige",
+     "02 Sweet Rose",
+     "03 Pearly Copper",
+     "05 Midnight Blue"
+    ]
+   },
+   {
+    "name": "Waterproof Eye Pencil",
+    "type": "Eyeliner",
+    "img": "p:clarins-waterproof-eye-pencil",
+    "desc": "A waterproof eyeliner pencil that glides on smoothly and stays put all day.",
+    "shades": [
+     "01 Black Tulip",
+     "02 Chestnut",
+     "03 Blue Orchid"
+    ]
+   },
+   {
+    "name": "Double Serum Eye",
+    "type": "Eye Cream",
+    "img": "p:clarins-double-serum-eye",
+    "desc": "An intensive eye treatment inspired by Double Serum that firms, smooths and brightens the eye area.",
+    "shades": [
+     "Original"
+    ]
+   },
+   {
+    "name": "Hydra-Essentiel Cream",
+    "type": "Moisturiser",
+    "img": "p:clarins-hydra-essentiel-cream",
+    "desc": "A hydrating day cream with hyaluronic acid that quenches dry skin and restores comfort.",
+    "shades": [
+     "Normal to Dry Skin",
+     "All Skin Types"
+    ]
+   },
+   {
+    "name": "Gentle Renewing Cleansing Mousse",
+    "type": "Cleanser",
+    "img": "p:clarins-gentle-renewing-cleansing-mousse",
+    "desc": "A gentle foaming cleanser that removes makeup and impurities without drying skin.",
+    "shades": [
+     "Original"
+    ]
+   },
+   {
+    "name": "UV Plus Anti-Pollution SPF 50",
+    "type": "Sunscreen / SPF",
+    "img": "p:clarins-uv-plus-anti-pollution-spf-50",
+    "desc": "A lightweight daily sunscreen that protects against UV and pollution with an invisible finish.",
+    "shades": [
+     "Translucent",
+     "Rosy Glow"
+    ]
+   },
+   {
+    "name": "Total Eye Lift",
+    "type": "Eye Cream",
+    "img": "p:clarins-total-eye-lift",
+    "desc": "A refillable eye cream that lifts, firms and reduces dark circles and puffiness.",
+    "shades": [
+     "Original"
+    ]
    }
   ]
  },
@@ -2934,6 +4080,7 @@ var BRANDS = [
   "knownFor": "Korean makeup brand known for Kill Cover base and long-wear eye makeup.",
   "mono": "C",
   "color": "#1b3a5c",
+  "depth": "expanded",
   "products": [
    {
     "name": "Kill Cover Founwear Cushion",
@@ -3287,8 +4434,7 @@ var BRANDS = [
      "Original"
     ]
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Colorkey",
@@ -3299,6 +4445,7 @@ var BRANDS = [
   "knownFor": "Chinese brand popular for airy lip tints and slim, bold-lettered packaging.",
   "mono": "C",
   "color": "#444444",
+  "depth": "expanded",
   "products": [
    {
     "name": "Airy Lip Mirror Tint",
@@ -3319,6 +4466,276 @@ var BRANDS = [
     "shades": [
      "01 Black"
     ]
+   },
+   {
+    "name": "Airy Lip Glaze",
+    "type": "Lip Gloss / Tint",
+    "img": "p:colorkey-airy-lip-glaze",
+    "desc": "Colorkey's famous airy lip glaze in matte and mirror finishes. The slim tube gives light, vivid colour that feels like air.",
+    "shades": [
+     "R244 Modern Red",
+     "R247 Sweet Peach",
+     "P248 Cold Mist Pink",
+     "B249 Naked Apricot",
+     "B605 Cinnamon Peach",
+     "R608 Caramel Red Brown",
+     "O611 Maple Ginger Orange",
+     "B620 Oolong Milk Coffee",
+     "R666 Colorkey Red",
+     "R702 Tipsy Date Mud",
+     "B705 Grape Crystal Jelly",
+     "B708 Peach Red Tea",
+     "R704 Crystal Jelly Apple",
+     "R715 Chestnut Brown"
+    ]
+   },
+   {
+    "name": "Velvet Silky Matte Lip Mud",
+    "type": "Lip Gloss / Tint",
+    "img": "p:colorkey-velvet-silky-matte-lip-mud",
+    "desc": "A creamy matte lip mud with a silky, blurred finish. It can also be dabbed on cheeks as blush.",
+    "shades": [
+     "M01 Ficus Carica",
+     "M02 Strawberry Candy",
+     "M03 Bean Paste",
+     "M04 Mandarin Orange",
+     "M05 Nude Apricot",
+     "M06 Pottery Brown",
+     "M07 Red Pear",
+     "M08 Berry Puree"
+    ]
+   },
+   {
+    "name": "Long-Wear Glossy Mirror Lip Lacquer",
+    "type": "Lip Gloss / Tint",
+    "img": "p:colorkey-long-wear-glossy-mirror-lip-lacquer",
+    "desc": "A glossy mirror lip lacquer with long-lasting shine. The colours look juicy and glass-like on lips.",
+    "shades": [
+     "C01 Peach Apricot",
+     "C02 Grey Pink",
+     "C03 Ice Oolong",
+     "C05 Ice Berry",
+     "C06 Caramel Toffee"
+    ]
+   },
+   {
+    "name": "3D Plump Mirror Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:colorkey-3d-plump-mirror-lip-gloss",
+    "desc": "A plumping mirror lip gloss that makes lips look fuller. Some shades have fine shimmer for extra sparkle.",
+    "shades": [
+     "G01 Evening Tea",
+     "G02 Halo Coffee",
+     "G03 Shattered Pink",
+     "G04 Moonstone (shimmer)",
+     "G05 Crystal Sugar (shimmer)"
+    ]
+   },
+   {
+    "name": "Jelly Gelato Mirror Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:colorkey-jelly-gelato-mirror-lip-gloss",
+    "desc": "A moisturising mirror lip gloss in a cute gelato-can design. It gives a sweet, glossy finish with dessert-inspired shades.",
+    "shades": [
+     "D01 Red Bean Paste",
+     "D02 Ice Peach",
+     "D03 Apricot Orange",
+     "D04 Red Berries",
+     "D05 Iced Oolong",
+     "D06 Black Tea"
+    ]
+   },
+   {
+    "name": "Ice Cream Matte Lip Mud",
+    "type": "Lip Gloss / Tint",
+    "img": "p:colorkey-ice-cream-matte-lip-mud",
+    "desc": "A matte lip mud in an ice-cream can design. The soft texture blurs lips with sweet, wearable colours.",
+    "shades": [
+     "Q01 Pink Raspberry",
+     "Q02 Bean Paste",
+     "Q03 Snow Peach",
+     "Q04 Sugar Brown",
+     "Q05 Angora Red",
+     "Q06 Red Lychee"
+    ]
+   },
+   {
+    "name": "Color Change Mirror Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:colorkey-color-change-mirror-lip-gloss",
+    "desc": "A colour-changing mirror lip gloss that reacts with your lips. It leaves a personalised pink tint with shine.",
+    "shades": [
+     "01 Juicy Orange",
+     "02 Sweet Pink Peach",
+     "03 Red Strawberry"
+    ]
+   },
+   {
+    "name": "Twin Rose Matte Lip Glaze",
+    "type": "Lip Gloss / Tint",
+    "img": "p:colorkey-twin-rose-matte-lip-glaze",
+    "desc": "A moist matte lip glaze in rose-inspired shades. It stays comfortable while giving soft, blurred colour.",
+    "shades": [
+     "R300 Rose Black Tea",
+     "P307 Peach Apricot",
+     "O344 Juicy Grapefruit",
+     "P363 Nude Pink Peach"
+    ]
+   },
+   {
+    "name": "Purple Tube Glossy Lipstick",
+    "type": "Lipstick",
+    "img": "p:colorkey-purple-tube-glossy-lipstick",
+    "desc": "A glossy lipstick in a purple tube with a moist, shiny finish. The shades are soft pinks and tea tones.",
+    "shades": [
+     "L01 Candied Strawberry",
+     "L02 Cold Rose",
+     "L03 Ice Peach Tea",
+     "L04 Pink Peach",
+     "L06 Black Tea"
+    ]
+   },
+   {
+    "name": "Fox Demon Soft Mist Matte Lip Mud",
+    "type": "Lip Gloss / Tint",
+    "img": "p:colorkey-fox-demon-soft-mist-matte-lip-mud",
+    "desc": "A watery soft-mist lip mud in a fox-demon themed edition. It dries to a light matte finish with romantic shades.",
+    "shades": [
+     "N03 Feather Flowers Fall",
+     "N04 Mountain Pink",
+     "N05 Tears of The Void",
+     "N06 Amber Light",
+     "N08 Cold Moon Red",
+     "608 Lovesickness Dream"
+    ]
+   },
+   {
+    "name": "Holiday Island Watery Matte Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:colorkey-holiday-island-watery-matte-lip-gloss",
+    "desc": "A watery matte lip gloss from the Holiday Island collection. It feels light and gives a soft, misty colour.",
+    "shades": [
+     "R300 Red Brown",
+     "R307 Peach Apricot",
+     "R376 Ice Watermelon",
+     "O503 Black Tea Dew",
+     "O514 Sweet Peach"
+    ]
+   },
+   {
+    "name": "Lucky Purple Watery Matte Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:colorkey-lucky-purple-watery-matte-lip-gloss",
+    "desc": "A watery matte lip gloss in lucky-purple edition packaging. The formula is light with a soft matte finish.",
+    "shades": [
+     "P307 Peach Apricot",
+     "R300 Red Brown",
+     "P371 Pink Tulip",
+     "R373 Coral Paeony",
+     "O503 Black Tea Dew",
+     "P511 Spring Peach"
+    ]
+   },
+   {
+    "name": "Pokky Mao Watery Matte Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:colorkey-pokky-mao-watery-matte-lip-gloss",
+    "desc": "A watery matte lip gloss from the Pokky Mao cat collection. Cute packaging with soft, everyday lip colours.",
+    "shades": [
+     "R300 Red Brown",
+     "R307 Peach Apricot",
+     "P371 Pink Tulips",
+     "P511 Spring Peach",
+     "R513 Bobo Black Tea"
+    ]
+   },
+   {
+    "name": "Pokky Mao Airy Blusher",
+    "type": "Blush",
+    "img": "p:colorkey-pokky-mao-airy-blusher",
+    "desc": "An airy powder blusher from the Pokky Mao cat collection. It adds a soft wash of colour to cheeks.",
+    "shades": [
+     "G01 Rose Dew",
+     "G02 Peach Puree",
+     "G03 Apricot Cheese"
+    ]
+   },
+   {
+    "name": "Pokky Mao Soft Matte Pressed Powder",
+    "type": "Powder",
+    "img": "p:colorkey-pokky-mao-soft-matte-pressed-powder",
+    "desc": "A soft matte pressed powder for setting makeup and controlling shine. One shade has a purple tone for brightening.",
+    "shades": [
+     "01 Evenly Purple",
+     "02 Soft Matte"
+    ]
+   },
+   {
+    "name": "Bang Bang Pudding Blusher",
+    "type": "Blush",
+    "img": "p:colorkey-bang-bang-pudding-blusher",
+    "desc": "A pudding-texture blusher that feels bouncy and blends easily. Shades range from snow purple to coral orange.",
+    "shades": [
+     "01 Snow Purple",
+     "02 Strawberry Cheese",
+     "03 Smoky Pink",
+     "04 Red Guava",
+     "05 Vitality Melon",
+     "06 Coral Orange"
+    ]
+   },
+   {
+    "name": "Now On Live Contour Blush Highlighter Palette",
+    "type": "Contour",
+    "img": "p:colorkey-now-on-live-contour-blush-highlighter-palette",
+    "desc": "A face palette with contour, blush and highlighter in one compact. It is made for quick, camera-ready makeup.",
+    "shades": [
+     "01 Natural",
+     "02 White"
+    ]
+   },
+   {
+    "name": "Star Track Diamond Shimmer Mono Eyeshadow",
+    "type": "Eyeshadow",
+    "img": "p:colorkey-star-track-diamond-shimmer-mono-eyeshadow",
+    "desc": "A single shimmer eyeshadow with diamond-like sparkle. Pat it on lids for a bright, starry eye look.",
+    "shades": [
+     "S01 Silver Moon White",
+     "S02 Mercury Blue",
+     "S03 Nebula Pink",
+     "S04 Meteor Gold"
+    ]
+   },
+   {
+    "name": "Toffee Matte Multi-Use Makeup Cream",
+    "type": "Blush",
+    "img": "p:colorkey-toffee-matte-multi-use-makeup-cream",
+    "desc": "A matte multi-use cream for blush, eyeshadow and lipstick. One pot gives matching colour across the face.",
+    "shades": [
+     "01 Roasted Milk Rose",
+     "02 Sweet Pink Bubbles",
+     "03 Orange Gummies",
+     "04 Earl Grey"
+    ]
+   },
+   {
+    "name": "Skinny Liquid Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:colorkey-skinny-liquid-eyeliner",
+    "desc": "A skinny liquid eyeliner for very fine, precise lines. It is good for small wings and lower-lash detail.",
+    "shades": [
+     "01 Black",
+     "02 Brown"
+    ]
+   },
+   {
+    "name": "Mini Airy Velvet Lip Lacquer",
+    "type": "Lip Gloss / Tint",
+    "img": "p:colorkey-mini-airy-velvet-lip-lacquer",
+    "desc": "A mini version of the airy velvet lip lacquer for bags and travel. The matte colour feels light and soft.",
+    "shades": [
+     "R608 Caramel Red Brown"
+    ]
    }
   ]
  },
@@ -3331,6 +4748,7 @@ var BRANDS = [
   "knownFor": "Luxury Kosé brand known for the Liposome serum and elegant makeup.",
   "mono": "D",
   "color": "#b76e79",
+  "depth": "expanded",
   "products": [
    {
     "name": "Liposome Advanced Repair Serum",
@@ -3630,8 +5048,7 @@ var BRANDS = [
      "10.1 fl. oz. / 300 mL"
     ]
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Dior",
@@ -3642,6 +5059,7 @@ var BRANDS = [
   "knownFor": "Paris luxury beauty icon, loved for lip glow balms, glowy foundations and backstage blush.",
   "mono": "Di",
   "color": "#3a3a3a",
+  "depth": "expanded",
   "products": [
    {
     "name": "Dior Addict Lip Glow",
@@ -3698,6 +5116,331 @@ var BRANDS = [
     "img": "p:dior-dior-capture-totale-le-serum",
     "desc": "An anti-ageing face serum meant to firm skin and boost radiance. Used after cleansing and before moisturiser.",
     "shades": []
+   },
+   {
+    "name": "Backstage Glow Maximizer Face Palette",
+    "type": "Highlighter",
+    "img": "p:dior-backstage-glow-maximizer-face-palette",
+    "desc": "A four-shade highlighting palette for a customised glow on cheeks and eyes. The powders blend from soft sheen to stronger shine.",
+    "shades": [
+     "001 Universal Glow",
+     "003 Pearly Peach Glow",
+     "004 Rose Gold Glow",
+     "005 Sunlit Amber Glow",
+     "007 Iced Honey Glow",
+     "006 Icy Rosy Glow"
+    ]
+   },
+   {
+    "name": "Dior Addict Lip Glow Oil",
+    "type": "Lip Gloss / Tint",
+    "img": "p:dior-dior-addict-lip-glow-oil",
+    "desc": "A nourishing lip oil with a high-shine, non-sticky finish. It tints lips sheerly while keeping them soft.",
+    "shades": [
+     "087 Spicy",
+     "041 Peachy",
+     "113 Icy Rosy",
+     "104 Black Cherry",
+     "081 Latte",
+     "012 Rosewood"
+    ]
+   },
+   {
+    "name": "Dior Addict Lip Maximizer Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:dior-dior-addict-lip-maximizer-gloss",
+    "desc": "A plumping lip gloss that makes lips look fuller and shinier. It gives sheer colour with a cooling, tingling feel.",
+    "shades": [
+     "026 Intense Mauve",
+     "038 Rose Nude",
+     "057 Ribbon",
+     "001 Pink",
+     "007 Raspberry",
+     "104 Black Cherry"
+    ]
+   },
+   {
+    "name": "Forever Skin Perfect Foundation Stick",
+    "type": "Foundation",
+    "img": "p:dior-forever-skin-perfect-foundation-stick",
+    "desc": "A multi-use foundation stick for covering, contouring and touch-ups. It blends to a natural skin finish with buildable coverage.",
+    "shades": [
+     "00 N Neutral",
+     "0 N Neutral",
+     "0.5 N Neutral",
+     "1 CR Cool Rosy",
+     "1 N Neutral",
+     "1 W Warm"
+    ]
+   },
+   {
+    "name": "Backstage Glow-Up Skin Tint SPF 20",
+    "type": "Foundation",
+    "img": "p:dior-backstage-glow-up-skin-tint-spf-20",
+    "desc": "A hydrating tinted moisturiser with SPF 20 for a glowy, even complexion. It gives light coverage with a fresh skin finish.",
+    "shades": [
+     "0N",
+     "0.5N",
+     "1CR",
+     "1N",
+     "1W",
+     "1.5N"
+    ]
+   },
+   {
+    "name": "Rosy Glow Blush Stick",
+    "type": "Blush",
+    "img": "p:dior-rosy-glow-blush-stick",
+    "desc": "A creamy blush stick that reacts with skin for a natural rosy flush. It blends easily with fingers for a dewy finish.",
+    "shades": [
+     "001 Pink",
+     "006 Berry",
+     "012 Rosewood",
+     "015 Cherry",
+     "063 Pink Lilac",
+     "077 Candy"
+    ]
+   },
+   {
+    "name": "Backstage Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:dior-backstage-eyeshadow-palette",
+    "desc": "A backstage-inspired eyeshadow palette with matte and shimmer shades. It includes a primer shade to help colour last.",
+    "shades": [
+     "001 Nude Essentials",
+     "003 Warm Essentials",
+     "002 Smoky Essentials"
+    ]
+   },
+   {
+    "name": "Forever Skin Bronze Bronzing Balm Stick",
+    "type": "Bronzer",
+    "img": "p:dior-forever-skin-bronze-bronzing-balm-stick",
+    "desc": "A bronzing balm stick for a natural sun-kissed warmth. It melts into skin and blends without streaks.",
+    "shades": [
+     "01 Light Fair",
+     "015 Light Cool",
+     "02 Soft Fair",
+     "025 Soft Cool",
+     "03 Light Medium",
+     "04 Medium Tan"
+    ]
+   },
+   {
+    "name": "Forever Skin Correct Concealer",
+    "type": "Concealer",
+    "img": "p:dior-forever-skin-correct-concealer",
+    "desc": "A full-coverage concealer that covers dark circles and spots without creasing. It has a natural, skin-like finish.",
+    "shades": [
+     "0.5 Neutral",
+     "00 Neutral",
+     "0 Neutral",
+     "1.5 Neutral",
+     "1 Cool Rosy",
+     "1 Neutral"
+    ]
+   },
+   {
+    "name": "Dior Addict Shine Lipstick",
+    "type": "Lipstick",
+    "img": "p:dior-dior-addict-shine-lipstick",
+    "desc": "A shiny, hydrating lipstick in a case with the Dior cannage pattern. It gives medium colour with a glossy, comfortable finish.",
+    "shades": [
+     "558 Bois De Rose",
+     "727 Dior Tulle",
+     "524 Diorette",
+     "862 Dio(r)evolution",
+     "871 D-Dream",
+     "786 D-Player"
+    ]
+   },
+   {
+    "name": "Backstage Airflash Mist Setting Spray",
+    "type": "Setting Spray",
+    "img": "p:dior-backstage-airflash-mist-setting-spray",
+    "desc": "A fine setting mist that locks makeup in place with a natural finish. It sprays evenly without disturbing foundation.",
+    "shades": []
+   },
+   {
+    "name": "Forever On Set Loose Setting Powder",
+    "type": "Powder",
+    "img": "p:dior-forever-on-set-loose-setting-powder",
+    "desc": "A translucent loose powder that blurs pores and sets makeup. It keeps shine down while looking soft on skin.",
+    "shades": [
+     "00 Translucent",
+     "01 Fair",
+     "02 Light",
+     "03 Medium",
+     "04 Tan"
+    ]
+   },
+   {
+    "name": "Forever Skin Wear Matte Foundation",
+    "type": "Foundation",
+    "img": "p:dior-forever-skin-wear-matte-foundation",
+    "desc": "A long-wear matte foundation that blurs pores and controls shine. It gives medium-to-full coverage with a natural matte finish.",
+    "shades": [
+     "00N Neutral",
+     "0CR Cool Rosy",
+     "0W Warm",
+     "0N Neutral",
+     "0.5N Neutral",
+     "1CR Cool Rosy"
+    ]
+   },
+   {
+    "name": "Forever Glow Maximizer Liquid Highlighter",
+    "type": "Highlighter",
+    "img": "p:dior-forever-glow-maximizer-liquid-highlighter",
+    "desc": "A liquid highlighter for a long-wearing, lit-from-within glow. It can be mixed with foundation or dabbed on cheekbones.",
+    "shades": [
+     "011 Pink",
+     "012 Pearly",
+     "013 Gold",
+     "014 Rosy",
+     "015 Peachy",
+     "016 Bronze"
+    ]
+   },
+   {
+    "name": "Rouge Dior Lipstick",
+    "type": "Lipstick",
+    "img": "p:dior-rouge-dior-lipstick",
+    "desc": "Dior's iconic refillable lipstick in velvet and satin finishes. It gives rich, long-wearing colour in the classic blue case.",
+    "shades": [
+     "818 Beloved",
+     "219 Rose Montaigne",
+     "500 Nude Soul",
+     "999",
+     "769 Rouge Ardent",
+     "772 Classic Rosewood"
+    ]
+   },
+   {
+    "name": "Diorshow 5 Couleurs Couture Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:dior-diorshow-5-couleurs-couture-eyeshadow-palette",
+    "desc": "A five-shade eyeshadow palette inspired by Dior couture fabrics. The shades mix matte, satin and shimmer finishes.",
+    "shades": [
+     "183 Plum Tutu",
+     "279 Denim",
+     "423 Amber Pearl",
+     "649 Nude Dress",
+     "429 Toile De Jouy",
+     "559 Poncho"
+    ]
+   },
+   {
+    "name": "Rouge Dior Contour Lip Liner",
+    "type": "Lip Liner",
+    "img": "p:dior-rouge-dior-contour-lip-liner",
+    "desc": "A no-transfer lip liner pencil that defines lips and helps lipstick last. It glides on smoothly without dragging.",
+    "shades": [
+     "720 Icone",
+     "300 Nudestyle",
+     "999",
+     "329 Nude Blush",
+     "200 Nudetouch",
+     "259 Nude Ribbon"
+    ]
+   },
+   {
+    "name": "Forever Natural Velvet Compact Foundation",
+    "type": "Foundation",
+    "img": "p:dior-forever-natural-velvet-compact-foundation",
+    "desc": "A matte powder foundation compact for a smooth, velvet finish. It can be used alone or for touch-ups over liquid foundation.",
+    "shades": [
+     "6N",
+     "2.5N",
+     "5N",
+     "7N",
+     "1N",
+     "3N"
+    ]
+   },
+   {
+    "name": "Diorshow Maximizer 4D Lash Primer-Serum",
+    "type": "Eyelash Serum",
+    "img": "p:dior-diorshow-maximizer-4d-lash-primer-serum",
+    "desc": "A lash primer-serum worn under mascara for more length, volume and curl. It also cares for lashes over time.",
+    "shades": []
+   },
+   {
+    "name": "Forever Skin Veil Glow Primer SPF 25",
+    "type": "Primer",
+    "img": "p:dior-forever-skin-veil-glow-primer-spf-25",
+    "desc": "A hydrating glow primer with SPF 25 that smooths skin before foundation. It adds radiance and helps makeup last longer.",
+    "shades": []
+   },
+   {
+    "name": "Rouge Blush",
+    "type": "Blush",
+    "img": "p:dior-rouge-blush",
+    "desc": "A powder blush with buildable colour and a satin finish. It adds a healthy flush that can go from sheer to bold.",
+    "shades": [
+     "100 Nude Look",
+     "962 Poison Matte",
+     "959 Charnelle",
+     "219 Rose Montaigne"
+    ]
+   },
+   {
+    "name": "Diorshow 24h Buildable Volume Mascara",
+    "type": "Mascara",
+    "img": "p:dior-diorshow-24h-buildable-volume-mascara",
+    "desc": "A buildable volumising mascara for fuller lashes that last all day. It layers without clumping for a bolder look.",
+    "shades": [
+     "090 Black"
+    ]
+   },
+   {
+    "name": "Diorshow Brow Styler Eyebrow Pencil",
+    "type": "Brow Pencil / Gel",
+    "img": "p:dior-diorshow-brow-styler-eyebrow-pencil",
+    "desc": "A slim eyebrow pencil for filling and shaping brows precisely. It has a spoolie brush on the other end for blending.",
+    "shades": [
+     "01 Blonde",
+     "03 Brown",
+     "032 Dark Brown"
+    ]
+   },
+   {
+    "name": "Diorshow Waterproof Liquid Liner",
+    "type": "Eyeliner",
+    "img": "p:dior-diorshow-waterproof-liquid-liner",
+    "desc": "A waterproof liquid eyeliner with a fine tip for sharp lines. It stays put without smudging through the day.",
+    "shades": [
+     "096 Satin Black",
+     "781 Satin Brown"
+    ]
+   },
+   {
+    "name": "Nail Glow Polish",
+    "type": "Nail Polish",
+    "img": "p:dior-nail-glow-polish",
+    "desc": "A sheer pink nail polish that makes nails look naturally healthy and glossy. It brightens the nail bed with a subtle tint.",
+    "shades": []
+   },
+   {
+    "name": "La Mousse OFF/ON Foaming Cleanser",
+    "type": "Cleanser",
+    "img": "p:dior-la-mousse-off-on-foaming-cleanser",
+    "desc": "A foaming face cleanser that removes makeup, sunscreen and pollution. It leaves skin clean and comfortable, not stripped.",
+    "shades": []
+   },
+   {
+    "name": "Dior Capture Eye Cream",
+    "type": "Eye Cream",
+    "img": "p:dior-dior-capture-eye-cream",
+    "desc": "An eye cream for firmness, dark circles and puffiness around the eyes. It smooths the eye area before concealer.",
+    "shades": []
+   },
+   {
+    "name": "Miss Dior Eau de Parfum",
+    "type": "Fragrance",
+    "img": "p:dior-miss-dior-eau-de-parfum",
+    "desc": "Dior's romantic floral perfume with rose, peony and iris. A soft, feminine scent in the bottle with the silver bow.",
+    "shades": []
    }
   ]
  },
@@ -3743,6 +5486,7 @@ var BRANDS = [
   "knownFor": "Korean makeup brand known for Pro Tailor foundations and cushions.",
   "mono": "E",
   "color": "#a6192e",
+  "depth": "expanded",
   "products": [
    {
     "name": "Pro Tailor Be Glow Foundation",
@@ -4028,8 +5772,7 @@ var BRANDS = [
     "desc": "A watery sunscreen that bursts into moisture and sits well under makeup.",
     "shades": []
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Essence",
@@ -4126,6 +5869,7 @@ var BRANDS = [
   "knownFor": "Playful Korean beauty brand, famous for affordable tints and eyeshadow palettes.",
   "mono": "Et",
   "color": "#e58bb1",
+  "depth": "expanded",
   "products": [
    {
     "name": "Dear Darling Water Tint",
@@ -4535,8 +6279,7 @@ var BRANDS = [
      "Original"
     ]
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Excel",
@@ -4547,6 +6290,7 @@ var BRANDS = [
   "knownFor": "Japanese drugstore brand loved for natural brown eyeshadow and brow products.",
   "mono": "E",
   "color": "#111111",
+  "depth": "expanded",
   "products": [
    {
     "name": "Skinny Rich Shadow",
@@ -4784,8 +6528,7 @@ var BRANDS = [
     "desc": "A serum cleansing oil that melts away makeup while keeping skin moisturised.",
     "shades": []
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Fenty Beauty",
@@ -4833,6 +6576,7 @@ var BRANDS = [
   "knownFor": "Chinese brand known for ornate, traditional-style packaging and engraved lipsticks.",
   "mono": "F",
   "color": "#7a5a2e",
+  "depth": "expanded",
   "products": [
    {
     "name": "Blooming Rouge Love Lock Engraved Lipstick",
@@ -4854,6 +6598,351 @@ var BRANDS = [
      "02",
      "03 Mist"
     ]
+   },
+   {
+    "name": "Blooming Rouge Porcelain Lipstick",
+    "type": "Lipstick",
+    "img": "p:florasis-blooming-rouge-porcelain-lipstick",
+    "desc": "A velvety matte lipstick in a white porcelain-style case with lotus petals. The bullet itself is carved with a detailed relief scene.",
+    "shades": [
+     "M132 Beauty Smile",
+     "M136 Maple Red",
+     "M212 Persimmon Red",
+     "M217 Intoxicating Red Glaze",
+     "M302 Creamy Red Bean",
+     "M303 Peach Red Glaze",
+     "M304 Peach Petals",
+     "M414 Lang Kiln Red",
+     "M219 Caramel Amber",
+     "M221 Tangerine Dream",
+     "M305 Burning Roses",
+     "M513 Midnight Scarlet",
+     "M523 Plum Royale",
+     "M524 Shadowed Cranberry"
+    ]
+   },
+   {
+    "name": "Blooming Rouge Soft Matte Love Lock Lipstick",
+    "type": "Lipstick",
+    "img": "p:florasis-blooming-rouge-soft-matte-love-lock-lipstick",
+    "desc": "A soft matte version of the love-lock lipstick, with a carved bullet in a lock-shaped case. It gives smooth, blurred colour that still feels light.",
+    "shades": [
+     "C1314 Maple Crush",
+     "C9420 Sakura Bliss",
+     "C7799 Cabernet Vow",
+     "C1320 Chai Serenade",
+     "C2157 Amber Whisper"
+    ]
+   },
+   {
+    "name": "Celestial Luster Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:florasis-celestial-luster-lip-gloss",
+    "desc": "A shiny lip gloss that makes lips look glossy and fuller. The colours are soft and wearable for everyday makeup.",
+    "shades": [
+     "01 Dusty Mocha",
+     "02 Rosé Peach",
+     "03 Sunlit Apricot",
+     "04 Cherry Glaze"
+    ]
+   },
+   {
+    "name": "Blooming Rouge Smooth Precision Lip Liner",
+    "type": "Lip Liner",
+    "img": "p:florasis-blooming-rouge-smooth-precision-lip-liner",
+    "desc": "A slim lip liner for drawing a clean lip edge before lipstick. It helps colour look sharper and last longer.",
+    "shades": [
+     "M132 Sweet Chilli",
+     "M136 Scarlet Wonder",
+     "M212 Fresh Persimmon",
+     "M302 Muted Papaya",
+     "M303 Blooming Rose",
+     "M304 Sugar Coral",
+     "M414 Dark Maroon",
+     "M415 Dusty Rose",
+     "M416 Peach Sand",
+     "M511 Deep Burgundy",
+     "M522 Endless Diva"
+    ]
+   },
+   {
+    "name": "Ginseng Care Lip Balm",
+    "type": "Lip Balm",
+    "img": "p:florasis-ginseng-care-lip-balm",
+    "desc": "A nourishing clear lip balm for dry lips, made with ginseng care ingredients. Use it alone or under lipstick.",
+    "shades": []
+   },
+   {
+    "name": "Serum Touch Perfecting Longwear Foundation",
+    "type": "Foundation",
+    "img": "p:florasis-serum-touch-perfecting-longwear-foundation",
+    "desc": "A long-wear liquid foundation with a serum-like feel and a matte finish. It covers evenly while aiming to keep skin comfortable.",
+    "shades": [
+     "Light / C10 Alabaster",
+     "Light / C20 Cream",
+     "Light / C25 Shell",
+     "Light / N10 Porcelain",
+     "Light / N20 Ivory",
+     "Light / N25 Oat",
+     "Light / W10 Jade",
+     "Light / W20 Almond",
+     "Medium / C30 Rosy",
+     "Medium / N30 Toffee",
+     "Medium / N40 Caramel",
+     "Medium / W25 Latte",
+     "Medium / W30 Sand",
+     "Medium / W45 Tan"
+    ]
+   },
+   {
+    "name": "Flawless Jade Breathable Cushion Foundation",
+    "type": "Foundation",
+    "img": "p:florasis-flawless-jade-breathable-cushion-foundation",
+    "desc": "A cushion foundation you pat on with a puff for a light, breathable base. It comes in natural and matte finishes.",
+    "shades": [
+     "Natural Radiance / N20 Shimmering Lotus",
+     "Natural Radiance / N25 Rippling Lotus",
+     "Natural Radiance / N30 Bathing Beauty",
+     "Weightless Matte / N20 Shimmering Lotus",
+     "Weightless Matte / N25 Rippling Lotus",
+     "Weightless Matte / N30 Bathing Beauty"
+    ]
+   },
+   {
+    "name": "Nectar Aura Luminous Pressed Powder",
+    "type": "Powder",
+    "img": "p:florasis-nectar-aura-luminous-pressed-powder",
+    "desc": "A pressed powder that sets makeup and adds a soft luminous glow. The compact has an ornate, carved look.",
+    "shades": [
+     "N20 Radiant Ivory",
+     "N25 Soft Beige"
+    ]
+   },
+   {
+    "name": "Flawless Jade Breathable Pressed Powder",
+    "type": "Powder",
+    "img": "p:florasis-flawless-jade-breathable-pressed-powder",
+    "desc": "A pressed setting powder in a smooth white compact. It controls shine and softens the look of pores.",
+    "shades": [
+     "02 Voile",
+     "04 Lavender"
+    ]
+   },
+   {
+    "name": "Flawless Jade Breathable Color Correcting Pressed Powder",
+    "type": "Colour Corrector",
+    "img": "p:florasis-flawless-jade-breathable-color-correcting-pressed-powder",
+    "desc": "A colour-correcting pressed powder that helps even out dullness or redness. Pat it on where skin tone looks uneven.",
+    "shades": [
+     "02 Voile",
+     "04 Lavender",
+     "06 Peach",
+     "07 Mint"
+    ]
+   },
+   {
+    "name": "Yurong Airbrushed Tinted Pressed Powder SPF50+",
+    "type": "Powder",
+    "img": "p:florasis-yurong-airbrushed-tinted-pressed-powder-spf50",
+    "desc": "A tinted pressed powder with SPF50+ for touch-ups during the day. It adds light coverage and a smooth, airbrushed finish.",
+    "shades": [
+     "Z20 Cream",
+     "Z25 Lotus"
+    ]
+   },
+   {
+    "name": "Peony Dream Cream Blush",
+    "type": "Blush",
+    "img": "p:florasis-peony-dream-cream-blush",
+    "desc": "A cream blush with a peony design pressed into the pan. Dab it on cheeks for a soft, natural flush.",
+    "shades": [
+     "08 Moonlight Rose",
+     "09 Peachy Rose",
+     "11 Autumnal Rose",
+     "14 Violet Lotus"
+    ]
+   },
+   {
+    "name": "Yurong Light Veil Smooth Protective Primer SPF50+ PA++++",
+    "type": "Primer",
+    "img": "p:florasis-yurong-light-veil-smooth-protective-primer-spf50-pa",
+    "desc": "A smoothing primer with sun protection that goes on before foundation. The tinted shades help even out skin tone.",
+    "shades": [
+     "01 Snow",
+     "05 Lavender",
+     "06 Peach"
+    ]
+   },
+   {
+    "name": "Infinite Blossom Longwear Liquid Eyeshadow",
+    "type": "Eyeshadow",
+    "img": "p:florasis-infinite-blossom-longwear-liquid-eyeshadow",
+    "desc": "A long-wear liquid eyeshadow that dries down and stays put. Shades range from soft matte pink to glittery blue.",
+    "shades": [
+     "01 Petal (bloom pink matte)",
+     "02 Honeydew",
+     "03 Aurora",
+     "04 Bliss",
+     "05 Rouge",
+     "06 Cosmos",
+     "07 Moonlit",
+     "08 Sunrise",
+     "09 Ebony (rich brown matte)",
+     "10 Iris (blue violet matte)",
+     "11 Midnight",
+     "12 Stardust"
+    ]
+   },
+   {
+    "name": "Eastern Beasts Sculpting Makeup Palette",
+    "type": "Eyeshadow",
+    "img": "p:florasis-eastern-beasts-sculpting-makeup-palette",
+    "desc": "A four-shade sculpting palette with an engraved beast design. Use the colours on eyes and face for shading and glow.",
+    "shades": [
+     "01",
+     "02",
+     "03"
+    ]
+   },
+   {
+    "name": "Floral Engraving Phoenix Makeup Palette",
+    "type": "Eyeshadow",
+    "img": "p:florasis-floral-engraving-phoenix-makeup-palette",
+    "desc": "An eyeshadow palette pressed with a phoenix and floral engraving. The shades mix matte and shimmer for full eye looks.",
+    "shades": [
+     "01 Gold Brown",
+     "02 Retro Brown",
+     "03 Soaring Sunlight",
+     "05 Orchid Mist"
+    ]
+   },
+   {
+    "name": "Lotus Radiance Brightening Cream",
+    "type": "Moisturiser",
+    "img": "p:florasis-lotus-radiance-brightening-cream",
+    "desc": "A brightening face cream from the Lotus Radiance skincare line. It moisturises and aims to make skin look more radiant.",
+    "shades": []
+   },
+   {
+    "name": "Floral Care Hydrating Hand Cream",
+    "type": "Hand Cream",
+    "img": "p:florasis-floral-care-hydrating-hand-cream",
+    "desc": "A hydrating hand cream with a floral theme. Keep it in a bag for dry hands during the day.",
+    "shades": [
+     "Snow Moon 30g",
+     "Snow Moon 50g"
+    ]
+   },
+   {
+    "name": "Beijing Opera Makeup Palette",
+    "type": "Eyeshadow",
+    "img": "p:florasis-beijing-opera-makeup-palette",
+    "desc": "A makeup palette inspired by Beijing opera costumes and colours. The shades are rich and dramatic, made for statement eye looks.",
+    "shades": [
+     "01 Melodic Might",
+     "02"
+    ]
+   },
+   {
+    "name": "Gorgeous Peach Blossom Powder",
+    "type": "Powder",
+    "img": "p:florasis-gorgeous-peach-blossom-powder",
+    "desc": "A loose setting powder in a peach-blossom themed compact. It sets makeup and keeps shine under control.",
+    "shades": [
+     "01",
+     "02 Jade",
+     "03 Mist",
+     "04"
+    ]
+   },
+   {
+    "name": "Yurong Tri-Blossom Correcting Concealer",
+    "type": "Concealer",
+    "img": "p:florasis-yurong-tri-blossom-correcting-concealer",
+    "desc": "A three-colour concealer palette for mixing your own coverage shade. Use it on dark circles, spots and uneven areas.",
+    "shades": [
+     "01 Snow",
+     "02 Jade",
+     "03 Moon"
+    ]
+   },
+   {
+    "name": "Yurong Intense Repair Essential Sunscreen SPF50+ PA++++",
+    "type": "Sunscreen / SPF",
+    "img": "p:florasis-yurong-intense-repair-essential-sunscreen-spf50-pa",
+    "desc": "A high-protection sunscreen for daily use under makeup. It is made to feel light while protecting skin from UV.",
+    "shades": []
+   },
+   {
+    "name": "Dual-Ended Gel Eyeliner Pencil",
+    "type": "Eyeliner",
+    "img": "p:florasis-dual-ended-gel-eyeliner-pencil",
+    "desc": "A gel eyeliner pencil with two ends for lining and softening the line. The gel texture glides on smoothly.",
+    "shades": [
+     "01 Screw Black",
+     "02"
+    ]
+   },
+   {
+    "name": "Luodai Floral Eyebrow Define Powder Pencil",
+    "type": "Brow Pencil / Gel",
+    "img": "p:florasis-luodai-floral-eyebrow-define-powder-pencil",
+    "desc": "A chisel-tip brow pencil with a powder-like finish for natural brows. The flat tip helps draw both lines and fill.",
+    "shades": [
+     "01",
+     "02",
+     "03"
+    ]
+   },
+   {
+    "name": "Gentle Waves Aqua Glow Highlighter",
+    "type": "Highlighter",
+    "img": "p:florasis-gentle-waves-aqua-glow-highlighter",
+    "desc": "A glow highlighter with a wave pattern pressed into the pan. Sweep it on cheekbones for a watery shine.",
+    "shades": [
+     "01 Golden Delight",
+     "02",
+     "03"
+    ]
+   },
+   {
+    "name": "Flower Nourishing Cleansing Oil",
+    "type": "Makeup Remover / Cleansing Oil",
+    "img": "p:florasis-flower-nourishing-cleansing-oil",
+    "desc": "A cleansing oil that melts makeup and sunscreen before washing. Massage it on dry skin, then rinse with water.",
+    "shades": []
+   },
+   {
+    "name": "Lotus Radiance Firming Moisturizer",
+    "type": "Moisturiser",
+    "img": "p:florasis-lotus-radiance-firming-moisturizer",
+    "desc": "A firming moisturiser from the Lotus Radiance line for daily hydration. It leaves skin feeling soft and smooth.",
+    "shades": []
+   },
+   {
+    "name": "Lotus Radiance Brightening Lotion",
+    "type": "Toner",
+    "img": "p:florasis-lotus-radiance-brightening-lotion",
+    "desc": "A brightening lotion used after cleansing to prep skin. It adds light hydration before cream or makeup.",
+    "shades": []
+   },
+   {
+    "name": "Lotus Radiance Renewal Serum Duo",
+    "type": "Serum",
+    "img": "p:florasis-lotus-radiance-renewal-serum-duo",
+    "desc": "A two-part renewal serum for brighter, smoother-looking skin. Use a few drops after toner, before moisturiser.",
+    "shades": []
+   },
+   {
+    "name": "Nectar Aura Luminous Cream Foundation",
+    "type": "Foundation",
+    "img": "p:florasis-nectar-aura-luminous-cream-foundation",
+    "desc": "A cream foundation with a luminous, skin-like finish. It gives buildable coverage with a healthy glow.",
+    "shades": [
+     "N20 Radiant Ivory",
+     "N25",
+     "N30"
+    ]
    }
   ]
  },
@@ -4866,6 +6955,7 @@ var BRANDS = [
   "knownFor": "Chinese indie brand with artistic, story-like packaging and embossed blushes.",
   "mono": "G",
   "color": "#c98a6b",
+  "depth": "expanded",
   "products": [
    {
     "name": "Mood Blush",
@@ -4887,6 +6977,373 @@ var BRANDS = [
      "L08 Toasted Bloom",
      "S05"
     ]
+   },
+   {
+    "name": "Four Great Inventions Love Lip Cream",
+    "type": "Lip Gloss / Tint",
+    "img": "p:girlcult-four-great-inventions-love-lip-cream",
+    "desc": "A matte-mist lip cream from the Four Great Inventions collection. The soft texture blurs lips with artistic packaging.",
+    "shades": [
+     "G73",
+     "M58",
+     "M60",
+     "M61",
+     "G70",
+     "M43",
+     "M57",
+     "G74",
+     "M66",
+     "M59",
+     "G62",
+     "M50",
+     "G65",
+     "G71"
+    ]
+   },
+   {
+    "name": "Jianghu Love Whisper Lip Cream",
+    "type": "Lip Gloss / Tint",
+    "img": "p:girlcult-jianghu-love-whisper-lip-cream",
+    "desc": "A lip cream from the Jianghu martial-arts themed collection. Shade names like Puppet and No-Sorrow match the story theme.",
+    "shades": [
+     "M72 Unyielding Bone",
+     "M73 No-Sorrow",
+     "M74 Ruthless Hand",
+     "G80 Untethered",
+     "G81 Puppet"
+    ]
+   },
+   {
+    "name": "Jianghu Lip Satin",
+    "type": "Lipstick",
+    "img": "p:girlcult-jianghu-lip-satin",
+    "desc": "A satin-finish lipstick from the Jianghu collection. It gives smooth colour with a soft sheen.",
+    "shades": [
+     "S08 Flower Scout",
+     "S09 Crimson Sleeve",
+     "S10 The Hermit",
+     "S11 The Assassin",
+     "S12 Swordswoman",
+     "S13 Jianghu"
+    ]
+   },
+   {
+    "name": "Miao Witchcraft Love Whisper Lip Cream",
+    "type": "Lip Gloss / Tint",
+    "img": "p:girlcult-miao-witchcraft-love-whisper-lip-cream",
+    "desc": "A lip cream from the Miao witchcraft themed collection. The colours are moody and artistic, with a soft matte finish.",
+    "shades": [
+     "M67",
+     "M68",
+     "M70",
+     "G78",
+     "G79"
+    ]
+   },
+   {
+    "name": "Miao Witchcraft Mirage Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:girlcult-miao-witchcraft-mirage-lip-gloss",
+    "desc": "A mirage-effect lip gloss with colour-shifting shine. It looks different as light moves across your lips.",
+    "shades": [
+     "J814",
+     "J815",
+     "J816"
+    ]
+   },
+   {
+    "name": "Peach Blossom Spring Mirror Lip Glaze",
+    "type": "Lip Gloss / Tint",
+    "img": "p:girlcult-peach-blossom-spring-mirror-lip-glaze",
+    "desc": "A mirror water-gloss lip glaze from the Peach Blossom Spring collection. It gives a clear, juicy shine.",
+    "shades": [
+     "J821",
+     "J822",
+     "J823",
+     "J824",
+     "J825",
+     "J826"
+    ]
+   },
+   {
+    "name": "Peaches Illusion Mirror Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:girlcult-peaches-illusion-mirror-lip-gloss",
+    "desc": "A mirror lip gloss from the Peaches collection with illusion shine. The finish is glossy and light-catching.",
+    "shades": [
+     "J806",
+     "J805",
+     "J808",
+     "J804",
+     "J809"
+    ]
+   },
+   {
+    "name": "Peaches Mirror Lipstick",
+    "type": "Lipstick",
+    "img": "p:girlcult-peaches-mirror-lipstick",
+    "desc": "A shiny mirror-finish lipstick from the Peaches collection. It gives colour with a glossy, juicy look.",
+    "shades": [
+     "L02",
+     "L04",
+     "L01",
+     "L03",
+     "L05",
+     "L06"
+    ]
+   },
+   {
+    "name": "Cyber Liaozhai Mirror Lip Glaze",
+    "type": "Lip Gloss / Tint",
+    "img": "p:girlcult-cyber-liaozhai-mirror-lip-glaze",
+    "desc": "A mirror lip glaze mixing cyber style with Liaozhai ghost-story themes. Expect bold, colour-shifting shine.",
+    "shades": [
+     "J74",
+     "J75",
+     "J76",
+     "J79",
+     "G76",
+     "J82",
+     "J80",
+     "J77",
+     "J70",
+     "G68"
+    ]
+   },
+   {
+    "name": "Loulan Hippie Mirage Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:girlcult-loulan-hippie-mirage-lip-gloss",
+    "desc": "A mirage lip gloss from the Loulan Hippie collection. The shine shifts colour for a dreamy lip look.",
+    "shades": [
+     "J827",
+     "J828",
+     "J829",
+     "J830"
+    ]
+   },
+   {
+    "name": "Nanyang Holiday Mirror Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:girlcult-nanyang-holiday-mirror-lip-gloss",
+    "desc": "A non-sticky mirror lip gloss from the Nanyang Holiday collection. It is made for hot weather and glossy summer lips.",
+    "shades": [
+     "J817",
+     "J818",
+     "J819",
+     "J820",
+     "JK01",
+     "JK02"
+    ]
+   },
+   {
+    "name": "Opera Love Whisper Lipstick",
+    "type": "Lipstick",
+    "img": "p:girlcult-opera-love-whisper-lipstick",
+    "desc": "A lipstick from the Opera collection, inspired by stage makeup. Colours range from soft pink to deep, dramatic tones.",
+    "shades": [
+     "S14 Petal Scatter",
+     "S15 Scene Stealer",
+     "S16 Vajra",
+     "S17 Fire Sign",
+     "S18 Smoky Voice",
+     "S19 Serpent Robe",
+     "S20 Ink Performer"
+    ]
+   },
+   {
+    "name": "Opera Love Whisper Lip Cream",
+    "type": "Lip Gloss / Tint",
+    "img": "p:girlcult-opera-love-whisper-lip-cream",
+    "desc": "A soft matte lip cream from the Opera collection. It has a light cream texture with delicate shimmer.",
+    "shades": [
+     "G82 Wusheng",
+     "G83 Huadan",
+     "G84 Wildfire",
+     "G85 Iron Blade"
+    ]
+   },
+   {
+    "name": "Loulan Hippie Blush",
+    "type": "Blush",
+    "img": "p:girlcult-loulan-hippie-blush",
+    "desc": "A powder blush from the Loulan Hippie collection. It adds a soft, artistic flush to cheeks.",
+    "shades": [
+     "P30"
+    ]
+   },
+   {
+    "name": "Nanyang Holiday Mood Blush",
+    "type": "Blush",
+    "img": "p:girlcult-nanyang-holiday-mood-blush",
+    "desc": "A mood blush from the Nanyang Holiday collection for summer makeup. The colour is soft and easy to blend.",
+    "shades": [
+     "P27",
+     "P28",
+     "P29"
+    ]
+   },
+   {
+    "name": "Nanyang Holiday Jelly Blush Balm",
+    "type": "Blush",
+    "img": "p:girlcult-nanyang-holiday-jelly-blush-balm",
+    "desc": "A jelly blush balm that melts into cheeks with a dewy finish. Dab it on with fingers for a fresh summer flush.",
+    "shades": [
+     "B01",
+     "B02",
+     "B03",
+     "B04"
+    ]
+   },
+   {
+    "name": "Peaches Blush Cream",
+    "type": "Blush",
+    "img": "p:girlcult-peaches-blush-cream",
+    "desc": "A cream blush from the Peaches collection. It can also be used on lips and eyelids for matching colour.",
+    "shades": [
+     "20",
+     "22",
+     "24",
+     "21",
+     "19"
+    ]
+   },
+   {
+    "name": "Miao Witchcraft Multi-Use Balm",
+    "type": "Blush",
+    "img": "p:girlcult-miao-witchcraft-multi-use-balm",
+    "desc": "A multi-use balm for cheeks, lips and eyes. The creamy texture blends easily for a soft wash of colour.",
+    "shades": [
+     "25",
+     "26"
+    ]
+   },
+   {
+    "name": "Miao Witchcraft Highlighter Blush",
+    "type": "Blush",
+    "img": "p:girlcult-miao-witchcraft-highlighter-blush",
+    "desc": "A blush with highlighter glow from the Miao Witchcraft collection. It adds colour and shine in one step.",
+    "shades": [
+     "27",
+     "23"
+    ]
+   },
+   {
+    "name": "Loulan Hippie Love Talk Multi-Use Cream",
+    "type": "Blush",
+    "img": "p:girlcult-loulan-hippie-love-talk-multi-use-cream",
+    "desc": "A multi-use cream for lips, cheeks and eyes from the Loulan Hippie collection. One pot gives a matching soft look.",
+    "shades": [
+     "C01",
+     "C02",
+     "C03",
+     "C04",
+     "C05",
+     "C06"
+    ]
+   },
+   {
+    "name": "Mountains and Seas Highlighter",
+    "type": "Highlighter",
+    "img": "p:girlcult-mountains-and-seas-highlighter",
+    "desc": "A highlighter from the Classic of Mountains and Seas collection. The embossed pan adds an artistic glow to skin.",
+    "shades": [
+     "03",
+     "04",
+     "01",
+     "06",
+     "07"
+    ]
+   },
+   {
+    "name": "Cyber Strange Tales Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:girlcult-cyber-strange-tales-eyeshadow-palette",
+    "desc": "A four-shade eyeshadow palette mixing cyber and strange-tales themes. The colours are bold and artistic.",
+    "shades": [
+     "62",
+     "63",
+     "65"
+    ]
+   },
+   {
+    "name": "Miao Witchcraft 8-Color Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:girlcult-miao-witchcraft-8-color-eyeshadow-palette",
+    "desc": "An eight-colour eyeshadow palette from the Miao Witchcraft collection. The shades suit moody, mystical eye makeup.",
+    "shades": [
+     "57",
+     "58",
+     "59"
+    ]
+   },
+   {
+    "name": "Opera Standing Ovation Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:girlcult-opera-standing-ovation-eyeshadow-palette",
+    "desc": "An eight-colour palette inspired by opera stage makeup. It mixes soft daily shades with dramatic contrast colours.",
+    "shades": []
+   },
+   {
+    "name": "15-Color Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:girlcult-15-color-eyeshadow-palette",
+    "desc": "A large 15-shade eyeshadow palette for many eye looks. Matte, shimmer and glitter finishes are all included.",
+    "shades": []
+   },
+   {
+    "name": "Peach Blossom Spring All-in-One Face Palette",
+    "type": "Eyeshadow",
+    "img": "p:girlcult-peach-blossom-spring-all-in-one-face-palette",
+    "desc": "An all-in-one face palette with eyeshadow, blush and highlight. It is made for a complete soft look in one compact.",
+    "shades": [
+     "07",
+     "08"
+    ]
+   },
+   {
+    "name": "Jianghu All-in-One Face Palette",
+    "type": "Eyeshadow",
+    "img": "p:girlcult-jianghu-all-in-one-face-palette",
+    "desc": "An all-in-one face palette from the Jianghu collection. Eyeshadow and cheek colours are paired for martial-arts inspired looks.",
+    "shades": [
+     "04 Polaris",
+     "05 Valkyrie",
+     "06 Orchid Sonnet"
+    ]
+   },
+   {
+    "name": "Opera All-in-One Face Palette",
+    "type": "Eyeshadow",
+    "img": "p:girlcult-opera-all-in-one-face-palette",
+    "desc": "An all-in-one palette with four eyeshadows and a matching blush. It gives a complete opera-inspired look in one compact.",
+    "shades": [
+     "10 Stage Debut",
+     "11 Main Act"
+    ]
+   },
+   {
+    "name": "Loulan Hippie Multi-Effect Loose Powder",
+    "type": "Powder",
+    "img": "p:girlcult-loulan-hippie-multi-effect-loose-powder",
+    "desc": "A multi-effect loose powder for setting makeup and softening shine. The tinted shades help correct skin tone.",
+    "shades": [
+     "F01",
+     "F02",
+     "F03",
+     "F04"
+    ]
+   },
+   {
+    "name": "Peach Blossom Spring Dual-Ended Liquid",
+    "type": "Highlighter",
+    "img": "p:girlcult-peach-blossom-spring-dual-ended-liquid",
+    "desc": "A dual-ended liquid for highlighting and concealing. Use one end to brighten and the other to cover.",
+    "shades": [
+     "01 Peach Blossom Face",
+     "02 Light of Dawn",
+     "03 Fragrant Meadow"
+    ]
    }
   ]
  },
@@ -4899,6 +7356,7 @@ var BRANDS = [
   "knownFor": "French luxury house known for elegant powders and lipsticks.",
   "mono": "G",
   "color": "#d96c4f",
+  "depth": "expanded",
   "products": [
    {
     "name": "Prisme Libre Loose Powder",
@@ -4912,6 +7370,315 @@ var BRANDS = [
     "type": "Lipstick",
     "img": "p:givenchy-le-rouge-lipstick",
     "desc": "Luxury lipstick in a leather-look case with rich colour.",
+    "shades": []
+   },
+   {
+    "name": "Prisme Libre Pressed Powder",
+    "type": "Powder",
+    "img": "p:givenchy-prisme-libre-pressed-powder",
+    "desc": "A four-colour pressed powder that blurs, mattifies and colour-corrects. It sets makeup with a soft, natural finish.",
+    "shades": [
+     "01 Mousseline Pastel",
+     "02 Satin Blanc",
+     "03 Voile Rose",
+     "04 Mousseline Acidulee",
+     "05 Popeline Mimosa",
+     "06 Organza Ambrée"
+    ]
+   },
+   {
+    "name": "Prisme Libre Skin-Caring Color Corrector",
+    "type": "Colour Corrector",
+    "img": "p:givenchy-prisme-libre-skin-caring-color-corrector",
+    "desc": "A colour-correcting concealer that neutralises redness, dullness or dark circles. It blends into skin with a natural finish.",
+    "shades": [
+     "Green",
+     "Peach",
+     "Blue",
+     "Pink"
+    ]
+   },
+   {
+    "name": "Prisme Libre Blush",
+    "type": "Blush",
+    "img": "p:givenchy-prisme-libre-blush",
+    "desc": "A four-colour loose powder blush for a soft, radiant flush. The shades mix together for a natural cheek colour.",
+    "shades": [
+     "1 - Mousseline Lilas",
+     "2 - Taffetas Rosé",
+     "3 - Voile Corail",
+     "4 - Organza Sienne",
+     "5 - Popeline Violine",
+     "6 - Flanelle Rubis"
+    ]
+   },
+   {
+    "name": "Prisme Libre Glow Serum Foundation",
+    "type": "Foundation",
+    "img": "p:givenchy-prisme-libre-glow-serum-foundation",
+    "desc": "A serum foundation with a natural glow finish and buildable coverage. It evens tone while caring for skin.",
+    "shades": [
+     "0N",
+     "0C",
+     "0.5N",
+     "0.5C",
+     "1N",
+     "1.5N"
+    ]
+   },
+   {
+    "name": "Prisme Libre Strobing Highlighter Powder",
+    "type": "Highlighter",
+    "img": "p:givenchy-prisme-libre-strobing-highlighter-powder",
+    "desc": "A loose highlighting powder for a soft strobing glow. It brightens cheekbones without heavy glitter.",
+    "shades": [
+     "001- Lilac Pink",
+     "002- Rosy Gold",
+     "003- Pearly Gold",
+     "004- Coral Copper"
+    ]
+   },
+   {
+    "name": "Prisme Libre Skin-Caring Concealer",
+    "type": "Concealer",
+    "img": "p:givenchy-prisme-libre-skin-caring-concealer",
+    "desc": "A hydrating concealer with radiant, buildable coverage. It covers dark circles while keeping the eye area comfortable.",
+    "shades": [
+     "N80",
+     "N95",
+     "W100",
+     "C105",
+     "W110",
+     "N120"
+    ]
+   },
+   {
+    "name": "Prisme Libre 4-Color Bronzer Powder",
+    "type": "Bronzer",
+    "img": "p:givenchy-prisme-libre-4-color-bronzer-powder",
+    "desc": "A four-colour bronzing powder that sculpts and warms the face. The shades blend for a natural sun-kissed look.",
+    "shades": [
+     "001- Mousseline Bronzée",
+     "002- Popeline Bronzée",
+     "003-Organza Bronzé",
+     "004-Velours Bronzé"
+    ]
+   },
+   {
+    "name": "Le Rouge Hydra Balm",
+    "type": "Lip Balm",
+    "img": "p:givenchy-le-rouge-hydra-balm",
+    "desc": "A hydrating lip balm with hyaluronic acid and peptides. It softens lips with a sheer, natural finish.",
+    "shades": [
+     "#00"
+    ]
+   },
+   {
+    "name": "Perfecto Serum Lip Oil Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:givenchy-perfecto-serum-lip-oil-gloss",
+    "desc": "A smoothing lip oil gloss with high shine and hydration. It gives sheer colour with a comfortable, non-sticky feel.",
+    "shades": [
+     "N00- Rose Quartz",
+     "N06- Crystal Cherry",
+     "N10- Vinyl Berry",
+     "N04- Iridescent Peach",
+     "N02 Iridescent Gold"
+    ]
+   },
+   {
+    "name": "Le Rouge Velvet Matte Lipstick",
+    "type": "Lipstick",
+    "img": "p:givenchy-le-rouge-velvet-matte-lipstick",
+    "desc": "A velvet matte lipstick in the signature Givenchy case. It gives intense colour with a soft, powdery finish.",
+    "shades": [
+     "N03 Chiffon Crush",
+     "N01 Nude Mousseline",
+     "N02 Tailored Nude",
+     "N04 Soft Undercut",
+     "N06 Atelier Flou",
+     "N07 Enfant Terrible"
+    ]
+   },
+   {
+    "name": "Le Rouge Sheer Velvet Lipstick",
+    "type": "Lipstick",
+    "img": "p:givenchy-le-rouge-sheer-velvet-lipstick",
+    "desc": "A sheer matte lipstick for a soft, blurred lip look. It gives buildable colour with a lightweight feel.",
+    "shades": [
+     "10 Beige Nu",
+     "16 Nude Boise",
+     "23 Rose Irresistible",
+     "27 Rouge Infusé",
+     "32 Rouge Brique",
+     "37 Rouge Grainé"
+    ]
+   },
+   {
+    "name": "Rose Perfecto Lip Balm",
+    "type": "Lip Balm",
+    "img": "p:givenchy-rose-perfecto-lip-balm",
+    "desc": "A marbled tinted lip balm that hydrates for 24 hours. It gives lips a sheer pink tint and soft shine.",
+    "shades": [
+     "001 Pink Irrésistible",
+     "037 Rouge Grainé",
+     "102 Feel Nude",
+     "110 Milky Nude",
+     "111 Soft Nude",
+     "117 Chilling Brown"
+    ]
+   },
+   {
+    "name": "Rose Perfecto Liquid Lip Balm",
+    "type": "Lip Gloss / Tint",
+    "img": "p:givenchy-rose-perfecto-liquid-lip-balm",
+    "desc": "A liquid lip balm and gloss in one for hydration and shine. It tints lips sheerly with a glossy finish.",
+    "shades": [
+     "001 Pink Irresistible",
+     "011 Black Pink",
+     "37 Rouge Grainé",
+     "110 Milky Nude",
+     "117 Chilling Brown",
+     "210 Pink Nude"
+    ]
+   },
+   {
+    "name": "Rose Perfecto Shine Serum Lipstick",
+    "type": "Lipstick",
+    "img": "p:givenchy-rose-perfecto-shine-serum-lipstick",
+    "desc": "A shine serum lipstick that hydrates while giving glossy colour. It feels like a balm with lipstick payoff.",
+    "shades": [
+     "N109 - Spicy Maple",
+     "N110 - Milky Nude",
+     "N114 - Mauve Nude",
+     "N117 - Chilling Brown",
+     "N118 - Mellow Pink",
+     "N119 - Fresh Nude"
+    ]
+   },
+   {
+    "name": "Lip Liner",
+    "type": "Lip Liner",
+    "img": "p:givenchy-lip-liner",
+    "desc": "A lip liner pencil that defines lips and helps lipstick last longer. It glides on smoothly for precise shaping.",
+    "shades": [
+     "2 Brun Createur",
+     "7 Franboise Velours",
+     "8 Parme Silhouette",
+     "9 Moka Renversant"
+    ]
+   },
+   {
+    "name": "L'Interdit Mascara",
+    "type": "Mascara",
+    "img": "p:givenchy-l-interdit-mascara",
+    "desc": "A volumising and lengthening mascara for bold, fanned-out lashes. It builds drama without clumping.",
+    "shades": [
+     "Ultra Black"
+    ]
+   },
+   {
+    "name": "Volume Disturbia Mascara",
+    "type": "Mascara",
+    "img": "p:givenchy-volume-disturbia-mascara",
+    "desc": "A volume and curve mascara with 24-hour wear. The brush grips lashes for a lifted, dramatic look.",
+    "shades": [
+     "N01 Black Disturbia"
+    ]
+   },
+   {
+    "name": "Prisme Libre Skin-Caring Matte Foundation",
+    "type": "Foundation",
+    "img": "p:givenchy-prisme-libre-skin-caring-matte-foundation",
+    "desc": "A matte foundation with skincare benefits and long wear. It controls shine while keeping skin comfortable.",
+    "shades": [
+     "5-W370"
+    ]
+   },
+   {
+    "name": "Le 9 de Givenchy Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:givenchy-le-9-de-givenchy-eyeshadow-palette",
+    "desc": "A nine-shade eyeshadow palette with matte, satin and metallic finishes. It covers everyday to bold eye looks in one compact.",
+    "shades": [
+     "Le 9.01",
+     "Le 9.05",
+     "Le 9.08",
+     "Le 9.09",
+     "Le 9.12",
+     "Le 9.15"
+    ]
+   },
+   {
+    "name": "Liner Disturbia Felt-Tip Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:givenchy-liner-disturbia-felt-tip-eyeliner",
+    "desc": "A precision felt-tip liquid eyeliner for sharp black lines. It draws smoothly and stays put all day.",
+    "shades": [
+     "01 - Black Disturbia"
+    ]
+   },
+   {
+    "name": "Khol Couture Waterproof Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:givenchy-khol-couture-waterproof-eyeliner",
+    "desc": "A waterproof retractable khol eyeliner for the lash line and waterline. It resists smudging and fading.",
+    "shades": [
+     "01 - Black",
+     "02 - Chestnut",
+     "03 - Turquoise",
+     "04 - Cobalt"
+    ]
+   },
+   {
+    "name": "Mister Brow Groom Brow Setter",
+    "type": "Brow Pencil / Gel",
+    "img": "p:givenchy-mister-brow-groom-brow-setter",
+    "desc": "A universal brow gel that shapes and sets brows in place. It gives a groomed look without colour.",
+    "shades": []
+   },
+   {
+    "name": "Prisme Libre Prep & Set Glow Mist SPF 45",
+    "type": "Setting Spray",
+    "img": "p:givenchy-prisme-libre-prep-and-set-glow-mist-spf-45",
+    "desc": "A glow setting mist with SPF 45 that preps and sets makeup. It refreshes skin while adding sun protection.",
+    "shades": []
+   },
+   {
+    "name": "Prisme Libre Green Serum Primer",
+    "type": "Primer",
+    "img": "p:givenchy-prisme-libre-green-serum-primer",
+    "desc": "A green colour-correcting serum primer that neutralises redness. It smooths skin before foundation for a more even base.",
+    "shades": [
+     "Green"
+    ]
+   },
+   {
+    "name": "Skin Perfecto Radiance Perfecting UV Fluid SPF 50+",
+    "type": "Sunscreen / SPF",
+    "img": "p:givenchy-skin-perfecto-radiance-perfecting-uv-fluid-spf-50",
+    "desc": "A lightweight SPF 50+ fluid that protects and brightens skin. It sits well under makeup as a daily sunscreen.",
+    "shades": []
+   },
+   {
+    "name": "Skin Perfecto Vitamin Blend Glow Serum",
+    "type": "Serum",
+    "img": "p:givenchy-skin-perfecto-vitamin-blend-glow-serum",
+    "desc": "A glow serum with vitamins for radiance and smoother-looking skin. It helps skin look fresher and more even.",
+    "shades": []
+   },
+   {
+    "name": "Sculptural Cream",
+    "type": "Moisturiser",
+    "img": "p:givenchy-sculptural-cream",
+    "desc": "A firming face cream for smoother, more sculpted-looking skin. It hydrates and comforts dry skin.",
+    "shades": []
+   },
+   {
+    "name": "L'Interdit Eau de Parfum",
+    "type": "Fragrance",
+    "img": "p:givenchy-l-interdit-eau-de-parfum",
+    "desc": "Givenchy's bold floral perfume with orange blossom, jasmine and vetiver. A striking scent in a black-ribbon bottle.",
     "shades": []
    }
   ]
@@ -4963,6 +7730,7 @@ var BRANDS = [
   "knownFor": "Gucci makeup with vintage-style lipsticks and powders.",
   "mono": "GB",
   "color": "#d96c4f",
+  "depth": "expanded",
   "products": [
    {
     "name": "Rouge à Lèvres Mat Lipstick",
@@ -4977,6 +7745,267 @@ var BRANDS = [
     "img": "p:gucci-beauty-serum-de-beaute-primer",
     "desc": "Silky smoothing primer that preps skin for makeup.",
     "shades": []
+   },
+   {
+    "name": "Rouge à Lèvres Satin Lipstick",
+    "type": "Lipstick",
+    "img": "p:gucci-beauty-rouge-a-levres-satin-lipstick",
+    "desc": "A creamy satin lipstick in Gucci's engraved gold case with rich, long-lasting colour.",
+    "shades": [
+     "25 Goldie Red",
+     "208 They Met in Argentina",
+     "505 Janet Rust",
+     "203 Mildred Rosewood"
+    ]
+   },
+   {
+    "name": "Rouge à Lèvres Voile Lipstick",
+    "type": "Lipstick",
+    "img": "p:gucci-beauty-rouge-a-levres-voile-lipstick",
+    "desc": "A sheer, hydrating lipstick that gives a wash of colour with a soft shine.",
+    "shades": [
+     "25 Goldie Red",
+     "302 Agatha Orange",
+     "407 Patricia Pink"
+    ]
+   },
+   {
+    "name": "Rouge à Lèvres Liquide Mat Lipstick",
+    "type": "Lipstick",
+    "img": "p:gucci-beauty-rouge-a-levres-liquide-mat-lipstick",
+    "desc": "A liquid matte lipstick that sets to a soft, non-drying matte finish.",
+    "shades": [
+     "25 Goldie Red",
+     "208 They Met in Argentina",
+     "505 Janet Rust"
+    ]
+   },
+   {
+    "name": "Rouge de Beauté Brillant Lipstick",
+    "type": "Lipstick",
+    "img": "p:gucci-beauty-rouge-de-beaute-brillant-lipstick",
+    "desc": "A glow-and-care lipstick that combines shiny colour with lip-nourishing ingredients.",
+    "shades": [
+     "25 Goldie Red",
+     "214 Call It a Day",
+     "515 George Pink"
+    ]
+   },
+   {
+    "name": "Baume à Lèvres Lip Balm",
+    "type": "Lip Balm",
+    "img": "p:gucci-beauty-baume-a-levres-lip-balm",
+    "desc": "A moisturising lip balm in a vintage-style case, clear or with a hint of tint.",
+    "shades": [
+     "01 Joslyn Clair",
+     "02 No More Orchids",
+     "03 René Pink"
+    ]
+   },
+   {
+    "name": "Gloss à Lèvres Plumping Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:gucci-beauty-gloss-a-levres-plumping-lip-gloss",
+    "desc": "A plumping lip gloss with high shine and a fuller-lip effect.",
+    "shades": [
+     "117 Joslyn Clair",
+     "118 Suzanne Brown",
+     "135 Laura Latte"
+    ]
+   },
+   {
+    "name": "Glow Oil-in-Water Lip Tint",
+    "type": "Lip Gloss / Tint",
+    "img": "p:gucci-beauty-glow-oil-in-water-lip-tint",
+    "desc": "A lightweight lip tint with a glossy, watery finish and buildable colour.",
+    "shades": [
+     "509 Rosso Ancora",
+     "415 Clara Pink",
+     "308 Lucy Dark Orange"
+    ]
+   },
+   {
+    "name": "Crayon Contour des Lèvres Lip Pencil",
+    "type": "Lip Liner",
+    "img": "p:gucci-beauty-crayon-contour-des-levres-lip-pencil",
+    "desc": "A lip liner pencil that defines lips and helps lipstick stay in place.",
+    "shades": [
+     "01 Nude",
+     "02 Tendre",
+     "04 Magda Red"
+    ]
+   },
+   {
+    "name": "Éternité de Beauté Foundation",
+    "type": "Foundation",
+    "img": "p:gucci-beauty-eternite-de-beaute-foundation",
+    "desc": "A longwear foundation with a natural matte finish and buildable full coverage.",
+    "shades": [
+     "110C Fair",
+     "220N Light",
+     "330N Medium",
+     "450N Deep"
+    ]
+   },
+   {
+    "name": "Cushion de Beauté Foundation",
+    "type": "Foundation",
+    "img": "p:gucci-beauty-cushion-de-beaute-foundation",
+    "desc": "A cushion foundation with SPF that gives a fresh, radiant, skin-like finish.",
+    "shades": [
+     "01",
+     "02",
+     "03",
+     "04"
+    ]
+   },
+   {
+    "name": "Concentré de Beauté Concealer",
+    "type": "Concealer",
+    "img": "p:gucci-beauty-concentre-de-beaute-concealer",
+    "desc": "A creamy concealer that covers dark circles and blemishes with a natural finish.",
+    "shades": [
+     "11C Fair",
+     "22N Light",
+     "32N Medium"
+    ]
+   },
+   {
+    "name": "Poudre de Beauté Mat Naturel Face Powder",
+    "type": "Powder",
+    "img": "p:gucci-beauty-poudre-de-beaute-mat-naturel-face-powder",
+    "desc": "A buildable face powder in a vintage compact for a smooth natural matte finish.",
+    "shades": [
+     "00",
+     "01",
+     "02",
+     "03"
+    ]
+   },
+   {
+    "name": "Blush de Beauté Powder Blush",
+    "type": "Blush",
+    "img": "p:gucci-beauty-blush-de-beaute-powder-blush",
+    "desc": "A luminous matte powder blush that can also be used on eyes for a monochrome look.",
+    "shades": [
+     "01 Silky Rose",
+     "02 Tender Apricot",
+     "04 Bright Coral",
+     "05 Rosy Beige"
+    ]
+   },
+   {
+    "name": "Poudre de Beauté Éclat Soleil Bronzer",
+    "type": "Bronzer",
+    "img": "p:gucci-beauty-poudre-de-beaute-eclat-soleil-bronzer",
+    "desc": "A silky bronzing powder in a turquoise compact for a natural sun-kissed glow.",
+    "shades": [
+     "01 Fair",
+     "02 Light",
+     "03 Medium",
+     "04 Deep"
+    ]
+   },
+   {
+    "name": "Glow Highlighter",
+    "type": "Highlighter",
+    "img": "p:gucci-beauty-glow-highlighter",
+    "desc": "A powder highlighter that adds a soft, lit-from-within glow to high points of the face.",
+    "shades": [
+     "01 Sunrise Gold",
+     "02 Opal Pink",
+     "03 Warm Bronze"
+    ]
+   },
+   {
+    "name": "Éclat de Beauté Effet Lumière Gel Gloss",
+    "type": "Highlighter",
+    "img": "p:gucci-beauty-eclat-de-beaute-effet-lumiere-gel-gloss",
+    "desc": "A multi-use gel gloss that adds a transparent dewy shine to eyes, lips and cheeks.",
+    "shades": [
+     "Universal"
+    ]
+   },
+   {
+    "name": "Mascara L'Obscur",
+    "type": "Mascara",
+    "img": "p:gucci-beauty-mascara-l-obscur",
+    "desc": "A buildable mascara in a pastel pink tube for length, curl and definition.",
+    "shades": [
+     "01 Eve Black"
+    ]
+   },
+   {
+    "name": "Le Magnétisme Volumizing Mascara",
+    "type": "Mascara",
+    "img": "p:gucci-beauty-le-magnetisme-volumizing-mascara",
+    "desc": "A volumising mascara that coats lashes for a fuller, more dramatic look.",
+    "shades": [
+     "01 Noir"
+    ]
+   },
+   {
+    "name": "Stylo Contour des Yeux Kohl Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:gucci-beauty-stylo-contour-des-yeux-kohl-eyeliner",
+    "desc": "A kohl eyeliner pencil for smoky, blendable eye definition.",
+    "shades": [
+     "01 Noir",
+     "02 Céleste",
+     "03 Améthyste"
+    ]
+   },
+   {
+    "name": "Stylo Définition L'Obscur Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:gucci-beauty-stylo-definition-l-obscur-eyeliner",
+    "desc": "A waterproof liquid eyeliner for precise, intense black lines.",
+    "shades": [
+     "01 Noir"
+    ]
+   },
+   {
+    "name": "Crayon Définition Sourcils Brow Pencil",
+    "type": "Brow Pencil / Gel",
+    "img": "p:gucci-beauty-crayon-definition-sourcils-brow-pencil",
+    "desc": "A powdery brow pencil with a spoolie for soft, natural-looking brows.",
+    "shades": [
+     "01 Blond",
+     "02 Taupe",
+     "03 Châtain",
+     "04 Brun"
+    ]
+   },
+   {
+    "name": "Palette de Beauté Quatuor Eyeshadow",
+    "type": "Eyeshadow",
+    "img": "p:gucci-beauty-palette-de-beaute-quatuor-eyeshadow",
+    "desc": "A four-shade eyeshadow palette mixing matte, satin and metallic finishes.",
+    "shades": [
+     "01 Wild Bouquet",
+     "02 Rosa Nitida",
+     "03 Undersea Kingdom"
+    ]
+   },
+   {
+    "name": "Vernis à Ongles Nail Polish",
+    "type": "Nail Polish",
+    "img": "p:gucci-beauty-vernis-a-ongles-nail-polish",
+    "desc": "A long-lasting glossy nail polish in Gucci's signature shades.",
+    "shades": [
+     "25 Goldie Red",
+     "700 Crystal Black",
+     "713 Dorothy Turquoise"
+    ]
+   },
+   {
+    "name": "Flora Gorgeous Gardenia Eau de Parfum",
+    "type": "Fragrance",
+    "img": "p:gucci-beauty-flora-gorgeous-gardenia-eau-de-parfum",
+    "desc": "A joyful floral perfume with pear blossom, gardenia and brown sugar notes.",
+    "shades": [
+     "Original"
+    ]
    }
   ]
  },
@@ -4989,6 +8018,7 @@ var BRANDS = [
   "knownFor": "Historic French house famous for bronzer and bee-bottle beauty.",
   "mono": "G",
   "color": "#8e3550",
+  "depth": "expanded",
   "products": [
    {
     "name": "Terracotta Bronzing Powder",
@@ -5002,6 +8032,291 @@ var BRANDS = [
     "type": "Lipstick",
     "img": "p:guerlain-kisskiss-lipstick",
     "desc": "Creamy lipstick with a satin finish.",
+    "shades": []
+   },
+   {
+    "name": "Rouge G Lipstick",
+    "type": "Lipstick",
+    "img": "p:guerlain-rouge-g-lipstick",
+    "desc": "Guerlain's customisable Rouge G lipstick refill, made for the double-mirror jewel case. It gives rich satin colour with a creamy, comfortable feel.",
+    "shades": [
+     "03 - Le Nude Intense",
+     "19 - Le Brun Intense",
+     "333 - Le Rouge Framboise",
+     "409 - Le Rose Indien"
+    ]
+   },
+   {
+    "name": "Météorites Powder Pearls",
+    "type": "Powder",
+    "img": "p:guerlain-meteorites-powder-pearls",
+    "desc": "The famous multi-coloured powder pearls that set makeup and add radiance. Swirl a brush over the pearls for a soft glow.",
+    "shades": [
+     "01 Pearly White",
+     "03 Warm",
+     "02 Cool",
+     "04 Amber"
+    ]
+   },
+   {
+    "name": "KissKiss Blur Matte Lipstick",
+    "type": "Lipstick",
+    "img": "p:guerlain-kisskiss-blur-matte-lipstick",
+    "desc": "A blurring matte lipstick with a soft-focus, comfortable finish. It smooths lip lines while giving bold colour.",
+    "shades": [
+     "134 Radiant Jasmine",
+     "168 Blooming Lily",
+     "196 Daisy Rose",
+     "335 Light Rose",
+     "357 Sweet Cosmos",
+     "391 Vibrant Rose"
+    ]
+   },
+   {
+    "name": "Terracotta Light Healthy Glow Bronzer",
+    "type": "Bronzer",
+    "img": "p:guerlain-terracotta-light-healthy-glow-bronzer",
+    "desc": "A lighter, more luminous version of the Terracotta bronzer. It gives a natural sun-kissed glow with a soft sheen.",
+    "shades": [
+     "00",
+     "02",
+     "03",
+     "05"
+    ]
+   },
+   {
+    "name": "Météorites Pressed Powder",
+    "type": "Powder",
+    "img": "p:guerlain-meteorites-pressed-powder",
+    "desc": "A pressed version of Météorites for blurring and mattifying on the go. It sets makeup with a soft, radiant finish.",
+    "shades": [
+     "01 Transluscent",
+     "02 Cool",
+     "03 Warm",
+     "04 Amber"
+    ]
+   },
+   {
+    "name": "Abeille Royale Youth Watery Oil Serum",
+    "type": "Serum",
+    "img": "p:guerlain-abeille-royale-youth-watery-oil-serum",
+    "desc": "A lightweight oil-serum with honey and royal jelly for radiance and plumpness. It absorbs quickly without a greasy feel.",
+    "shades": []
+   },
+   {
+    "name": "Abeille Royale Double R Advanced Serum",
+    "type": "Serum",
+    "img": "p:guerlain-abeille-royale-double-r-advanced-serum",
+    "desc": "A dual-chamber serum for radiance, lifting and smoother skin. It combines a peel-like effect with firming care.",
+    "shades": []
+   },
+   {
+    "name": "Abeille Royale Honey Treatment Day Cream",
+    "type": "Moisturiser",
+    "img": "p:guerlain-abeille-royale-honey-treatment-day-cream",
+    "desc": "A nourishing day cream with honey for firmness and comfort. It leaves skin soft, smooth and radiant.",
+    "shades": []
+   },
+   {
+    "name": "Abeille Royale Fortifying Lotion Toner",
+    "type": "Toner",
+    "img": "p:guerlain-abeille-royale-fortifying-lotion-toner",
+    "desc": "A hydrating lotion-toner with royal jelly used after cleansing. It preps skin and boosts the rest of your routine.",
+    "shades": []
+   },
+   {
+    "name": "Abeille Royale Double R Eye Serum",
+    "type": "Eye Cream",
+    "img": "p:guerlain-abeille-royale-double-r-eye-serum",
+    "desc": "An eye serum for dark circles, puffiness and wrinkles. It smooths and brightens the eye area over time.",
+    "shades": []
+   },
+   {
+    "name": "Abeille Royale Cleansing Foam",
+    "type": "Cleanser",
+    "img": "p:guerlain-abeille-royale-cleansing-foam",
+    "desc": "A gentle cleansing foam with honey that removes makeup and impurities. It leaves skin clean and comfortable.",
+    "shades": []
+   },
+   {
+    "name": "KissKiss Bee Glow Lip Balm",
+    "type": "Lip Balm",
+    "img": "p:guerlain-kisskiss-bee-glow-lip-balm",
+    "desc": "A colour-reviving lip balm with honey that adapts to your lips. It hydrates with a sheer, natural tint.",
+    "shades": [
+     "129 - Blossom Glow",
+     "258 - Rose Glow",
+     "309 - Honey Glow",
+     "358 - Pearly Rose",
+     "389 - Pearly Peach",
+     "454 - Pop Rose Glow"
+    ]
+   },
+   {
+    "name": "KissKiss Bee Glow Oil",
+    "type": "Lip Gloss / Tint",
+    "img": "p:guerlain-kisskiss-bee-glow-oil",
+    "desc": "A nourishing lip oil with honey for shine and softness. It gives sheer colour with a glossy, non-sticky finish.",
+    "shades": [
+     "Spotlight - Christmas Edition",
+     "258 - Rose Glow",
+     "309 - Honey Glow",
+     "319 - Peach Glow",
+     "458 - Rose Pop Glow",
+     "775 - Poppy Glow"
+    ]
+   },
+   {
+    "name": "Ombres G Eyeshadow Quad",
+    "type": "Eyeshadow",
+    "img": "p:guerlain-ombres-g-eyeshadow-quad",
+    "desc": "A four-shade eyeshadow palette in a gold case with rich, blendable colour. Each quad mixes matte and metallic finishes.",
+    "shades": [
+     "300 - Mystery - Christmas Edition",
+     "011 - Imperial Moon",
+     "129 - Honey Amber",
+     "131 - Birdy Beige",
+     "360 - Mystic Peacock",
+     "530 - Majestic Rose"
+    ]
+   },
+   {
+    "name": "Noir G Mascara",
+    "type": "Mascara",
+    "img": "p:guerlain-noir-g-mascara",
+    "desc": "A volumising and curling mascara for intense black lashes. It builds drama while keeping lashes separated.",
+    "shades": [
+     "01 - Black",
+     "02 - Brown"
+    ]
+   },
+   {
+    "name": "Noir G Bee Primer Lash Serum",
+    "type": "Eyelash Serum",
+    "img": "p:guerlain-noir-g-bee-primer-lash-serum",
+    "desc": "A lash primer-serum worn under mascara for volume and care. It helps lashes look fuller over time.",
+    "shades": []
+   },
+   {
+    "name": "Noir G Graphic Liner",
+    "type": "Eyeliner",
+    "img": "p:guerlain-noir-g-graphic-liner",
+    "desc": "A high-precision liquid eyeliner pen for sharp graphic lines. It draws smoothly with intense black colour.",
+    "shades": [
+     "01 - Black"
+    ]
+   },
+   {
+    "name": "Terracotta Le Teint Foundation",
+    "type": "Foundation",
+    "img": "p:guerlain-terracotta-le-teint-foundation",
+    "desc": "A long-wear foundation with a natural matte finish inspired by Terracotta bronzers. It evens tone with a healthy look.",
+    "shades": [
+     "0.5W - Warm/Dore",
+     "0N - Neutral",
+     "6W - Warm/Dore",
+     "0.5N - Neutral",
+     "0C - Cool/Rose",
+     "1.5N - Neutral"
+    ]
+   },
+   {
+    "name": "Terracotta Le Teint Glow Foundation",
+    "type": "Foundation",
+    "img": "p:guerlain-terracotta-le-teint-glow-foundation",
+    "desc": "A glowy version of Terracotta foundation for a radiant, sun-kissed finish. It gives buildable coverage with skincare feel.",
+    "shades": [
+     "1C - Cool/Rose",
+     "4.5N - Neutral/Neutre",
+     "4.5W - Warm/Dore",
+     "5N - Neutral/Neutre",
+     "5W - Warm/Dore",
+     "6N - Neutral/Neutre"
+    ]
+   },
+   {
+    "name": "Parure Gold Primer 24K",
+    "type": "Primer",
+    "img": "p:guerlain-parure-gold-primer-24k",
+    "desc": "A radiance-boosting primer with gold flakes for a smooth, glowing base. It helps foundation apply evenly and last longer.",
+    "shades": []
+   },
+   {
+    "name": "Terracotta Blush",
+    "type": "Blush",
+    "img": "p:guerlain-terracotta-blush",
+    "desc": "A powder blush for a natural, sun-kissed flush on cheeks. It blends smoothly with a soft matte finish.",
+    "shades": [
+     "000 - Pearly Beige",
+     "05 - Deep Coral",
+     "00 - Light Nude",
+     "01 - Light Pink",
+     "02 - Light Coral",
+     "03 - Deep Nude"
+    ]
+   },
+   {
+    "name": "Terracotta Concealer",
+    "type": "Concealer",
+    "img": "p:guerlain-terracotta-concealer",
+    "desc": "A creamy concealer that covers dark circles and blemishes naturally. It blends into skin without creasing.",
+    "shades": [
+     "0N - Neutral",
+     "2.5N - Neutral",
+     "3N - Neutral",
+     "3.5N - Neutral",
+     "4.5N - Neutral",
+     "5N - Neutral"
+    ]
+   },
+   {
+    "name": "Terracotta Luminizer Powder",
+    "type": "Highlighter",
+    "img": "p:guerlain-terracotta-luminizer-powder",
+    "desc": "A highlighting powder for a warm, luminous glow on cheekbones. It adds radiance without heavy glitter.",
+    "shades": [
+     "00 - Ivoire Rose/ Cool Ivory",
+     "01 - Dore/ Warm Gold"
+    ]
+   },
+   {
+    "name": "Contour G Lip Pencil",
+    "type": "Lip Liner",
+    "img": "p:guerlain-contour-g-lip-pencil",
+    "desc": "A lip pencil for defining and shaping lips before lipstick. It helps colour stay in place longer.",
+    "shades": [
+     "01 - Le Bois de Rose",
+     "02 - Le Beige Praline",
+     "03 - Le Brun Tonka",
+     "04 - Le Rouge Feu",
+     "05 - Le Rouge Rubis",
+     "06 - Le Burgundy"
+    ]
+   },
+   {
+    "name": "Parure Gold Setting Mist",
+    "type": "Setting Spray",
+    "img": "p:guerlain-parure-gold-setting-mist",
+    "desc": "A setting mist that locks makeup in place with a radiant finish. It refreshes skin without disturbing foundation.",
+    "shades": []
+   },
+   {
+    "name": "Precious Light Rejuvenating Illuminator",
+    "type": "Concealer",
+    "img": "p:guerlain-precious-light-rejuvenating-illuminator",
+    "desc": "A brush-pen illuminator that brightens dark circles and dull areas. It adds light rather than heavy coverage.",
+    "shades": [
+     "0",
+     "1",
+     "1.5",
+     "2"
+    ]
+   },
+   {
+    "name": "Mon Guerlain Eau de Parfum",
+    "type": "Fragrance",
+    "img": "p:guerlain-mon-guerlain-eau-de-parfum",
+    "desc": "A warm floral perfume with lavender, jasmine and vanilla. A soft, elegant scent in the quadrilobé bottle.",
     "shades": []
    }
   ]
@@ -5050,6 +8365,7 @@ var BRANDS = [
   "knownFor": "Luxury Korean makeup brand known for Black Cushion and Seoul-style lipstick.",
   "mono": "H",
   "color": "#9c6b4f",
+  "depth": "expanded",
   "products": [
    {
     "name": "Black Cushion Foundation",
@@ -5362,8 +8678,7 @@ var BRANDS = [
      "UV PROTECTOR TONEUP SPF50  PA1"
     ]
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Hermès Beauty",
@@ -5374,6 +8689,7 @@ var BRANDS = [
   "knownFor": "Hermès makeup line with refillable lipsticks and elegant powders.",
   "mono": "HS",
   "color": "#c98a6b",
+  "depth": "expanded",
   "products": [
    {
     "name": "Rouge Hermès Lipstick",
@@ -5388,6 +8704,254 @@ var BRANDS = [
     "img": "p:hermes-beauty-hermesistible-lip-oil",
     "desc": "Tinted lip oil with a glossy, nourishing finish.",
     "shades": []
+   },
+   {
+    "name": "Rouge Hermès Matte Lipstick",
+    "type": "Lipstick",
+    "img": "p:hermes-beauty-rouge-hermes-matte-lipstick",
+    "desc": "A refillable matte lipstick with velvety, long-lasting colour in Hermès' lacquered case.",
+    "shades": [
+     "85 Rouge H",
+     "11 Beige Naturel",
+     "64 Rouge Casaque",
+     "48 Rose Boisé"
+    ]
+   },
+   {
+    "name": "Rouge Hermès Satin Lipstick",
+    "type": "Lipstick",
+    "img": "p:hermes-beauty-rouge-hermes-satin-lipstick",
+    "desc": "A refillable satin lipstick with luminous colour and a silky, comfortable finish.",
+    "shades": [
+     "85 Rouge H",
+     "20 Beige d'Automne",
+     "64 Rouge Casaque",
+     "75 Rouge Amazone"
+    ]
+   },
+   {
+    "name": "Rouge Hermès Silky Lipstick Shine",
+    "type": "Lipstick",
+    "img": "p:hermes-beauty-rouge-hermes-silky-lipstick-shine",
+    "desc": "A sheer, shiny lipstick that gives lips a glossy wash of colour and care.",
+    "shades": [
+     "12 Beige Midi",
+     "21 Rose Épicé",
+     "27 Rose Confetti"
+    ]
+   },
+   {
+    "name": "Rouge Hermès Lip Care Balm",
+    "type": "Lip Balm",
+    "img": "p:hermes-beauty-rouge-hermes-lip-care-balm",
+    "desc": "A nourishing clear lip balm that softens and protects lips in a refillable case.",
+    "shades": [
+     "000 Naturel"
+    ]
+   },
+   {
+    "name": "Rouge Hermès Nourishing Lip Care Mask",
+    "type": "Lip Balm",
+    "img": "p:hermes-beauty-rouge-hermes-nourishing-lip-care-mask",
+    "desc": "An intensive lip mask that deeply nourishes and repairs dry lips, day or overnight.",
+    "shades": [
+     "Original"
+    ]
+   },
+   {
+    "name": "Rose Hermès Rosy Lip Enhancer",
+    "type": "Lip Balm",
+    "img": "p:hermes-beauty-rose-hermes-rosy-lip-enhancer",
+    "desc": "A tinted lip enhancer that revives the natural colour of lips with a soft rosy glow.",
+    "shades": [
+     "14 Rose Abricoté",
+     "27 Rose Confetti",
+     "30 Rose d'Été"
+    ]
+   },
+   {
+    "name": "Rose Hermès Rosy Lip Matte Enhancer",
+    "type": "Lip Balm",
+    "img": "p:hermes-beauty-rose-hermes-rosy-lip-matte-enhancer",
+    "desc": "A matte tinted lip enhancer that gives a soft, blurred rosy tint.",
+    "shades": [
+     "14 Rose Abricoté",
+     "27 Rose Confetti"
+    ]
+   },
+   {
+    "name": "Rose Hermès Rosy Lip Glossy Enhancer",
+    "type": "Lip Gloss / Tint",
+    "img": "p:hermes-beauty-rose-hermes-rosy-lip-glossy-enhancer",
+    "desc": "A glossy tinted lip enhancer for shiny, plump-looking rosy lips.",
+    "shades": [
+     "27 Rose Confetti",
+     "14 Rose Abricoté"
+    ]
+   },
+   {
+    "name": "Rose Hermès Silky Blush Powder",
+    "type": "Blush",
+    "img": "p:hermes-beauty-rose-hermes-silky-blush-powder",
+    "desc": "A silky refillable blush powder that gives cheeks a soft, natural flush.",
+    "shades": [
+     "19 Rose Abricot",
+     "28 Rose Plume",
+     "37 Rose Poivré",
+     "49 Rose Tan"
+    ]
+   },
+   {
+    "name": "Hermès Plein Air Luminous Matte Foundation",
+    "type": "Foundation",
+    "img": "p:hermes-beauty-hermes-plein-air-luminous-matte-foundation",
+    "desc": "A skincare foundation with a luminous matte finish and buildable, skin-like coverage.",
+    "shades": [
+     "11W Balzane",
+     "24N Sable",
+     "45C Seigle"
+    ]
+   },
+   {
+    "name": "Hermès Plein Air Complexion Balm SPF 30",
+    "type": "BB / CC Cream",
+    "img": "p:hermes-beauty-hermes-plein-air-complexion-balm-spf-30",
+    "desc": "A tinted complexion balm with SPF 30 that evens skin tone with a fresh, natural glow.",
+    "shades": [
+     "10 Coquillage",
+     "20 Sable",
+     "30 Fauve",
+     "40 Sienne"
+    ]
+   },
+   {
+    "name": "Hermès Plein Air Perfecting Primer",
+    "type": "Primer",
+    "img": "p:hermes-beauty-hermes-plein-air-perfecting-primer",
+    "desc": "A moisturising primer that unifies and smooths skin so makeup lasts longer.",
+    "shades": [
+     "Universal"
+    ]
+   },
+   {
+    "name": "Hermès Plein Air Radiant Matte Powder",
+    "type": "Powder",
+    "img": "p:hermes-beauty-hermes-plein-air-radiant-matte-powder",
+    "desc": "A radiant matte finishing powder that sets makeup and softens shine.",
+    "shades": [
+     "01 Nuage",
+     "02 Mirage"
+    ]
+   },
+   {
+    "name": "Hermès Plein Air H Trio Healthy Glow Mineral Powder",
+    "type": "Bronzer",
+    "img": "p:hermes-beauty-hermes-plein-air-h-trio-healthy-glow-mineral-powder",
+    "desc": "A trio of mineral powders blended together for a healthy sun-kissed glow.",
+    "shades": [
+     "01 Tottori",
+     "02 Atlas",
+     "03 Sahara"
+    ]
+   },
+   {
+    "name": "Hermès Plein Air H Trio Iridescent Mineral Powder",
+    "type": "Highlighter",
+    "img": "p:hermes-beauty-hermes-plein-air-h-trio-iridescent-mineral-powder",
+    "desc": "An iridescent mineral powder trio that adds a soft pearly glow to face and eyes.",
+    "shades": [
+     "01 Rose Atacama",
+     "02 Corail Mojave"
+    ]
+   },
+   {
+    "name": "Les Grigris Hermès Illuminating Powder",
+    "type": "Highlighter",
+    "img": "p:hermes-beauty-les-grigris-hermes-illuminating-powder",
+    "desc": "A limited-edition face and eye illuminating powder with Hermès lucky-charm motifs.",
+    "shades": [
+     "Or Permabrass",
+     "Or Rose"
+    ]
+   },
+   {
+    "name": "Ombres d'Hermès Eye Shadow Quartet",
+    "type": "Eyeshadow",
+    "img": "p:hermes-beauty-ombres-d-hermes-eye-shadow-quartet",
+    "desc": "A four-shade eyeshadow quartet in a refillable round case, from soft neutrals to bold accents.",
+    "shades": [
+     "01 Ombres Pétales",
+     "02 Ombres Végétales",
+     "03 Ombres Fauves",
+     "04 Ombres Marines",
+     "05 Ombres Fumées",
+     "06 Ombres Mordorées"
+    ]
+   },
+   {
+    "name": "Trait d'Hermès Revitalizing Care Mascara",
+    "type": "Mascara",
+    "img": "p:hermes-beauty-trait-d-hermes-revitalizing-care-mascara",
+    "desc": "A caring mascara that lengthens and defines lashes in classic and colourful shades.",
+    "shades": [
+     "01 Noir Fusain",
+     "02 Brun Bistre",
+     "03 Rouge H",
+     "04 Bleu Encre"
+    ]
+   },
+   {
+    "name": "Trait d'Hermès Precision Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:hermes-beauty-trait-d-hermes-precision-eyeliner",
+    "desc": "A precise liquid eyeliner for a clean, intense black line.",
+    "shades": [
+     "Encre Noire"
+    ]
+   },
+   {
+    "name": "Trait d'Hermès Eye Pencil",
+    "type": "Eyeliner",
+    "img": "p:hermes-beauty-trait-d-hermes-eye-pencil",
+    "desc": "A creamy eye pencil for lining and shading eyes with rich, blendable colour.",
+    "shades": [
+     "Brun Bistre",
+     "Noir Fusain",
+     "Bleu Encre",
+     "Vert Titien"
+    ]
+   },
+   {
+    "name": "Trait d'Hermès Lip Pencil",
+    "type": "Lip Liner",
+    "img": "p:hermes-beauty-trait-d-hermes-lip-pencil",
+    "desc": "A lip pencil that defines and shapes lips so lipstick lasts longer and looks neater.",
+    "shades": [
+     "Beige Tan",
+     "Rose Épicé",
+     "Rouge H"
+    ]
+   },
+   {
+    "name": "Les Mains Hermès Nail Polish",
+    "type": "Nail Polish",
+    "img": "p:hermes-beauty-les-mains-hermes-nail-polish",
+    "desc": "A glossy nail polish in Hermès signature colours, in a faceted glass bottle.",
+    "shades": [
+     "01 Rose Porcelaine",
+     "33 Orange Boîte",
+     "85 Rouge H",
+     "49 Rose Tamisé"
+    ]
+   },
+   {
+    "name": "Les Mains Hermès Complete Hand Care",
+    "type": "Hand Cream",
+    "img": "p:hermes-beauty-les-mains-hermes-complete-hand-care",
+    "desc": "A nourishing hand cream that softens hands and cares for nails and cuticles.",
+    "shades": [
+     "Original"
+    ]
    }
   ]
  },
@@ -5400,6 +8964,7 @@ var BRANDS = [
   "knownFor": "Kiss Me's eye-makeup line, famous for mascara and eyeliner that resist tears and smudging.",
   "mono": "HM",
   "color": "#111111",
+  "depth": "expanded",
   "products": [
    {
     "name": "Long & Curl Mascara Advanced Film",
@@ -5568,8 +9133,7 @@ var BRANDS = [
      "01 Skin Lucent"
     ]
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Innisfree",
@@ -5580,6 +9144,7 @@ var BRANDS = [
   "knownFor": "Jeju-inspired Korean skincare and makeup, known for green tea and mineral powder.",
   "mono": "I",
   "color": "#d96c4f",
+  "depth": "expanded",
   "products": [
    {
     "name": "No-Sebum Mineral Powder",
@@ -5823,8 +9388,7 @@ var BRANDS = [
      "Original"
     ]
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Into You",
@@ -5835,6 +9399,7 @@ var BRANDS = [
   "knownFor": "Chinese brand that made lip mud famous: a soft, matte lip-and-cheek mousse.",
   "mono": "IY",
   "color": "#9c6b4f",
+  "depth": "expanded",
   "products": [
    {
     "name": "Heroine Lip Mud",
@@ -5857,6 +9422,412 @@ var BRANDS = [
      "02",
      "03"
     ]
+   },
+   {
+    "name": "Diffusion Matte Lipstick",
+    "type": "Lipstick",
+    "img": "p:into-you-diffusion-matte-lipstick",
+    "desc": "A matte lipstick with a soft, diffused colour effect. It blurs the lip edge for a natural, just-bitten look.",
+    "shades": [
+     "DML05",
+     "DML06",
+     "DML07",
+     "DML08",
+     "DML09"
+    ]
+   },
+   {
+    "name": "Essence Lipstick",
+    "type": "Lipstick",
+    "img": "p:into-you-essence-lipstick",
+    "desc": "A glossy essence lipstick that moisturises while adding colour. The finish is shiny and comfortable.",
+    "shades": [
+     "EL01",
+     "EL02",
+     "EL03",
+     "EL05",
+     "EL06"
+    ]
+   },
+   {
+    "name": "Glow Lipstick",
+    "type": "Lipstick",
+    "img": "p:into-you-glow-lipstick",
+    "desc": "A glowing lipstick with a balmy, shiny finish. It gives fresh colour with a healthy sheen.",
+    "shades": [
+     "PG01",
+     "PG02",
+     "PG04",
+     "PG06",
+     "GL01",
+     "GL02",
+     "GL03",
+     "GL04",
+     "GL05",
+     "GL06",
+     "GL07",
+     "GL08",
+     "PG03",
+     "PG05"
+    ]
+   },
+   {
+    "name": "Velvet Matte Lipstick",
+    "type": "Lipstick",
+    "img": "p:into-you-velvet-matte-lipstick",
+    "desc": "A velvet matte lipstick with smooth, rich colour. It feels soft on lips rather than dry.",
+    "shades": [
+     "ML01-Orange",
+     "ML02-Pink",
+     "ML03-Taupe",
+     "ML04-Mauve",
+     "ML05-Peach",
+     "ML06-Brown",
+     "ML07-Brown",
+     "ML08-Red"
+    ]
+   },
+   {
+    "name": "Airy Touch Moist Lip Mud",
+    "type": "Lip Gloss / Tint",
+    "img": "p:into-you-airy-touch-moist-lip-mud",
+    "desc": "A moist version of the famous lip mud with an airy texture. It blurs lips with soft matte colour and less dryness.",
+    "shades": [
+     "C101",
+     "C102",
+     "C103",
+     "W101",
+     "N101"
+    ]
+   },
+   {
+    "name": "Cloudy Lip Mud",
+    "type": "Lip Gloss / Tint",
+    "img": "p:into-you-cloudy-lip-mud",
+    "desc": "A lip mud with a soft, cloud-like mousse texture. It gives a velvety matte finish that blurs lip lines.",
+    "shades": [
+     "CM04-Mauve",
+     "CM07-Taupe",
+     "CM08-Brick",
+     "CM02-Coral",
+     "CM03-Peach",
+     "CM05-Yellow",
+     "CM06-Cinnamon",
+     "CM01-Pink"
+    ]
+   },
+   {
+    "name": "Clash and Duo Lip Mud",
+    "type": "Lip Gloss / Tint",
+    "img": "p:into-you-clash-and-duo-lip-mud",
+    "desc": "A lip mud made for mixing and layering two tones. Create a gradient lip by blending shades together.",
+    "shades": [
+     "CD01",
+     "CD02",
+     "CD03",
+     "CD04",
+     "CD05",
+     "CD06"
+    ]
+   },
+   {
+    "name": "Canned Lip and Cheek Mud",
+    "type": "Lip Gloss / Tint",
+    "img": "p:into-you-canned-lip-and-cheek-mud",
+    "desc": "Lip mud in a small canned pot format. The pigmented mousse works on both lips and cheeks.",
+    "shades": [
+     "MLP01",
+     "MLP02",
+     "MLP03",
+     "CD01",
+     "CD02",
+     "CD03",
+     "CD04",
+     "CD05",
+     "CD06",
+     "302-Velvet Red",
+     "342-Dust Rose Pink",
+     "C-EM08-Brick Red Nude",
+     "C-EM12-Coral Pink",
+     "PD01-Berry Red"
+    ]
+   },
+   {
+    "name": "Watery Lip Matt",
+    "type": "Lip Gloss / Tint",
+    "img": "p:into-you-watery-lip-matt",
+    "desc": "A watery lip tint that dries to a soft matte finish. It feels light and leaves a natural stain of colour.",
+    "shades": [
+     "W13 Frozen Orange Lychee",
+     "W14 Guava Lychee",
+     "W15 Peach-Infused Lychee",
+     "W16 Sea Buckthorn Lychee"
+    ]
+   },
+   {
+    "name": "Glow Lip Tint",
+    "type": "Lip Gloss / Tint",
+    "img": "p:into-you-glow-lip-tint",
+    "desc": "A glossy lip tint with a fresh, dewy shine. The colour stains lightly so it lasts after the shine fades.",
+    "shades": [
+     "GW01",
+     "GW03",
+     "GW04",
+     "GW05",
+     "GW06",
+     "GW07",
+     "GW08",
+     "GW09"
+    ]
+   },
+   {
+    "name": "One Shot Lip Tint",
+    "type": "Lip Gloss / Tint",
+    "img": "p:into-you-one-shot-lip-tint",
+    "desc": "A lip tint designed for full colour in one swipe. It gives a juicy finish with long-lasting stain.",
+    "shades": [
+     "OT04",
+     "OT01",
+     "OT02",
+     "OT03",
+     "OT05",
+     "OT06",
+     "OT07",
+     "OT08"
+    ]
+   },
+   {
+    "name": "Aqua Burst Lip Glaze",
+    "type": "Lip Gloss / Tint",
+    "img": "p:into-you-aqua-burst-lip-glaze",
+    "desc": "A watery lip glaze with a bursting glossy shine. It makes lips look plump and hydrated.",
+    "shades": [
+     "AB04-SOOBIN PICK",
+     "AB05",
+     "AB06",
+     "AB01",
+     "AB02",
+     "AB03"
+    ]
+   },
+   {
+    "name": "Dew Dual-Ended Lip Glaze",
+    "type": "Lip Gloss / Tint",
+    "img": "p:into-you-dew-dual-ended-lip-glaze",
+    "desc": "A dual-ended lip glaze with two finishes in one tube. Layer them for a custom glossy lip look.",
+    "shades": [
+     "DD01",
+     "DD02",
+     "DD03"
+    ]
+   },
+   {
+    "name": "Frozen Glow Lip Balm",
+    "type": "Lip Balm",
+    "img": "p:into-you-frozen-glow-lip-balm",
+    "desc": "A tinted glow lip balm with a cool, frozen look. It moisturises and adds a sheer wash of colour.",
+    "shades": [
+     "FB01",
+     "FB02",
+     "FB03",
+     "FB04",
+     "FB05",
+     "FB06"
+    ]
+   },
+   {
+    "name": "Bare Tint Lip Balm",
+    "type": "Lip Balm",
+    "img": "p:into-you-bare-tint-lip-balm",
+    "desc": "A sheer tinted lip balm for a natural bare-lip look. It adds moisture and just a hint of colour.",
+    "shades": [
+     "BT04",
+     "BT05",
+     "BT02",
+     "BT03",
+     "BT06",
+     "BT01"
+    ]
+   },
+   {
+    "name": "Tinted Repair Lip Serum",
+    "type": "Lip Balm",
+    "img": "p:into-you-tinted-repair-lip-serum",
+    "desc": "A tinted lip serum that cares for dry lips while adding colour. The glossy finish makes lips look smooth and plump.",
+    "shades": [
+     "TR01",
+     "TR02",
+     "TR03",
+     "TR04"
+    ]
+   },
+   {
+    "name": "Stay-True Cushion Foundation",
+    "type": "Foundation",
+    "img": "p:into-you-stay-true-cushion-foundation",
+    "desc": "A cushion foundation for a true-to-skin base that lasts. Pat it on with the puff for even coverage.",
+    "shades": [
+     "GS00",
+     "GS01",
+     "GS02",
+     "MF00",
+     "MF01",
+     "MF02"
+    ]
+   },
+   {
+    "name": "Cream Puff Blush",
+    "type": "Blush",
+    "img": "p:into-you-cream-puff-blush",
+    "desc": "A soft cream blush that blends like a powder puff on cheeks. It gives a natural, airy flush of colour.",
+    "shades": [
+     "CP01",
+     "CP02",
+     "CP03",
+     "CP04",
+     "CP05",
+     "CP06"
+    ]
+   },
+   {
+    "name": "Blush and Highlight Duo",
+    "type": "Blush",
+    "img": "p:into-you-blush-and-highlight-duo",
+    "desc": "A duo compact with blush and highlighter side by side. Use together for colour plus glow on cheeks.",
+    "shades": [
+     "MLD01",
+     "MLD02",
+     "MLD03",
+     "MLD04",
+     "MLD05",
+     "MLD06"
+    ]
+   },
+   {
+    "name": "Brightening Concealer",
+    "type": "Concealer",
+    "img": "p:into-you-brightening-concealer",
+    "desc": "A brightening concealer for dark circles and dull areas. It lightens and covers without looking heavy.",
+    "shades": [
+     "01 PETAL BRIGHT",
+     "03 SNOW BRIGHT",
+     "04 GREEN CORRECT",
+     "02 BLUE BRIGHT"
+    ]
+   },
+   {
+    "name": "Dual-Ended Long-Lasting Concealer",
+    "type": "Concealer",
+    "img": "p:into-you-dual-ended-long-lasting-concealer",
+    "desc": "A dual-ended concealer with two shades or textures in one pen. Use one end to cover and the other to brighten.",
+    "shades": [
+     "DL01-PARK SIWOO’S PICK",
+     "DL02"
+    ]
+   },
+   {
+    "name": "Under-Eye Full Filler",
+    "type": "Concealer",
+    "img": "p:into-you-under-eye-full-filler",
+    "desc": "A filler-style concealer for the under-eye area. It brightens hollows and makes eyes look less tired.",
+    "shades": [
+     "UF01",
+     "UF02"
+    ]
+   },
+   {
+    "name": "Mini Pressed Powder",
+    "type": "Powder",
+    "img": "p:into-you-mini-pressed-powder",
+    "desc": "A mini pressed powder for setting makeup and touch-ups. The small compact is easy to carry in a bag.",
+    "shades": [
+     "MN01-Limited Edition",
+     "MN03-Limited Edition",
+     "MN01",
+     "MN03",
+     "MN02-Limited Edition",
+     "MN02"
+    ]
+   },
+   {
+    "name": "Fairy Wand Liquid Eyeshadow",
+    "type": "Eyeshadow",
+    "img": "p:into-you-fairy-wand-liquid-eyeshadow",
+    "desc": "A liquid glitter eyeshadow with a wand applicator. Dab it on lids for a sparkling fairy-like shine.",
+    "shades": [
+     "FW01",
+     "FW02",
+     "FW03",
+     "FW04"
+    ]
+   },
+   {
+    "name": "Nine-Color Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:into-you-nine-color-eyeshadow-palette",
+    "desc": "A nine-shade eyeshadow palette for complete eye looks. The colours mix matte and shimmer finishes.",
+    "shades": [
+     "EP01",
+     "EP02"
+    ]
+   },
+   {
+    "name": "Multi-Functional Highlight Palette",
+    "type": "Highlighter",
+    "img": "p:into-you-multi-functional-highlight-palette",
+    "desc": "A highlight palette for adding glow to cheekbones and nose. The shades can also be used as shimmer eyeshadow.",
+    "shades": [
+     "H01",
+     "H02",
+     "H03"
+    ]
+   },
+   {
+    "name": "Three-Color Glow Contour Palette",
+    "type": "Contour",
+    "img": "p:into-you-three-color-glow-contour-palette",
+    "desc": "A three-colour palette for contour and glow. Shade the jaw and nose, then add light to high points.",
+    "shades": [
+     "N1 Natural"
+    ]
+   },
+   {
+    "name": "Water Blurring Multi-Purpose Stick",
+    "type": "Blush",
+    "img": "p:into-you-water-blurring-multi-purpose-stick",
+    "desc": "A multi-purpose stick that blurs colour onto cheeks and lips. Swipe and blend with fingers for a watery soft look.",
+    "shades": [
+     "BS03",
+     "BS02",
+     "BS01",
+     "PBS01",
+     "CMS01",
+     "MS01",
+     "MS02",
+     "MS03",
+     "MS04",
+     "BS04"
+    ]
+   },
+   {
+    "name": "Lightweight Color Correcting Primer",
+    "type": "Primer",
+    "img": "p:into-you-lightweight-color-correcting-primer",
+    "desc": "A lightweight colour-correcting primer worn before foundation. It evens skin tone and helps makeup last.",
+    "shades": [
+     "C001",
+     "P001"
+    ]
+   },
+   {
+    "name": "Eye and Lip Makeup Remover",
+    "type": "Makeup Remover / Cleansing Oil",
+    "img": "p:into-you-eye-and-lip-makeup-remover",
+    "desc": "A makeup remover made for eye and lip makeup. It dissolves waterproof mascara and long-wear lipstick gently.",
+    "shades": [
+     "40ml",
+     "100ml"
+    ]
    }
   ]
  },
@@ -5869,6 +9840,7 @@ var BRANDS = [
   "knownFor": "Chinese brand known for slim silver lipsticks and soft, everyday colours.",
   "mono": "J",
   "color": "#d96c4f",
+  "depth": "expanded",
   "products": [
    {
     "name": "Glossy Rouge Lipstick",
@@ -5890,6 +9862,422 @@ var BRANDS = [
      "Sweet Apricot",
      "White Peach"
     ]
+   },
+   {
+    "name": "Long-Lasting Glossy Rouge 2.0",
+    "type": "Lipstick",
+    "img": "p:joocyee-long-lasting-glossy-rouge-2-0",
+    "desc": "A glossy rouge lipstick that forms a shiny film for longer wear. It gives a glass-like shine with rich colour.",
+    "shades": [
+     "Glossy 1990 Vintage Brown",
+     "503 Diamond Sea",
+     "500 Pink Ocean",
+     "570 Sweet Rose",
+     "504 Rose Glacier",
+     "501 Rosy Pond",
+     "502 Sun Bliss",
+     "561 Naked Tea",
+     "562 Flat White",
+     "564 Peach Dew",
+     "565 Crushed Chestnut",
+     "566 Sweet Tea",
+     "567 Glitter Taupe",
+     "568 Glowy Brown"
+    ]
+   },
+   {
+    "name": "Lightweight Non-Smudging Velvet Rouge",
+    "type": "Lipstick",
+    "img": "p:joocyee-lightweight-non-smudging-velvet-rouge",
+    "desc": "A lightweight velvet matte lipstick that resists smudging. It blurs lips with soft, comfortable colour.",
+    "shades": [
+     "188 Spring Cardamom",
+     "147 Nomadic Naked",
+     "1990 Vintage Brown",
+     "111 Leather Pink",
+     "100 Gray Pink",
+     "122 Umber Brown",
+     "152 Ballet Pink",
+     "133 Freckle Brown",
+     "144 Smoky Brown",
+     "166 Wild Hawthorn",
+     "150 Chaotic Nude",
+     "151 Fluffy Nude",
+     "154 Dancing Red",
+     "155 Pointe Pink"
+    ]
+   },
+   {
+    "name": "Matte Veil Lip Cream",
+    "type": "Lip Gloss / Tint",
+    "img": "p:joocyee-matte-veil-lip-cream",
+    "desc": "A soft matte lip cream with a veil-like blur effect. The cloud texture feels light and does not crack easily.",
+    "shades": [
+     "90 Caramel Brown",
+     "12 Oat Nude",
+     "39 Rosy Pink",
+     "98 Toasted Coco",
+     "10 Milktea Nude",
+     "11 Almond Nude",
+     "30 Peachy Pink",
+     "37 Candy Pink",
+     "95 Nut Brown"
+    ]
+   },
+   {
+    "name": "Fluffy Lip Mud",
+    "type": "Lip Gloss / Tint",
+    "img": "p:joocyee-fluffy-lip-mud",
+    "desc": "A fluffy lip mud with a soft matte, blurred finish. Dab it on lips and cheeks for matching colour.",
+    "shades": [
+     "02 Strawberry Cream",
+     "03 Salty Rose",
+     "01 First Blush",
+     "05 Peach Melon",
+     "06 Almond Tea"
+    ]
+   },
+   {
+    "name": "4th-Generation Glazed Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:joocyee-4th-generation-glazed-lip-gloss",
+    "desc": "A glazed lip gloss with a high-shine, glassy finish. The updated formula aims for shine without heavy stickiness.",
+    "shades": [
+     "85 Dune Glow",
+     "60 Grape Glow",
+     "26 Lilac Glow",
+     "22 Rose Glow",
+     "20 Cherry Blossom Glow",
+     "28 Strawberry Glow",
+     "66 Oolong Glow",
+     "68 Black Tea Glow",
+     "80 Moonlight Glow",
+     "82 Amber Glow"
+    ]
+   },
+   {
+    "name": "AURA Luminous Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:joocyee-aura-luminous-lip-gloss",
+    "desc": "A luminous lip gloss from the AURA line with a glowing shine. Shades are soft and wearable for daily makeup.",
+    "shades": [
+     "G01 Pink Crystal",
+     "G02 Iris Crystal",
+     "G05 Lavender Crystal",
+     "G09 Woody Rosy",
+     "G06 Citrine Crystal",
+     "G07 Light Oolong",
+     "G08 Sheer Peach",
+     "G10 Amber Brown",
+     "G11 Almond Beige",
+     "G12 Ice Guava",
+     "G13 Shimmery Peach",
+     "G04 Glacier Crystal"
+    ]
+   },
+   {
+    "name": "Crystal Hydrating Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:joocyee-crystal-hydrating-gloss",
+    "desc": "A crystal-clear hydrating lip gloss with an icy plump look. It adds glass shine over bare lips or lipstick.",
+    "shades": [
+     "651 Peach Jelly",
+     "653 Nude Pink",
+     "652 Clear Mocha",
+     "654 Tea Rose",
+     "655 Spring Apricot"
+    ]
+   },
+   {
+    "name": "PDRN Essence Repair Lip Balm",
+    "type": "Lip Balm",
+    "img": "p:joocyee-pdrn-essence-repair-lip-balm",
+    "desc": "A repair lip balm with PDRN essence for dry lips. It moisturises and adds a soft tint of colour.",
+    "shades": [
+     "840 Champagne Brown",
+     "900 Butter Balm",
+     "860 Rose Dew",
+     "800 Truffle Brown",
+     "820 Pearl Satin",
+     "880 Enamel Red"
+    ]
+   },
+   {
+    "name": "Lip Essence Jelly Balm",
+    "type": "Lip Balm",
+    "img": "p:joocyee-lip-essence-jelly-balm",
+    "desc": "A jelly lip balm with essence care for soft, glossy lips. Use it alone or as a shiny top coat.",
+    "shades": []
+   },
+   {
+    "name": "Double-Ended Lip Liner",
+    "type": "Lip Liner",
+    "img": "p:joocyee-double-ended-lip-liner",
+    "desc": "A double-ended lip liner with two useful tones in one pen. Outline, fill and blend for a fuller lip look.",
+    "shades": [
+     "01 Taupe",
+     "02 Dusty Pink",
+     "03 Chestnut"
+    ]
+   },
+   {
+    "name": "Airy-Wear Long-Lasting Foundation",
+    "type": "Foundation",
+    "img": "p:joocyee-airy-wear-long-lasting-foundation",
+    "desc": "A lightweight long-lasting liquid foundation with an airy feel. It gives even coverage that still looks like skin.",
+    "shades": [
+     "1CN Porcelain / Regular",
+     "1CN Porcelain / Mini",
+     "1WN Bright Ivory / Regular",
+     "1WN Bright Ivory / Mini",
+     "2WG Medium Olive / Regular",
+     "2WG Medium Olive / Mini",
+     "2WN Warm Natural / Regular",
+     "2WN Warm Natural / Mini",
+     "3WN Warm Neutral / Regular",
+     "3WN Warm Neutral / Mini",
+     "4WN Warm Neutral / Regular",
+     "4WN Warm Neutral / Mini"
+    ]
+   },
+   {
+    "name": "Hydra-Glow Cushion Foundation",
+    "type": "Foundation",
+    "img": "p:joocyee-hydra-glow-cushion-foundation",
+    "desc": "A hydrating cushion foundation with a glowy finish. Pat it on with the puff for fresh, dewy coverage.",
+    "shades": [
+     "1WN Bright Ivory",
+     "2WN Warm Natural",
+     "1CN Porcelain",
+     "1CG Ivory Olive"
+    ]
+   },
+   {
+    "name": "Airy Wear Concealer",
+    "type": "Concealer",
+    "img": "p:joocyee-airy-wear-concealer",
+    "desc": "A lightweight concealer for dark circles and spots. The airy texture blends without creasing heavily.",
+    "shades": [
+     "110 Natural",
+     "120 Sand",
+     "202 Pearl Pink",
+     "212 Salmon",
+     "304 Creamy White"
+    ]
+   },
+   {
+    "name": "Color-Correcting Primer",
+    "type": "Primer",
+    "img": "p:joocyee-color-correcting-primer",
+    "desc": "A colour-correcting primer worn before foundation. It helps even out redness or dullness for a smoother base.",
+    "shades": [
+     "Soft Light Purple",
+     "Soft Light Green"
+    ]
+   },
+   {
+    "name": "Translucent Blurring Loose Powder",
+    "type": "Powder",
+    "img": "p:joocyee-translucent-blurring-loose-powder",
+    "desc": "A translucent loose powder that blurs pores and sets makeup. It controls shine with a soft-focus finish.",
+    "shades": [
+     "01 Ivory White",
+     "02 Light Lavender"
+    ]
+   },
+   {
+    "name": "Full Coverage Longwear Pressed Powder",
+    "type": "Powder",
+    "img": "p:joocyee-full-coverage-longwear-pressed-powder",
+    "desc": "A pressed powder with fuller coverage for touch-ups. It sets makeup and helps it last through the day.",
+    "shades": [
+     "01 Light",
+     "02 Light Beige"
+    ]
+   },
+   {
+    "name": "Velvet Cream Blush",
+    "type": "Blush",
+    "img": "p:joocyee-velvet-cream-blush",
+    "desc": "A velvet cream blush that melts into cheeks with a soft matte finish. Build it up for a natural flush.",
+    "shades": [
+     "M06 Cool Rose Pink",
+     "M05 Warm cinnamon nude",
+     "M07 Natural Nude",
+     "M01 Plumping Milky Pink",
+     "M03 Sheer Pink-Purple",
+     "M02 Energetic Milky Apricot",
+     "M04 Creamy Peach Pink",
+     "M08 Brightening Berry",
+     "M09 Flushed Red Brown",
+     "M10 Woody Caramel Brown"
+    ]
+   },
+   {
+    "name": "Liquid Blush",
+    "type": "Blush",
+    "img": "p:joocyee-liquid-blush",
+    "desc": "A liquid blush that blends into a fresh, dewy flush. Dab a few drops on cheeks and blend quickly.",
+    "shades": [
+     "L01 Milk Pink",
+     "L02 Light Mauve",
+     "L04 Grey Pink",
+     "L03 Delicate Berry",
+     "L05 Sweet Apricot",
+     "L06 Oat Nude",
+     "L07 Coral Dazzle"
+    ]
+   },
+   {
+    "name": "Tortoise Shell Matte Blush",
+    "type": "Blush",
+    "img": "p:joocyee-tortoise-shell-matte-blush",
+    "desc": "A matte powder blush in a tortoise-shell compact. The warm tones give a soft, natural cheek colour.",
+    "shades": [
+     "N02 Camellia Latte",
+     "B02 Raspberry Rum",
+     "B01 Caramel Ginkgo",
+     "N01 Rose Latte"
+    ]
+   },
+   {
+    "name": "AURA Glazed Blush and Highlighter",
+    "type": "Blush",
+    "img": "p:joocyee-aura-glazed-blush-and-highlighter",
+    "desc": "A baked blush and highlighter with a glazed glow finish. It adds flush and shine to cheeks in one sweep.",
+    "shades": [
+     "S240 Veil Nude",
+     "G225 Pink Glow",
+     "G226 Iris Glow",
+     "G227 Coral Glow",
+     "G311 Glacier Glow",
+     "S241 Honeydew Mist",
+     "S242 Lavender Waltz",
+     "S243 Ripple Pink",
+     "S244 Opal Peach",
+     "S245 Sunlit Beige",
+     "S246 Ember Rose"
+    ]
+   },
+   {
+    "name": "Multi-Purpose Lip and Cheek Cream",
+    "type": "Blush",
+    "img": "p:joocyee-multi-purpose-lip-and-cheek-cream",
+    "desc": "A multi-purpose cream for lips and cheeks in matching shades. One tube gives a tidy, coordinated look.",
+    "shades": [
+     "C06 Cinnamon Tea",
+     "C24 Earl Grey Tea",
+     "C100 Gray Pink",
+     "C20 Red Velvet",
+     "C07 Nude Pink",
+     "C10 Salted Latte",
+     "C08 Spring Rose",
+     "C13 Rose Tea",
+     "C21 Cinnamon Roll",
+     "C22 Caramel Chestnut",
+     "C25 Walnut Chestnut",
+     "C26 Guava Sorbet",
+     "C27 Creamy Peach",
+     "C28 Raspberry Wood"
+    ]
+   },
+   {
+    "name": "Lookbook Multi Palette",
+    "type": "Eyeshadow",
+    "img": "p:joocyee-lookbook-multi-palette",
+    "desc": "A multi palette that maps shades to a complete look, like Monday Coffee. It includes eyeshadow, blush, contour and highlight.",
+    "shades": [
+     "01 Monday Coffee",
+     "04 Cozy Sunday",
+     "03 Friday Pink",
+     "02 Saturday Night",
+     "05 Tipsy Night",
+     "06 Grande Latte",
+     "07 Summer Fizz",
+     "08 Light Falls"
+    ]
+   },
+   {
+    "name": "12 Shades Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:joocyee-12-shades-eyeshadow-palette",
+    "desc": "A 12-shade eyeshadow palette with matte and shimmer colours. It covers everyday looks through to smoky eyes.",
+    "shades": [
+     "01 Wooden Pink",
+     "08 Flowing Satin",
+     "05 Night of Pearl",
+     "02 Pink Melon",
+     "04 Cold Apricot",
+     "06 Wish Pink",
+     "07 Pink Mist Isle"
+    ]
+   },
+   {
+    "name": "4 Shades Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:joocyee-4-shades-eyeshadow-palette",
+    "desc": "A simple four-shade eyeshadow palette in nude tones. It is easy for quick, natural eye makeup.",
+    "shades": [
+     "F10 Apricot Nude",
+     "F11 Sorrel Nude",
+     "F12 Peachy Nude",
+     "F13 Taro Nude"
+    ]
+   },
+   {
+    "name": "Smooth Liquid Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:joocyee-smooth-liquid-eyeliner",
+    "desc": "A smooth liquid eyeliner for clean, precise lines. The fine tip helps draw small wings easily.",
+    "shades": [
+     "01 Black",
+     "02 Brown"
+    ]
+   },
+   {
+    "name": "Dual-Ended Lash Lifting Mascara",
+    "type": "Mascara",
+    "img": "p:joocyee-dual-ended-lash-lifting-mascara",
+    "desc": "A dual-ended mascara for lifting and lengthening lashes. Two brushes help separate and extend without clumps.",
+    "shades": []
+   },
+   {
+    "name": "Double Headed Eyebrow Pencil",
+    "type": "Brow Pencil / Gel",
+    "img": "p:joocyee-double-headed-eyebrow-pencil",
+    "desc": "A double-headed brow pencil with a brush for blending. Fill brows with short strokes for a natural shape.",
+    "shades": [
+     "01 Dark Grey-NEW",
+     "02 Dark Brown-NEW",
+     "03 Brown-NEW",
+     "04 Blonde-NEW"
+    ]
+   },
+   {
+    "name": "Spiral Shell Highlighter",
+    "type": "Highlighter",
+    "img": "p:joocyee-spiral-shell-highlighter",
+    "desc": "A highlighter in a spiral shell design. It adds a soft moonlight glow to cheekbones and nose.",
+    "shades": [
+     "01 Moonlight Crush"
+    ]
+   },
+   {
+    "name": "Airy Wear Liquid Contour",
+    "type": "Contour",
+    "img": "p:joocyee-airy-wear-liquid-contour",
+    "desc": "A liquid contour for soft, natural shading. Blend it along the jaw and nose before it sets.",
+    "shades": [
+     "712 Cool Grey",
+     "718 Warm Grey"
+    ]
+   },
+   {
+    "name": "Watery Facial Cleansing Oil",
+    "type": "Makeup Remover / Cleansing Oil",
+    "img": "p:joocyee-watery-facial-cleansing-oil",
+    "desc": "A watery cleansing oil that melts makeup and sunscreen. Massage on dry skin, add water to emulsify, then rinse.",
+    "shades": []
    }
   ]
  },
@@ -5902,6 +10290,7 @@ var BRANDS = [
   "knownFor": "Cute, affordable Chinese makeup famous for contour palettes, blush and glossy lip products.",
   "mono": "J",
   "color": "#5b8c5a",
+  "depth": "expanded",
   "products": [
    {
     "name": "2 in 1 Highlighter & Contour Palette",
@@ -6209,9 +10598,137 @@ var BRANDS = [
     "img": "p:judydoll-awake-truffle-essence-cleansing-oil",
     "desc": "A cleansing oil that melts away makeup and sunscreen while keeping skin feeling soft.",
     "shades": []
+   },
+   {
+    "name": "Gem Highlighter",
+    "type": "Highlighter",
+    "img": "p:judydoll-gem-highlighter",
+    "desc": "A gem-like highlighter that adds a bright, sparkling glow to cheeks and brow bones.",
+    "shades": []
+   },
+   {
+    "name": "Lip Mud",
+    "type": "Lipstick",
+    "img": "p:judydoll-lip-mud",
+    "desc": "A soft matte lip mud for blurred, velvety lip colour.",
+    "shades": [
+     "P01",
+     "P02",
+     "P04",
+     "P08",
+     "P10",
+     "P17"
+    ]
+   },
+   {
+    "name": "Cushion Satin Lip Cream",
+    "type": "Lipstick",
+    "img": "p:judydoll-cushion-satin-lip-cream",
+    "desc": "A satin lip cream with a cushion applicator for smooth, soft-shine colour.",
+    "shades": [
+     "S05 Lamb Ear Pink",
+     "S06 Lamb Kiss Apricot",
+     "S01 Fig Ganache",
+     "S02 Barbie Choco",
+     "S03 Cocoa Mocha",
+     "S04 Roasted Chestnut",
+     "N31 Bare Mocha",
+     "N33 Camellia Glow",
+     "N34 Apricot Blur",
+     "N35 Diamond Ruby Red",
+     "N36 Diamond Amber Brown"
+    ]
+   },
+   {
+    "name": "Hydrating Lip Oil",
+    "type": "Lip Gloss / Tint",
+    "img": "p:judydoll-hydrating-lip-oil",
+    "desc": "A hydrating lip oil that gives lips a clear, glossy shine and soft feel.",
+    "shades": [
+     "00 Clear Essential",
+     "01 Peach Essential",
+     "02 Rose Essential",
+     "03 Red Essential",
+     "04 Beige Essential"
+    ]
+   },
+   {
+    "name": "Gummy Plump Peptide Lip Oil",
+    "type": "Lip Gloss / Tint",
+    "img": "p:judydoll-gummy-plump-peptide-lip-oil",
+    "desc": "A plumping peptide lip oil for fuller-looking, glossy lips.",
+    "shades": [
+     "01 Pinky",
+     "02 Peachy",
+     "04 Poppy",
+     "06 Burgundy",
+     "07 Bubbly",
+     "09 Taffy",
+     "11 Starry",
+     "13 Cozy"
+    ]
+   },
+   {
+    "name": "Satin Glow Blush",
+    "type": "Blush",
+    "img": "p:judydoll-satin-glow-blush",
+    "desc": "A satin-finish blush that gives cheeks a soft colour with a gentle glow.",
+    "shades": [
+     "01 Tidal Apricot",
+     "02 Wavy Pink",
+     "03 Rippled Purple",
+     "04 Melon Pomelo",
+     "05 Rosy Flush",
+     "06 Linen Nude",
+     "07 Cool Wave Pink",
+     "08 Heatwave Orange"
+    ]
+   },
+   {
+    "name": "Pudding Bouncy Blush",
+    "type": "Blush",
+    "img": "p:judydoll-pudding-bouncy-blush",
+    "desc": "A bouncy pudding-texture blush that taps on a soft, natural flush.",
+    "shades": [
+     "01 Bouncy Strawberry",
+     "02 Icey Guava",
+     "03 Juicy Peach",
+     "04 Sweet Apricot",
+     "05 Ruddy Apple"
+    ]
+   },
+   {
+    "name": "Oil-Control Matte Pressed Powder",
+    "type": "Powder",
+    "img": "p:judydoll-oil-control-matte-pressed-powder",
+    "desc": "A matte pressed powder that controls oil and keeps makeup looking fresh.",
+    "shades": [
+     "01 White",
+     "02 Light Skin"
+    ]
+   },
+   {
+    "name": "Tangerine Sea Moisturizing Primer",
+    "type": "Primer",
+    "img": "p:judydoll-tangerine-sea-moisturizing-primer",
+    "desc": "A moisturising primer that preps skin so foundation goes on smoothly and lasts.",
+    "shades": [
+     "Dry Skin",
+     "Oily Skin"
+    ]
+   },
+   {
+    "name": "Dual-Ended Gel Eyeliner Pencil",
+    "type": "Eyeliner",
+    "img": "p:judydoll-dual-ended-gel-eyeliner-pencil",
+    "desc": "A dual-ended gel eyeliner pencil for smooth, precise lines in two shades.",
+    "shades": [
+     "01 Natural Nude Brown",
+     "02 Caramel Pink Brown",
+     "03 Sakura Grey Brown"
+    ]
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Jung Saem Mool",
@@ -6222,6 +10739,7 @@ var BRANDS = [
   "knownFor": "Korean artist brand known for natural, skin-like cushion makeup.",
   "mono": "JS",
   "color": "#5b8c5a",
+  "depth": "expanded",
   "products": [
    {
     "name": "Essential Skin Nuder Cushion",
@@ -6490,8 +11008,7 @@ var BRANDS = [
      "Smoky-bony"
     ]
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "KATE",
@@ -6502,6 +11019,7 @@ var BRANDS = [
   "knownFor": "Bold Tokyo drugstore brand by Kanebo, known for long-lasting lipstick and brow products.",
   "mono": "K",
   "color": "#d96c4f",
+  "depth": "expanded",
   "products": [
    {
     "name": "Lip Monster",
@@ -6891,8 +11409,7 @@ var BRANDS = [
      "BR-5"
     ]
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Kiko Milano",
@@ -6955,6 +11472,7 @@ var BRANDS = [
   "knownFor": "French beauty house famous for Advanced Génifique serum, Hypnôse mascara and L'Absolu Rouge.",
   "mono": "La",
   "color": "#b76e79",
+  "depth": "expanded",
   "products": [
    {
     "name": "Advanced Génifique Serum",
@@ -7009,6 +11527,250 @@ var BRANDS = [
      "351 Blushing Tresor",
      "473 Keep Calm and Blush"
     ]
+   },
+   {
+    "name": "Génifique Ultimate Dual-Repair Augmented Serum",
+    "type": "Serum",
+    "img": "p:lancome-genifique-ultimate-dual-repair-augmented-serum",
+    "desc": "Lancôme's upgraded Génifique serum for barrier repair, radiance and smoothness. The dropper gives a measured dose each time.",
+    "shades": []
+   },
+   {
+    "name": "Génifique Ultimate Eye Cream",
+    "type": "Eye Cream",
+    "img": "p:lancome-genifique-ultimate-eye-cream",
+    "desc": "An eye cream for dark circles and puffiness with a smoothing finish. It hydrates the eye area before concealer.",
+    "shades": []
+   },
+   {
+    "name": "Absolue Longevity The Soft Cream",
+    "type": "Moisturiser",
+    "img": "p:lancome-absolue-longevity-the-soft-cream",
+    "desc": "A rich anti-ageing face cream from the Absolue line for firmness and radiance. It leaves skin feeling soft and nourished.",
+    "shades": []
+   },
+   {
+    "name": "Absolue Rose 80 Essence-In-Lotion",
+    "type": "Toner",
+    "img": "p:lancome-absolue-rose-80-essence-in-lotion",
+    "desc": "A hydrating essence-lotion with rose extract used after cleansing. It preps skin so serum and cream absorb better.",
+    "shades": []
+   },
+   {
+    "name": "Clarifique Double Treatment Essence",
+    "type": "Toner",
+    "img": "p:lancome-clarifique-double-treatment-essence",
+    "desc": "A brightening essence with a dual-phase formula for smoother, clearer-looking skin. Shake and pat on after cleansing.",
+    "shades": []
+   },
+   {
+    "name": "Clarifique Pro-Solution Serum",
+    "type": "Serum",
+    "img": "p:lancome-clarifique-pro-solution-serum",
+    "desc": "A brightening serum aimed at dark spots and uneven tone. It helps skin look clearer and more radiant over time.",
+    "shades": []
+   },
+   {
+    "name": "UV Expert Youth Shield BB Complete SPF 50+",
+    "type": "BB / CC Cream",
+    "img": "p:lancome-uv-expert-youth-shield-bb-complete-spf-50",
+    "desc": "A tinted BB cream with high sun protection for even tone and coverage. It works as sunscreen and light foundation in one.",
+    "shades": [
+     "No.1"
+    ]
+   },
+   {
+    "name": "Rénergie H.C.F. Triple Serum",
+    "type": "Serum",
+    "img": "p:lancome-renergie-h-c-f-triple-serum",
+    "desc": "A triple-chamber serum combining hyaluronic acid, vitamin C and ferulic acid. It targets firmness, wrinkles and dark spots together.",
+    "shades": []
+   },
+   {
+    "name": "Rénergie H.P.N. 300-Peptide Cream",
+    "type": "Moisturiser",
+    "img": "p:lancome-renergie-h-p-n-300-peptide-cream",
+    "desc": "An anti-ageing cream with peptides and hyaluronic acid for firmness and smoothness. It hydrates while helping skin look lifted.",
+    "shades": []
+   },
+   {
+    "name": "L'Absolu Rouge Intimatte Lipstick",
+    "type": "Lipstick",
+    "img": "p:lancome-l-absolu-rouge-intimatte-lipstick",
+    "desc": "A soft matte lipstick with a blurred, comfortable finish. It gives buildable colour that does not dry lips out.",
+    "shades": [
+     "#215 First Kiss [New]"
+    ]
+   },
+   {
+    "name": "L'Absolu Rouge Drama Matte Lipstick",
+    "type": "Lipstick",
+    "img": "p:lancome-l-absolu-rouge-drama-matte-lipstick",
+    "desc": "A bold matte lipstick with intense colour and a velvet finish. The slim case makes precise application easy.",
+    "shades": [
+     "#274 French Tea"
+    ]
+   },
+   {
+    "name": "L'Absolu Rouge Glaze Tintation",
+    "type": "Lip Gloss / Tint",
+    "img": "p:lancome-l-absolu-rouge-glaze-tintation",
+    "desc": "A glossy lip tint with a glazed shine finish. It gives juicy colour that feels light and hydrating.",
+    "shades": [
+     "#702 That'S My Nude"
+    ]
+   },
+   {
+    "name": "Teint Idole Ultra Wear All Over Concealer",
+    "type": "Concealer",
+    "img": "p:lancome-teint-idole-ultra-wear-all-over-concealer",
+    "desc": "A hydrating full-coverage concealer for dark circles and blemishes. It blends smoothly with a natural finish.",
+    "shades": [
+     "90 Ivoire N",
+     "95 Ivoire W",
+     "110 Ivoire C",
+     "215 Buff N",
+     "220 Buff C",
+     "250 Bisque W"
+    ]
+   },
+   {
+    "name": "Skin Idôle 3 Serum Finecover Cushion",
+    "type": "Foundation",
+    "img": "p:lancome-skin-idole-3-serum-finecover-cushion",
+    "desc": "A serum cushion foundation for a fresh, glowing finish with buildable coverage. The compact is handy for touch-ups.",
+    "shades": [
+     "W10 Fair Rose"
+    ]
+   },
+   {
+    "name": "Absolue Essence Foundation",
+    "type": "Foundation",
+    "img": "p:lancome-absolue-essence-foundation",
+    "desc": "A luxury essence foundation with skincare benefits and a radiant finish. It evens tone while keeping skin comfortable.",
+    "shades": [
+     "#100"
+    ]
+   },
+   {
+    "name": "Lip Idôle Butterglow Color Balm",
+    "type": "Lip Balm",
+    "img": "p:lancome-lip-idole-butterglow-color-balm",
+    "desc": "A hydrating tinted lip balm with squalane for soft, glossy lips. It gives sheer colour with a buttery feel.",
+    "shades": [
+     "10 Pink ÔH LA LA",
+     "21 Shade-Throwing Beige",
+     "30 Lisa's Coral Glow",
+     "36 Nude Now",
+     "47 Mauve-Tivation",
+     "52 Berry Glow"
+    ]
+   },
+   {
+    "name": "Teint Idôle Ultra Wear Care & Glow Foundation",
+    "type": "Foundation",
+    "img": "p:lancome-teint-idole-ultra-wear-care-and-glow-foundation",
+    "desc": "A glowy long-wear foundation with hyaluronic acid for hydrated, radiant skin. It gives medium coverage with a fresh finish.",
+    "shades": [
+     "305N",
+     "220C",
+     "110C"
+    ]
+   },
+   {
+    "name": "Long Time No Shine Loose Setting Powder",
+    "type": "Powder",
+    "img": "p:lancome-long-time-no-shine-loose-setting-powder",
+    "desc": "A mattifying loose powder that sets makeup and controls shine for hours. It keeps foundation looking fresh without caking.",
+    "shades": [
+     "Translucent"
+    ]
+   },
+   {
+    "name": "Lash Idôle Mascara",
+    "type": "Mascara",
+    "img": "p:lancome-lash-idole-mascara",
+    "desc": "A lengthening and volumising mascara that lifts lashes without clumps. The curved brush fans lashes out evenly.",
+    "shades": []
+   },
+   {
+    "name": "Hypnôse Drama Mascara",
+    "type": "Mascara",
+    "img": "p:lancome-hypnose-drama-mascara",
+    "desc": "A volumising mascara for dramatic, full-body lashes in a few coats. The S-shaped brush coats every lash.",
+    "shades": [
+     "Excessive Black"
+    ]
+   },
+   {
+    "name": "Juicy Tubes Original Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:lancome-juicy-tubes-original-lip-gloss",
+    "desc": "Lancôme's famous shiny lip gloss in the squeeze tube. It gives juicy colour and high shine with a sweet scent.",
+    "shades": [
+     "02 Spring Fling",
+     "05 Marshmallow Electro",
+     "07 Magic Spell",
+     "08 Tickled Pink",
+     "09 Hallucination",
+     "16 Almond Drip"
+    ]
+   },
+   {
+    "name": "Juicy Tubes Cheeks Jelly Blush Tint",
+    "type": "Blush",
+    "img": "p:lancome-juicy-tubes-cheeks-jelly-blush-tint",
+    "desc": "A jelly blush tint that gives cheeks a fresh, dewy flush. It blends easily with fingers for a natural glow.",
+    "shades": [
+     "00 Peach 'N Roses",
+     "02 Raspberry Jam",
+     "03 Fig Jelly"
+    ]
+   },
+   {
+    "name": "Bi-Facil Eye Makeup Remover",
+    "type": "Makeup Remover / Cleansing Oil",
+    "img": "p:lancome-bi-facil-eye-makeup-remover",
+    "desc": "A gentle two-phase eye makeup remover that dissolves waterproof mascara. It leaves the eye area clean without an oily film.",
+    "shades": []
+   },
+   {
+    "name": "Cils Booster XL Mascara Primer",
+    "type": "Primer",
+    "img": "p:lancome-cils-booster-xl-mascara-primer",
+    "desc": "A lash primer worn under mascara for more length and volume. It also conditions lashes over time.",
+    "shades": []
+   },
+   {
+    "name": "Artliner Precision Felt-Tip Liquid Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:lancome-artliner-precision-felt-tip-liquid-eyeliner",
+    "desc": "A felt-tip liquid eyeliner for precise, sharp lines. It draws smoothly and stays put through the day.",
+    "shades": [
+     "Noir",
+     "Chocolat"
+    ]
+   },
+   {
+    "name": "Tonique Confort Hydrating Toner",
+    "type": "Toner",
+    "img": "p:lancome-tonique-confort-hydrating-toner",
+    "desc": "A milky hydrating toner that comforts dry skin after cleansing. It leaves skin soft and ready for serum.",
+    "shades": []
+   },
+   {
+    "name": "UV Expert Defense SPF 50+ Primer & Moisturizer",
+    "type": "Sunscreen / SPF",
+    "img": "p:lancome-uv-expert-defense-spf-50-primer-and-moisturizer",
+    "desc": "A daily SPF 50+ sunscreen that also works as a makeup primer. It protects skin while giving a smooth base.",
+    "shades": []
+   },
+   {
+    "name": "Miracle Eau de Parfum",
+    "type": "Fragrance",
+    "img": "p:lancome-miracle-eau-de-parfum",
+    "desc": "A fresh floral perfume with lychee, magnolia and jasmine. A bright, feminine scent in a pink glass bottle.",
+    "shades": []
    }
   ]
  },
@@ -7021,6 +11783,7 @@ var BRANDS = [
   "knownFor": "Korean brand famous for lip sleeping masks and hydrating cushions.",
   "mono": "L",
   "color": "#8e3550",
+  "depth": "expanded",
   "products": [
    {
     "name": "Lip Sleeping Mask",
@@ -7229,8 +11992,7 @@ var BRANDS = [
      "Rosewood Silk"
     ]
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Lise Watier",
@@ -7267,6 +12029,7 @@ var BRANDS = [
   "knownFor": "La Beauté Louis Vuitton is the fashion house's refillable luxury makeup line by Pat McGrath.",
   "mono": "LV",
   "color": "#7a5a2e",
+  "fullRange": true,
   "products": [
    {
     "name": "LV Rouge Matte Lipstick",
@@ -7325,6 +12088,69 @@ var BRANDS = [
      "290 Rose Whisper",
      "854 Rouge Louis",
      "896 Monogram Rouge"
+    ]
+   },
+   {
+    "name": "LV Ombres Monogram Dune Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:louis-vuitton-lv-ombres-monogram-dune-eyeshadow-palette",
+    "desc": "A limited-edition four-shade eyeshadow palette in matte sand and rose-gold tones, in a Monogram canvas case.",
+    "shades": [
+     "724 Monogram Dune"
+    ]
+   },
+   {
+    "name": "LV Rouge Monogram Dune Satin Lipstick",
+    "type": "Lipstick",
+    "img": "p:louis-vuitton-lv-rouge-monogram-dune-satin-lipstick",
+    "desc": "A limited-edition satin lipstick in a matte sand case with rose-gold details, refillable like the core LV Rouge.",
+    "shades": [
+     "724 Monogram Dune"
+    ]
+   },
+   {
+    "name": "LV Baume Stellar Veil Topper",
+    "type": "Lip Balm",
+    "img": "p:louis-vuitton-lv-baume-stellar-veil-topper",
+    "desc": "A limited-edition sheer lip balm topper that adds luminous shine over lipstick or on its own.",
+    "shades": [
+     "098 Stellar Veil"
+    ]
+   },
+   {
+    "name": "LV Ombres Monogram Infrarouge Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:louis-vuitton-lv-ombres-monogram-infrarouge-eyeshadow-palette",
+    "desc": "A limited-edition four-shade eyeshadow palette in rosy beige, taupe and burgundy, in a black-and-red Monogram case.",
+    "shades": [
+     "715 Monogram Infrarouge"
+    ]
+   },
+   {
+    "name": "LV Rouge Monogram Infrarouge Satin Lipstick",
+    "type": "Lipstick",
+    "img": "p:louis-vuitton-lv-rouge-monogram-infrarouge-satin-lipstick",
+    "desc": "A limited-edition satin lipstick in a matte black case with lacquered-red Monogram details.",
+    "shades": [
+     "715 Monogram Infrarouge"
+    ]
+   },
+   {
+    "name": "LV Baume Galactic Veil Topper",
+    "type": "Lip Balm",
+    "img": "p:louis-vuitton-lv-baume-galactic-veil-topper",
+    "desc": "A limited-edition sheer black lip balm topper with holographic glitter for a dramatic shine.",
+    "shades": [
+     "099 Galactic Veil"
+    ]
+   },
+   {
+    "name": "Mattifying Paper Case",
+    "type": "Other",
+    "img": "p:louis-vuitton-mattifying-paper-case",
+    "desc": "A luxury blotting-paper case with Monogram sheets, a mirror and a card slot for touch-ups on the go.",
+    "shades": [
+     "Monogram"
     ]
    }
   ]
@@ -7406,6 +12232,7 @@ var BRANDS = [
   "knownFor": "Shiseido's playful, ornate brand known for lengthening mascara and glitter eyeshadow.",
   "mono": "MM",
   "color": "#3a3a3a",
+  "fullRange": true,
   "products": [
    {
     "name": "Lash Expander Long Long Long",
@@ -7661,8 +12488,7 @@ var BRANDS = [
     "desc": "A sweet, magical love-potion fragrance, Majolica Majorca's signature scent.",
     "shades": []
    }
-  ],
-  "fullRange": true
+  ]
  },
  {
   "name": "Make Up For Ever",
@@ -7673,6 +12499,7 @@ var BRANDS = [
   "knownFor": "Paris pro-makeup brand born backstage, known for HD base products that look flawless on camera.",
   "mono": "MU",
   "color": "#c0392b",
+  "depth": "expanded",
   "products": [
    {
     "name": "HD Skin Foundation",
@@ -7725,6 +12552,274 @@ var BRANDS = [
      "Shine Control",
      "Redness Corrector"
     ]
+   },
+   {
+    "name": "HD Skin Hydra Glow Foundation",
+    "type": "Foundation",
+    "img": "p:make-up-for-ever-hd-skin-hydra-glow-foundation",
+    "desc": "A hydrating glow foundation with medium buildable coverage and a fresh skin-like finish.",
+    "shades": [
+     "1N00 Alabaster",
+     "1Y04 Warm Alabaster",
+     "2N26 Sand",
+     "3Y46 Warm Cinnamon"
+    ]
+   },
+   {
+    "name": "HD Skin Powder Foundation",
+    "type": "Foundation",
+    "img": "p:make-up-for-ever-hd-skin-powder-foundation",
+    "desc": "A blurring powder foundation that gives matte, buildable coverage in a compact.",
+    "shades": [
+     "1N00 Alabaster",
+     "1Y04 Warm Alabaster",
+     "2N26 Sand",
+     "3R48 Cool Chestnut"
+    ]
+   },
+   {
+    "name": "HD Skin Balancing & Perfecting Foundation",
+    "type": "Foundation",
+    "img": "p:make-up-for-ever-hd-skin-balancing-perfecting-foundation",
+    "desc": "A liquid foundation that adapts to skin type for a natural, balanced, perfected finish.",
+    "shades": [
+     "1N00",
+     "2N26",
+     "3Y46"
+    ]
+   },
+   {
+    "name": "Super Boost Skin Tint",
+    "type": "BB / CC Cream",
+    "img": "p:make-up-for-ever-super-boost-skin-tint",
+    "desc": "A lightweight moisturising skin tint with hyaluronic acid for sheer, fresh coverage.",
+    "shades": [
+     "02",
+     "05",
+     "08",
+     "13"
+    ]
+   },
+   {
+    "name": "HD Skin Smooth & Blur Concealer",
+    "type": "Concealer",
+    "img": "p:make-up-for-ever-hd-skin-smooth-blur-concealer",
+    "desc": "An undetectable under-eye concealer that smooths, blurs and brightens without creasing.",
+    "shades": [
+     "1.0",
+     "2.1",
+     "3.2",
+     "4.0"
+    ]
+   },
+   {
+    "name": "HD Skin Full Cover Concealer",
+    "type": "Concealer",
+    "img": "p:make-up-for-ever-hd-skin-full-cover-concealer",
+    "desc": "A full-coverage multi-use concealer that covers blemishes, redness and dark spots.",
+    "shades": [
+     "1N00 Alabaster",
+     "2N26 Sand",
+     "3Y46 Warm Cinnamon"
+    ]
+   },
+   {
+    "name": "Ultra HD Pressed Powder",
+    "type": "Powder",
+    "img": "p:make-up-for-ever-ultra-hd-pressed-powder",
+    "desc": "A pressed finishing powder that blurs pores and sets makeup with a luminous matte finish.",
+    "shades": [
+     "01 Translucent",
+     "02 Banana",
+     "03 Peach"
+    ]
+   },
+   {
+    "name": "HD Skin Setting Powder",
+    "type": "Powder",
+    "img": "p:make-up-for-ever-hd-skin-setting-powder",
+    "desc": "A shine-controlling loose setting powder that blurs and keeps makeup fresh for hours.",
+    "shades": [
+     "1.1",
+     "2.1",
+     "3.1",
+     "4.1"
+    ]
+   },
+   {
+    "name": "HD Skin All-in-One Palette",
+    "type": "Contour",
+    "img": "p:make-up-for-ever-hd-skin-all-in-one-palette",
+    "desc": "A cream face palette to unify, correct, conceal, contour, blush and highlight in one compact.",
+    "shades": [
+     "Harmony 1",
+     "Harmony 2"
+    ]
+   },
+   {
+    "name": "HD Skin Blush & Glow Palette",
+    "type": "Blush",
+    "img": "p:make-up-for-ever-hd-skin-blush-glow-palette",
+    "desc": "A cream blush and glow palette with complementary shades for cheeks and highlight.",
+    "shades": [
+     "Harmony 1",
+     "Harmony 2"
+    ]
+   },
+   {
+    "name": "Artist Color Pencil",
+    "type": "Lip Liner",
+    "img": "p:make-up-for-ever-artist-color-pencil",
+    "desc": "A creamy multi-use pencil for lips, eyes, cheeks and brows that blends easily and lasts.",
+    "shades": [
+     "600 Anywhere Caffeine",
+     "606 Wherever Walnut",
+     "506 Endless Cacao",
+     "708 Universal Earth"
+    ]
+   },
+   {
+    "name": "Artist Color Pencil Extreme",
+    "type": "Lip Liner",
+    "img": "p:make-up-for-ever-artist-color-pencil-extreme",
+    "desc": "A smudge-proof, transfer-resistant lip liner for precise, long-lasting lip definition.",
+    "shades": [
+     "600 Anywhere Caffeine",
+     "612 Dimensional Dark Brown",
+     "708 Universal Earth"
+    ]
+   },
+   {
+    "name": "Super Boost Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:make-up-for-ever-super-boost-lip-gloss",
+    "desc": "A moisturising plumping lip gloss with high shine and a cooling, fuller-lip feel.",
+    "shades": [
+     "01 Boundless Berry",
+     "03 Festival Lilac",
+     "05 Anywhere Caffeine"
+    ]
+   },
+   {
+    "name": "Rouge Artist For Ever Matte Lipstick",
+    "type": "Lipstick",
+    "img": "p:make-up-for-ever-rouge-artist-for-ever-matte-lipstick",
+    "desc": "A matte liquid lipstick with intense colour and long wear that stays comfortable.",
+    "shades": [
+     "114 Forever Unpredictable",
+     "320 Forever Blossom",
+     "402 Forever Passion"
+    ]
+   },
+   {
+    "name": "Artist ColorGlow Lip Balm",
+    "type": "Lip Balm",
+    "img": "p:make-up-for-ever-artist-colorglow-lip-balm",
+    "desc": "A hydrating tinted lip balm that adds a soft wash of colour and glow.",
+    "shades": [
+     "100",
+     "200",
+     "300"
+    ]
+   },
+   {
+    "name": "Artist Liquid Color Blush",
+    "type": "Blush",
+    "img": "p:make-up-for-ever-artist-liquid-color-blush",
+    "desc": "A waterproof liquid blush for lips and cheeks with buildable, long-lasting colour.",
+    "shades": [
+     "300 Bold Pink",
+     "421 Black Cherry",
+     "600 Anywhere Caffeine"
+    ]
+   },
+   {
+    "name": "Aqua Resist Color Pencil",
+    "type": "Eyeliner",
+    "img": "p:make-up-for-ever-aqua-resist-color-pencil",
+    "desc": "A 24-hour waterproof eyeliner pencil with rich colour that is safe for the waterline.",
+    "shades": [
+     "01 Whatever Black",
+     "02 Ebony",
+     "03 Iris",
+     "05 Bronze"
+    ]
+   },
+   {
+    "name": "Aqua Resist Color Ink",
+    "type": "Eyeliner",
+    "img": "p:make-up-for-ever-aqua-resist-color-ink",
+    "desc": "A waterproof liquid eyeliner with a precise brush for sharp, long-lasting lines.",
+    "shades": [
+     "01 Matte Charcoal",
+     "02 Matte Wood",
+     "03 Matte Rust"
+    ]
+   },
+   {
+    "name": "Aqua Resist Graphic Pen",
+    "type": "Eyeliner",
+    "img": "p:make-up-for-ever-aqua-resist-graphic-pen",
+    "desc": "A waterproof graphic eyeliner pen for bold wings and precise eye looks.",
+    "shades": [
+     "01 Intense Black"
+    ]
+   },
+   {
+    "name": "Aqua Resist Brow Filler",
+    "type": "Brow Pencil / Gel",
+    "img": "p:make-up-for-ever-aqua-resist-brow-filler",
+    "desc": "A waterproof brow filler that shapes, fills and holds brows with a natural finish.",
+    "shades": [
+     "10 Blond",
+     "20 Dark Blond",
+     "30 Soft Brown",
+     "40 Medium Brown"
+    ]
+   },
+   {
+    "name": "Volume Artist Mascara",
+    "type": "Mascara",
+    "img": "p:make-up-for-ever-volume-artist-mascara",
+    "desc": "A volumising mascara that builds fuller lashes with a buildable, clump-free formula.",
+    "shades": [
+     "01 Intense Black",
+     "02 Brown"
+    ]
+   },
+   {
+    "name": "Artist Color Crayon",
+    "type": "Contour",
+    "img": "p:make-up-for-ever-artist-color-crayon",
+    "desc": "A multi-use cream stick for blush, bronzer, highlight or eyeshadow with a blendable finish.",
+    "shades": [
+     "110",
+     "210",
+     "310",
+     "410"
+    ]
+   },
+   {
+    "name": "Artist Color Cream",
+    "type": "Eyeshadow",
+    "img": "p:make-up-for-ever-artist-color-cream",
+    "desc": "A waterproof cream colour for eyes and cheeks that works as shadow, liner or blush.",
+    "shades": [
+     "100",
+     "200",
+     "300"
+    ]
+   },
+   {
+    "name": "Ultra HD Soft Light Highlighter",
+    "type": "Highlighter",
+    "img": "p:make-up-for-ever-ultra-hd-soft-light-highlighter",
+    "desc": "A lightweight liquid highlighter that melts into skin for a soft radiant glow.",
+    "shades": [
+     "20 Pink Pearl",
+     "30 Golden Champagne",
+     "40 Bronze"
+    ]
    }
   ]
  },
@@ -7737,6 +12832,7 @@ var BRANDS = [
   "knownFor": "Established Chinese brand famous for eyebrow pencils and black, elegant packaging.",
   "mono": "MD",
   "color": "#5b8c5a",
+  "depth": "expanded",
   "products": [
    {
     "name": "Eyebrow Pencil",
@@ -7757,6 +12853,338 @@ var BRANDS = [
     "shades": [
      "Black"
     ]
+   },
+   {
+    "name": "Domino Soft Glow Multi-Use Powder",
+    "type": "Eyeshadow",
+    "img": "p:marie-dalgar-domino-soft-glow-multi-use-powder",
+    "desc": "A soft-glow multi-use powder for eyes and cheeks in domino-style single shades.",
+    "shades": [
+     "01 Weave Dream",
+     "02 Valley Tide",
+     "03 Agarwood",
+     "04 Amethyst Mist",
+     "05 Silver Sea Salt",
+     "06 Pomelo",
+     "07 Peach Velvet",
+     "08 Empty Rhythm"
+    ]
+   },
+   {
+    "name": "Essence Moist Long-Wear Air Cushion Foundation",
+    "type": "Foundation",
+    "img": "p:marie-dalgar-essence-moist-long-wear-air-cushion-foundation",
+    "desc": "A moisturising cushion foundation for a fresh, long-wearing base with a skin-like finish.",
+    "shades": [
+     "W01 White Fog",
+     "W02 White Wheat",
+     "C00 Cold Sakura",
+     "C01 Peach Fog"
+    ]
+   },
+   {
+    "name": "Essence Moist Long-Wear Liquid Foundation",
+    "type": "Foundation",
+    "img": "p:marie-dalgar-essence-moist-long-wear-liquid-foundation",
+    "desc": "A moisturising liquid foundation that evens skin tone and lasts through the day.",
+    "shades": [
+     "W01 White Fog",
+     "W02 White Wheat",
+     "C00 Cold Sakura",
+     "C01 Peach Fog"
+    ]
+   },
+   {
+    "name": "Invisible Blur Makeup Primer",
+    "type": "Primer",
+    "img": "p:marie-dalgar-invisible-blur-makeup-primer",
+    "desc": "A blurring primer that smooths pores and helps foundation sit more evenly.",
+    "shades": []
+   },
+   {
+    "name": "Seed Moisturizing Makeup Primer Cream",
+    "type": "Primer",
+    "img": "p:marie-dalgar-seed-moisturizing-makeup-primer-cream",
+    "desc": "A moisturising primer cream from the Seed line that preps dry skin for makeup.",
+    "shades": []
+   },
+   {
+    "name": "Wild Idea Radiant Silky Blusher",
+    "type": "Blush",
+    "img": "p:marie-dalgar-wild-idea-radiant-silky-blusher",
+    "desc": "A radiant silky powder blush in artistic shades for a soft, glowing flush.",
+    "shades": [
+     "P01 Wild Wanderer",
+     "P02 Slow Heat",
+     "P04 Fantasy Fermentation",
+     "P06 Soft Thorn",
+     "P07 Nomad Heart",
+     "P09 Spirit Key",
+     "P10 Prophecy",
+     "P12 Dusk Mark",
+     "P13 Remaining Warmth"
+    ]
+   },
+   {
+    "name": "900-Mesh Natural Long-Wear Foundation Cream",
+    "type": "Foundation",
+    "img": "p:marie-dalgar-900-mesh-natural-long-wear-foundation-cream",
+    "desc": "A fine-mesh cream foundation for a natural, long-wearing base that looks like skin.",
+    "shades": [
+     "C01 Peach Fog",
+     "W01 White Fog",
+     "W02 White Wheat",
+     "W03 Burnt Wheat"
+    ]
+   },
+   {
+    "name": "Wild Vine Matte Long-Wear Pressed Powder",
+    "type": "Powder",
+    "img": "p:marie-dalgar-wild-vine-matte-long-wear-pressed-powder",
+    "desc": "A matte pressed powder that sets makeup and controls shine with a soft finish.",
+    "shades": [
+     "W01 White Fog",
+     "W02 White Wheat",
+     "C01 Peach Fog"
+    ]
+   },
+   {
+    "name": "Mousse Chocolate Blusher",
+    "type": "Blush",
+    "img": "p:marie-dalgar-mousse-chocolate-blusher",
+    "desc": "A mousse-texture blush in dessert-inspired shades that melts into the cheeks.",
+    "shades": [
+     "01 Sakura Cheese",
+     "02 Cinnamon Gingerbread",
+     "03 Strawberry Cookie",
+     "04 Taro Raw Chocolate"
+    ]
+   },
+   {
+    "name": "Daisy Bamboo Eyebrow Pen",
+    "type": "Brow Pencil / Gel",
+    "img": "p:marie-dalgar-daisy-bamboo-eyebrow-pen",
+    "desc": "A smooth eyebrow pen for drawing natural, hair-like brow strokes.",
+    "shades": [
+     "01 Grey Brown",
+     "02 Smoky Grey",
+     "03 Tea Brown"
+    ]
+   },
+   {
+    "name": "Glossy Essence Repair Lipstick",
+    "type": "Lipstick",
+    "img": "p:marie-dalgar-glossy-essence-repair-lipstick",
+    "desc": "A glossy essence lipstick that colours and cares for lips with a shiny finish.",
+    "shades": [
+     "B555 One Chestnut Autumn",
+     "B556 Wish",
+     "N666 Linen Nude",
+     "N667 Empty Mountain Apricot",
+     "G778 Locust Wind",
+     "P885 Peach Skin",
+     "P887 Thorn Mark",
+     "P888 Mechanical Flower",
+     "R111 Heart Flame",
+     "R112 Wake Tea"
+    ]
+   },
+   {
+    "name": "Domino 4-Colour Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:marie-dalgar-domino-4-colour-eyeshadow-palette",
+    "desc": "A four-colour domino eyeshadow palette with artistic matte and shimmer shades.",
+    "shades": [
+     "01 Thorn Vow",
+     "02 Sheepskin Letter",
+     "03 Moonlight Ballet",
+     "04 Poet's Twilight",
+     "05 Dream Core Butterfly",
+     "06 Mermaid Fantasy",
+     "07 Mirror Fire Glass",
+     "08 Zero Tide"
+    ]
+   },
+   {
+    "name": "Wild Vine Matte Air Cushion Foundation",
+    "type": "Foundation",
+    "img": "p:marie-dalgar-wild-vine-matte-air-cushion-foundation",
+    "desc": "A matte cushion foundation for oily skin that controls shine with a smooth base.",
+    "shades": [
+     "C01 Peach Fog",
+     "W01 White Fog",
+     "W02 White Wheat"
+    ]
+   },
+   {
+    "name": "Conjunction Volume Up Mascara",
+    "type": "Mascara",
+    "img": "p:marie-dalgar-conjunction-volume-up-mascara",
+    "desc": "A volume-up mascara that coats lashes for a fuller, darker eye look.",
+    "shades": [
+     "Black"
+    ]
+   },
+   {
+    "name": "Vitality Three-Colour Matte Blusher",
+    "type": "Blush",
+    "img": "p:marie-dalgar-vitality-three-colour-matte-blusher",
+    "desc": "A three-colour matte blush that blends into a fresh, lively flush.",
+    "shades": [
+     "01 Cloud Pink",
+     "02 Rainforest Pink",
+     "03 Fresh Naked",
+     "04 Sunshine Orange"
+    ]
+   },
+   {
+    "name": "Wild Idea Blush & Highlight Palette",
+    "type": "Blush",
+    "img": "p:marie-dalgar-wild-idea-blush-and-highlight-palette",
+    "desc": "A palette pairing blush with highlighter for colour and glow in one compact.",
+    "shades": [
+     "S01 Affection",
+     "S02 Morning Star"
+    ]
+   },
+   {
+    "name": "Fruit-Hydra Cushion Foundation",
+    "type": "Foundation",
+    "img": "p:marie-dalgar-fruit-hydra-cushion-foundation",
+    "desc": "A hydrating cushion foundation for a dewy, fresh-looking base.",
+    "shades": [
+     "C00 Cool Sakura",
+     "C01 Peach Mist",
+     "W01 Snowy Mist",
+     "W02 Wheat White"
+    ]
+   },
+   {
+    "name": "Coco Matte Lip Cream",
+    "type": "Lipstick",
+    "img": "p:marie-dalgar-coco-matte-lip-cream",
+    "desc": "A matte lip cream in cocoa and dessert shades with a soft, blurred finish.",
+    "shades": [
+     "N076 Choco Croissant",
+     "N077 Sea Salt Puff",
+     "P078 Cranberry Scone",
+     "N079 Hazelnut Mousse"
+    ]
+   },
+   {
+    "name": "Milk Coffee Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:marie-dalgar-milk-coffee-lip-gloss",
+    "desc": "A glossy lip gloss in milk-coffee shades for shiny, plump-looking lips.",
+    "shades": [
+     "P072 Pink Coconut Cold Brew",
+     "P073 Rose Americano",
+     "R074 Raw Cheese Latte",
+     "N075 Caramel Cocoa"
+    ]
+   },
+   {
+    "name": "Pink Inky Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:marie-dalgar-pink-inky-eyeshadow-palette",
+    "desc": "An artistic eyeshadow palette with pink and ink-inspired shades.",
+    "shades": [
+     "09 Heart-Test Stone",
+     "10 Pillow Butterfly",
+     "11 Falling Clear Water",
+     "12 Light Mist Tide",
+     "01 Ivory Boat",
+     "02 Evening Guest",
+     "04 Character",
+     "05 Moonlit Ballad",
+     "06 Bedside Book",
+     "07 Celebration",
+     "08 Gold Brick"
+    ]
+   },
+   {
+    "name": "Lightweight Nude Lip Cream",
+    "type": "Lipstick",
+    "img": "p:marie-dalgar-lightweight-nude-lip-cream",
+    "desc": "A lightweight nude lip cream for soft, natural lip colour that lasts.",
+    "shades": [
+     "N049",
+     "N050",
+     "P051",
+     "P052",
+     "R053",
+     "R054"
+    ]
+   },
+   {
+    "name": "Seed Skin-Fitting Longwear Foundation",
+    "type": "Foundation",
+    "img": "p:marie-dalgar-seed-skin-fitting-longwear-foundation",
+    "desc": "A Seed line liquid foundation that fits skin closely for a long-wearing natural base.",
+    "shades": [
+     "C01",
+     "W01",
+     "W02"
+    ]
+   },
+   {
+    "name": "Redtopia Liberty Lipcolour",
+    "type": "Lipstick",
+    "img": "p:marie-dalgar-redtopia-liberty-lipcolour",
+    "desc": "A Redtopia lip colour in bold red shades with a smooth, lasting finish.",
+    "shades": [
+     "118",
+     "218",
+     "335",
+     "336",
+     "337",
+     "425",
+     "723"
+    ]
+   },
+   {
+    "name": "Pink Inky Watery Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:marie-dalgar-pink-inky-watery-lip-gloss",
+    "desc": "A watery lip gloss in pink inky shades for a light, glossy lip look.",
+    "shades": [
+     "P046",
+     "B047",
+     "N043",
+     "N044",
+     "P045",
+     "R048"
+    ]
+   },
+   {
+    "name": "Five-Colour Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:marie-dalgar-five-colour-eyeshadow-palette",
+    "desc": "A five-colour eyeshadow palette with mix-and-match matte and shimmer shades.",
+    "shades": [
+     "01",
+     "02",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "09",
+     "10",
+     "12"
+    ]
+   },
+   {
+    "name": "Moisturizing Pads",
+    "type": "Toner",
+    "img": "p:marie-dalgar-moisturizing-pads",
+    "desc": "Moisturising toner pads for wiping on hydration and prepping skin before makeup.",
+    "shades": [
+     "Centella",
+     "Grapefruit",
+     "Adenosine",
+     "Succinic Acid"
+    ]
    }
   ]
  },
@@ -7769,6 +13197,7 @@ var BRANDS = [
   "knownFor": "Affordable drugstore makeup, famous for mascara and Fit Me foundation.",
   "mono": "M",
   "color": "#b76e79",
+  "depth": "expanded",
   "products": [
    {
     "name": "Fit Me Matte + Poreless Foundation",
@@ -7961,8 +13390,7 @@ var BRANDS = [
     "desc": "A 12-shade eyeshadow palette of nude matte and shimmer colours for everyday eye looks.",
     "shades": []
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Milk Makeup",
@@ -8038,6 +13466,7 @@ var BRANDS = [
   "knownFor": "YG Korean beauty brand known for cushions and bold lip colour.",
   "mono": "M",
   "color": "#7a5a2e",
+  "fullRange": true,
   "products": [
    {
     "name": "Micro Correctfit Cushion",
@@ -8149,8 +13578,7 @@ var BRANDS = [
     "desc": "A micro-foam cleanser for a deep, fresh clean after removing makeup.",
     "shades": []
    }
-  ],
-  "fullRange": true
+  ]
  },
  {
   "name": "NARS",
@@ -8332,6 +13760,7 @@ var BRANDS = [
   "knownFor": "One of China's best-known beauty brands, famous for animal-themed eyeshadow palettes and lip stains.",
   "mono": "PD",
   "color": "#c98a6b",
+  "depth": "expanded",
   "products": [
    {
     "name": "Weightless Velvet Lip Stain",
@@ -8353,6 +13782,343 @@ var BRANDS = [
      "09 Cat",
      "02 Tiger"
     ]
+   },
+   {
+    "name": "Biolip Essence Silky Matte Lipstick",
+    "type": "Lipstick",
+    "img": "p:perfect-diary-biolip-essence-silky-matte-lipstick",
+    "desc": "A matte lipstick with essence care ingredients for lips. It gives rich colour with a silky, comfortable feel.",
+    "shades": [
+     "901 Ambition (red brown)",
+     "902 Relaxation (ash pink)",
+     "903 Frankness (pink apricot)",
+     "904 Stubborn (orange brown)",
+     "905 Aura (orange)",
+     "906 Cool (true red)",
+     "907 Freedom (pink brown)",
+     "908 Cocoon (nude pink)",
+     "909 Unruly (warm red)"
+    ]
+   },
+   {
+    "name": "Biolip Essence Moisturizing Lip Stain",
+    "type": "Lip Gloss / Tint",
+    "img": "p:perfect-diary-biolip-essence-moisturizing-lip-stain",
+    "desc": "A moisturising lip stain that leaves long-lasting colour. The glossy finish keeps lips looking fresh and hydrated.",
+    "shades": [
+     "801 Half Nude Brown",
+     "802 Warm Pink Brown",
+     "803 Casual Gray Pink",
+     "806 Roasted Bitter Coffee",
+     "807 Drunken Bean Paste",
+     "808 Smokey Red Brown",
+     "809 Ebony Smoke Purple",
+     "810 Midnight Rose",
+     "811 Coconut Apricot",
+     "812 Pink Sakura Rose",
+     "813 Wild Orange",
+     "816 Gentle Nude Tea",
+     "817 Milk Apricot",
+     "818 Spring Mist Pink"
+    ]
+   },
+   {
+    "name": "ReadMe Velvet Matte Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:perfect-diary-readme-velvet-matte-lip-gloss",
+    "desc": "A velvet matte lip gloss in the flat, card-like ReadMe packaging. Shade names are playful phrases like I'm Good and Whatever.",
+    "shades": [
+     "201 I'm Good",
+     "202 Whatever",
+     "203 Love Me Or Never",
+     "204 Feel Dxxn Good",
+     "205 Try Me",
+     "207 It's My Way",
+     "208 Dangerous",
+     "209 Take The Biscuit",
+     "211 Go Overboard",
+     "212 Cool Out",
+     "215 Ambition",
+     "217 Grayish Pink Rose",
+     "218 Orange Milk Coffee"
+    ]
+   },
+   {
+    "name": "Cream-to-Powder Matte Lip Glaze",
+    "type": "Lip Gloss / Tint",
+    "img": "p:perfect-diary-cream-to-powder-matte-lip-glaze",
+    "desc": "A lip glaze that starts creamy and sets to a soft powder-matte finish. It blurs lip lines for a smooth look.",
+    "shades": [
+     "601 Foggy Pink",
+     "602 Roasted Tea",
+     "603 Crimson Mist",
+     "604 Nude Apricot",
+     "605 Pink Tangerine",
+     "606 Apricot Coffee"
+    ]
+   },
+   {
+    "name": "Airy Fresh Nourishing Lip Balm",
+    "type": "Lip Balm",
+    "img": "p:perfect-diary-airy-fresh-nourishing-lip-balm",
+    "desc": "A nourishing lip balm for everyday dry-lip care. It keeps lips soft with a light, fresh feel.",
+    "shades": []
+   },
+   {
+    "name": "Translucent Blurring Matte Air Cushion Foundation",
+    "type": "Foundation",
+    "img": "p:perfect-diary-translucent-blurring-matte-air-cushion-foundation",
+    "desc": "A matte cushion foundation that blurs pores and controls shine. Pat it on with the puff for even, long-wear coverage.",
+    "shades": [
+     "P01 Pink Fair-1",
+     "B01 Natural Fair-1",
+     "B02 Natural Fair-2",
+     "B04 Natural Wheat"
+    ]
+   },
+   {
+    "name": "Essence Matte Blusher",
+    "type": "Blush",
+    "img": "p:perfect-diary-essence-matte-blusher",
+    "desc": "A matte powder blush in soft sakura and peach tones. It adds a natural flush without shimmer.",
+    "shades": [
+     "01 Early Sakura",
+     "02 Late Apricot",
+     "03 Ripe Peach"
+    ]
+   },
+   {
+    "name": "Four Colors Essence Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:perfect-diary-four-colors-essence-eyeshadow-palette",
+    "desc": "A simple four-shade eyeshadow palette in warm earth tones. It is easy for quick everyday eye makeup.",
+    "shades": [
+     "01 Warm Brown Earth Tone",
+     "02 Nude Brown Earth Tone",
+     "03 Red Brown Earth Tone"
+    ]
+   },
+   {
+    "name": "Denim Series Eyes and Cheeks Palette",
+    "type": "Eyeshadow",
+    "img": "p:perfect-diary-denim-series-eyes-and-cheeks-palette",
+    "desc": "An all-in-one palette for eyes and cheeks in denim-themed packaging. The colours work together for a complete soft look.",
+    "shades": [
+     "01 Denim Orange",
+     "02 Denim Pink",
+     "03 Pink Yarn"
+    ]
+   },
+   {
+    "name": "Multi-Peptide Essence Tone Up Primer",
+    "type": "Primer",
+    "img": "p:perfect-diary-multi-peptide-essence-tone-up-primer",
+    "desc": "A tone-up primer cream that brightens skin before foundation. It helps makeup sit smoother and look fresher.",
+    "shades": []
+   },
+   {
+    "name": "Long-Wear Slender Waterproof Mascara",
+    "type": "Mascara",
+    "img": "p:perfect-diary-long-wear-slender-waterproof-mascara",
+    "desc": "A slim waterproof mascara for defined, separated lashes. It resists smudging through the day.",
+    "shades": [
+     "Black",
+     "Brown"
+    ]
+   },
+   {
+    "name": "Curling Eyelash Shaping Primer",
+    "type": "Mascara",
+    "img": "p:perfect-diary-curling-eyelash-shaping-primer",
+    "desc": "A lash primer used before mascara to hold curl. It helps lashes stay lifted and shaped for longer.",
+    "shades": []
+   },
+   {
+    "name": "Double-Head Multi-Use Makeup Cream",
+    "type": "Blush",
+    "img": "p:perfect-diary-double-head-multi-use-makeup-cream",
+    "desc": "A double-ended multi-use cream for cheeks and lips. Blend it with fingers for quick, natural colour.",
+    "shades": [
+     "01 Jujube Milk Coffee",
+     "02 Foggy Pink Rose",
+     "03 Omega"
+    ]
+   },
+   {
+    "name": "Nezha Explorer 12-Color Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:perfect-diary-nezha-explorer-12-color-eyeshadow-palette",
+    "desc": "A 12-colour Explorer palette in a Nezha film edition. Choose the fiery Nezha or icy Ao Bing colour story.",
+    "shades": [
+     "Nezha (Fire)",
+     "Ao Bing (Ice)"
+    ]
+   },
+   {
+    "name": "Nezha Biolip Essence Lipstick",
+    "type": "Lipstick",
+    "img": "p:perfect-diary-nezha-biolip-essence-lipstick",
+    "desc": "A moisturising essence lipstick in Nezha edition packaging. It gives glossy colour while caring for lips.",
+    "shades": [
+     "703 Cinnamon",
+     "734 Cherry",
+     "735 Nude Apricot",
+     "736 Milk Orange",
+     "737 Red Chestnut",
+     "738 Nude Brown",
+     "739 Brown Chestnut"
+    ]
+   },
+   {
+    "name": "Biolip Essence Glossy Lipstick",
+    "type": "Lipstick",
+    "img": "p:perfect-diary-biolip-essence-glossy-lipstick",
+    "desc": "A glossy essence lipstick that moisturises while adding colour. The finish is shiny and comfortable, not sticky.",
+    "shades": [
+     "703 Gentle Cinnamon",
+     "712 Lucky Koi",
+     "742 Sweet Pomelo",
+     "743 Red Iris"
+    ]
+   },
+   {
+    "name": "Oil-Control Matte Pressed Powder",
+    "type": "Powder",
+    "img": "p:perfect-diary-oil-control-matte-pressed-powder",
+    "desc": "A matte pressed powder that controls oil and sets makeup. The pink and blue versions help correct skin tone.",
+    "shades": [
+     "Pink",
+     "Blue"
+    ]
+   },
+   {
+    "name": "3-Color Quick-Draw Eyeshadow Stick",
+    "type": "Eyeshadow",
+    "img": "p:perfect-diary-3-color-quick-draw-eyeshadow-stick",
+    "desc": "An eyeshadow stick with three colours in one swipe. Draw it across the lid and blend for a fast gradient eye.",
+    "shades": [
+     "02",
+     "03",
+     "04",
+     "05"
+    ]
+   },
+   {
+    "name": "Panda Essence Concealer Stick",
+    "type": "Concealer",
+    "img": "p:perfect-diary-panda-essence-concealer-stick",
+    "desc": "A concealer stick for covering dark circles and spots. The creamy texture blends easily with fingers or a puff.",
+    "shades": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07"
+    ]
+   },
+   {
+    "name": "Cat Paw Contour Stick",
+    "type": "Contour",
+    "img": "p:perfect-diary-cat-paw-contour-stick",
+    "desc": "A contour stick shaped with a cute cat paw design. Swipe it along the jaw and nose, then blend for soft shading.",
+    "shades": [
+     "01",
+     "02"
+    ]
+   },
+   {
+    "name": "Explorer Butterfly and Snow Leopard Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:perfect-diary-explorer-butterfly-and-snow-leopard-eyeshadow-palette",
+    "desc": "An Explorer palette pairing butterfly and snow leopard themes. The shades cover soft daily looks and bolder colour.",
+    "shades": []
+   },
+   {
+    "name": "Weightless Soft Velvet Loose Powder",
+    "type": "Powder",
+    "img": "p:perfect-diary-weightless-soft-velvet-loose-powder",
+    "desc": "The famous soft-velvet loose powder for setting makeup. It blurs pores and keeps skin looking smooth and matte.",
+    "shades": [
+     "01",
+     "02",
+     "03"
+    ]
+   },
+   {
+    "name": "Sheer Glow Blush",
+    "type": "Blush",
+    "img": "p:perfect-diary-sheer-glow-blush",
+    "desc": "A sheer blush with a soft glow finish. Build it up slowly for a natural, healthy cheek colour.",
+    "shades": []
+   },
+   {
+    "name": "Slim Liquid Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:perfect-diary-slim-liquid-eyeliner",
+    "desc": "A slim liquid eyeliner for fine, precise lines. The tip makes small wings and tightlining easier.",
+    "shades": [
+     "Black",
+     "Brown"
+    ]
+   },
+   {
+    "name": "Creamy Clay Lip Mud",
+    "type": "Lip Gloss / Tint",
+    "img": "p:perfect-diary-creamy-clay-lip-mud",
+    "desc": "A creamy lip mud with a soft matte, blurred finish. Dab it on lips and cheeks for matching colour.",
+    "shades": [
+     "01",
+     "02",
+     "03"
+    ]
+   },
+   {
+    "name": "Translucent Blurring Sunscreen Powder",
+    "type": "Powder",
+    "img": "p:perfect-diary-translucent-blurring-sunscreen-powder",
+    "desc": "A blurring setting powder with sun protection for touch-ups. It mattifies shine without caking over makeup.",
+    "shades": [
+     "01",
+     "02"
+    ]
+   },
+   {
+    "name": "Lightweight Moisturizing Sunscreen SPF50 PA++++",
+    "type": "Sunscreen / SPF",
+    "img": "p:perfect-diary-lightweight-moisturizing-sunscreen-spf50-paplusplusplusplus",
+    "desc": "A lightweight moisturising sunscreen with SPF50 PA++++. It layers under makeup without a heavy white cast.",
+    "shades": []
+   },
+   {
+    "name": "Moisturizing Lip Balm",
+    "type": "Lip Balm",
+    "img": "p:perfect-diary-moisturizing-lip-balm",
+    "desc": "A simple moisturising lip balm for daily lip care. Use it before lipstick or on its own.",
+    "shades": []
+   },
+   {
+    "name": "Dual-Ended Eyebrow Pencil",
+    "type": "Brow Pencil / Gel",
+    "img": "p:perfect-diary-dual-ended-eyebrow-pencil",
+    "desc": "A dual-ended brow pencil with a brush for blending. Fill sparse areas with short, hair-like strokes.",
+    "shades": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05"
+    ]
+   },
+   {
+    "name": "Master Origin Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:perfect-diary-master-origin-eyeshadow-palette",
+    "desc": "An eyeshadow palette with wearable matte and shimmer shades. It is made for complete eye looks in one compact.",
+    "shades": [
+     "Watch Me"
+    ]
    }
   ]
  },
@@ -8365,6 +14131,7 @@ var BRANDS = [
   "knownFor": "Korean lip tints famous for vivid colour and soft velvet finish.",
   "mono": "P",
   "color": "#7a5a2e",
+  "depth": "expanded",
   "products": [
    {
     "name": "Ink Velvet",
@@ -8775,8 +14542,7 @@ var BRANDS = [
      "02 Natural Beige"
     ]
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Pink Bear",
@@ -8787,6 +14553,7 @@ var BRANDS = [
   "knownFor": "Cute Chinese brand with bear motifs and clear, girly packaging.",
   "mono": "PB",
   "color": "#111111",
+  "depth": "expanded",
   "products": [
    {
     "name": "Pink Bear Lipstick",
@@ -8807,6 +14574,288 @@ var BRANDS = [
     "shades": [
      "01",
      "02"
+    ]
+   },
+   {
+    "name": "Long-Wear Oil-Control Matte Pressed Powder",
+    "type": "Powder",
+    "img": "p:pink-bear-long-wear-oil-control-matte-pressed-powder",
+    "desc": "A matte pressed powder that controls oil and sets makeup with a smooth, shine-free finish.",
+    "shades": [
+     "01 Ivory Skin",
+     "02 Brightening Purple"
+    ]
+   },
+   {
+    "name": "Long-Wear Moist Plumping Glow Lipstick",
+    "type": "Lipstick",
+    "img": "p:pink-bear-long-wear-moist-plumping-glow-lipstick",
+    "desc": "A glossy, moisturising lipstick that makes lips look plump and shiny with lasting colour.",
+    "shades": [
+     "G01 Rock Sugar",
+     "G02 Amber",
+     "G03 Sweet Apricot",
+     "G04 Warm Mint",
+     "G05 Peach Rouge",
+     "G06 Honey Grapefruit"
+    ]
+   },
+   {
+    "name": "Multi-Use Makeup Cream",
+    "type": "Blush",
+    "img": "p:pink-bear-multi-use-makeup-cream",
+    "desc": "A soft cream colour for cheeks, lips and eyes that blends into a natural flush.",
+    "shades": [
+     "LC01 Salty Apricot",
+     "LC02 Soft Peach",
+     "LC03 Cool Berry",
+     "LC04 Smart Rose",
+     "LC05 Plumping Pink",
+     "LC06 Gentle Nude"
+    ]
+   },
+   {
+    "name": "Sunshine Orchard Liquid Blusher Pen",
+    "type": "Blush",
+    "img": "p:pink-bear-sunshine-orchard-liquid-blusher-pen",
+    "desc": "A liquid blush pen that dabs on a dewy, sun-kissed flush for the cheeks.",
+    "shades": [
+     "01 Sunlight Apricot",
+     "02 Clear Plum",
+     "03 Dewy Peach"
+    ]
+   },
+   {
+    "name": "Sunshine Orchard Plumping Glossy Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:pink-bear-sunshine-orchard-plumping-glossy-lip-gloss",
+    "desc": "A plumping glossy lip gloss in fruity orchard shades with a juicy shine.",
+    "shades": [
+     "P02 Crushed Ice",
+     "P11 Rose Pink",
+     "P12 Fig Apricot",
+     "P03 Shimmer Apricot",
+     "P04 Dream Peach",
+     "P09 Vivid Pink",
+     "P10 Angel Pink"
+    ]
+   },
+   {
+    "name": "Plumping Moist Glossy Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:pink-bear-plumping-moist-glossy-lip-gloss",
+    "desc": "A moist, plumping lip gloss that coats lips in clear, glossy colour.",
+    "shades": [
+     "P01 Cloud Tea",
+     "P02 Ice Crush",
+     "P03 Glazed Apricot",
+     "P04 Fantasy Peach",
+     "P05 Pink Guava",
+     "P06 Fresh Lychee",
+     "P07 Red Cherry",
+     "P08 Ice Berry"
+    ]
+   },
+   {
+    "name": "Light Bulb Essence Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:pink-bear-light-bulb-essence-lip-gloss",
+    "desc": "A long-wear essence lip gloss in a cute bulb-shaped tube with a glossy finish.",
+    "shades": [
+     "E01 Pink Sakura",
+     "E02 Sweet Guava",
+     "E03 Shimmer Pink",
+     "E04 Fresh Bean Paste",
+     "E05 Milk Apricot",
+     "E06 Red Brown",
+     "E07 Nude Brown",
+     "E08 Oolong Mocha"
+    ]
+   },
+   {
+    "name": "Cherry Moment Essence Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:pink-bear-cherry-moment-essence-lip-gloss",
+    "desc": "A cherry-themed essence lip gloss for plump, glossy lips in sweet red and pink shades.",
+    "shades": [
+     "P01 Beige Oats",
+     "P02 Rock Sugar",
+     "P03 Oolong Tea",
+     "P04 Fresh Tomato",
+     "P05 Guava Bubble",
+     "P06 Black Tea",
+     "P07 Pink Cherry",
+     "P08 Light Apricot",
+     "P09 Peach Jelly",
+     "P06 Cherry Jelly (Limited Edition)",
+     "P07 Pink Sakura (Limited Edition)",
+     "P13 Raw Chocolate Cherry (Limited Edition)"
+    ]
+   },
+   {
+    "name": "Chiikawa Concealer Air Cushion Foundation",
+    "type": "Foundation",
+    "img": "p:pink-bear-chiikawa-concealer-air-cushion-foundation",
+    "desc": "A cushion foundation with concealer coverage in cute Chiikawa character compacts.",
+    "shades": [
+     "C01 Pink Fair",
+     "W01 Yellow Fair"
+    ]
+   },
+   {
+    "name": "Chiikawa Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:pink-bear-chiikawa-eyeshadow-palette",
+    "desc": "A Chiikawa character eyeshadow palette with soft matte and shimmer shades for cute eye looks.",
+    "shades": [
+     "01 Pink Dream",
+     "02 Ocean Paradise",
+     "03 Fiery Orange"
+    ]
+   },
+   {
+    "name": "Long-Wear Matte Airy Multi-Use Cream",
+    "type": "Blush",
+    "img": "p:pink-bear-long-wear-matte-airy-multi-use-cream",
+    "desc": "An airy matte cream for lips and cheeks that gives a soft, blurred flush of colour.",
+    "shades": [
+     "LC01 Apricot Orange",
+     "LC02 Cinnamon Red",
+     "LC03 Creamy Peach",
+     "LC04 Pink Rose",
+     "LC05 Pink White",
+     "LC06 Beige White",
+     "LC07 Grey Brown"
+    ]
+   },
+   {
+    "name": "Energetic Girl 9-Colour Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:pink-bear-energetic-girl-9-colour-eyeshadow-palette",
+    "desc": "A nine-colour eyeshadow palette in fresh, energetic shades for everyday eye makeup.",
+    "shades": [
+     "001 Misty Brown",
+     "002 Pink Sand",
+     "003 Apricot Milk"
+    ]
+   },
+   {
+    "name": "Colour Mood 12-Colour Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:pink-bear-colour-mood-12-colour-eyeshadow-palette",
+    "desc": "A twelve-colour eyeshadow palette with matte and shimmer shades for many different moods.",
+    "shades": [
+     "01 Cold Brew",
+     "02 Pink Rose",
+     "03 Summer Sunlight",
+     "04 Lavender Purple"
+    ]
+   },
+   {
+    "name": "Mini Bulb Mirror Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:pink-bear-mini-bulb-mirror-lip-gloss",
+    "desc": "A mini mirror-shine lip gloss in a small bulb tube that keeps lips moist and glossy.",
+    "shades": [
+     "N02 Mermaid's Tears",
+     "N04 Jelly Sea",
+     "N07 Cinnamon Oolong",
+     "N08 Ice Reddish Brown",
+     "N09 Coral Pomelo",
+     "N10 Powdered Pearl",
+     "N11 Cinnamon Bagel",
+     "N13 Creme Brulee"
+    ]
+   },
+   {
+    "name": "Silky Creamy Matte Lip Mud",
+    "type": "Lipstick",
+    "img": "p:pink-bear-silky-creamy-matte-lip-mud",
+    "desc": "A silky matte lip mud that blurs lips with soft, creamy colour that lasts.",
+    "shades": [
+     "K01 Apricot Croissant",
+     "K03 Hawthorn Cookie",
+     "K05 Oolong Apricot Tea",
+     "K06 Brick Red",
+     "K07 Coffee Brown",
+     "K08 Pink Peach",
+     "K09 Orange Pink",
+     "K10 Orange Brown"
+    ]
+   },
+   {
+    "name": "Sugar Gloss Water Essence Mirror Lipstick",
+    "type": "Lipstick",
+    "img": "p:pink-bear-sugar-gloss-water-essence-mirror-lipstick",
+    "desc": "A water-essence mirror lipstick with a sweet, glossy shine and light colour.",
+    "shades": [
+     "S01 Capturing Pink Light",
+     "S02 Looking for Berry Ideas",
+     "S03 Dreamy Peach Pink",
+     "S04 Taste Mandarin Orange",
+     "S05 Encounter Sweet Apricot",
+     "S06 Kiss Tea Time"
+    ]
+   },
+   {
+    "name": "Multi Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:pink-bear-multi-eyeshadow-palette",
+    "desc": "A multi-shade eyeshadow palette with soft colours for gentle, everyday eye looks.",
+    "shades": [
+     "01 Butter Bread",
+     "02 Sleepy Theater",
+     "03 Snow Sakura Letter",
+     "04 Misty Iris Vine"
+    ]
+   },
+   {
+    "name": "Water Essence Rouge",
+    "type": "Lip Gloss / Tint",
+    "img": "p:pink-bear-water-essence-rouge",
+    "desc": "A watery essence rouge that stains lips with light, juicy colour.",
+    "shades": [
+     "V01",
+     "V02",
+     "V03",
+     "V04",
+     "V05",
+     "V06"
+    ]
+   },
+   {
+    "name": "Handy Contouring Powder Palette",
+    "type": "Contour",
+    "img": "p:pink-bear-handy-contouring-powder-palette",
+    "desc": "A handy contour powder palette for soft shading and a more defined face shape.",
+    "shades": [
+     "01 Warm Toned Grey-Brown Palette",
+     "02 Cool Toned Pink-Brown Palette"
+    ]
+   },
+   {
+    "name": "Shimmer Blush Pen",
+    "type": "Blush",
+    "img": "p:pink-bear-shimmer-blush-pen",
+    "desc": "A shimmer blush pen that adds a sparkling flush of colour to the cheeks.",
+    "shades": [
+     "01",
+     "02",
+     "03"
+    ]
+   },
+   {
+    "name": "Chiikawa Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:pink-bear-chiikawa-lip-gloss",
+    "desc": "A Chiikawa character lip gloss with a sweet, glossy shine.",
+    "shades": [
+     "U01 Apricot Soda",
+     "U02 Peach Milkshake",
+     "U03 Grape",
+     "U04 Chestnut Milk Tea",
+     "U05 Sakura Cheese",
+     "U06 Creamy Pumpkin"
     ]
    }
   ]
@@ -9020,6 +15069,7 @@ var BRANDS = [
   "knownFor": "Japanese brand known for natural, skin-like foundation and soft colour makeup.",
   "mono": "R",
   "color": "#b76e79",
+  "depth": "expanded",
   "products": [
    {
     "name": "Liquid Foundation Flawless Coverage",
@@ -9291,8 +15341,7 @@ var BRANDS = [
     "desc": "A serum cleansing oil that removes makeup while caring for skin.",
     "shades": []
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Rom&nd",
@@ -9303,6 +15352,7 @@ var BRANDS = [
   "knownFor": "Korean makeup brand loved for its lip tints and soft, wearable colour palettes.",
   "mono": "Ro",
   "color": "#d96c4f",
+  "depth": "expanded",
   "products": [
    {
     "name": "Juicy Lasting Tint",
@@ -9769,8 +15819,7 @@ var BRANDS = [
     "desc": "A no-sebum powder that absorbs oil and keeps skin matte.",
     "shades": []
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Shiseido",
@@ -9781,6 +15830,7 @@ var BRANDS = [
   "knownFor": "Japan's heritage beauty house, known for high-tech skincare and elegant makeup.",
   "mono": "Sh",
   "color": "#a6192e",
+  "depth": "expanded",
   "products": [
    {
     "name": "Ultimune Power Infusing Concentrate",
@@ -10063,8 +16113,7 @@ var BRANDS = [
     "desc": "A luxurious regenerating night cream that improves firmness, radiance and resilience.",
     "shades": []
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Shu Uemura",
@@ -10075,6 +16124,7 @@ var BRANDS = [
   "knownFor": "Japanese artist brand known for cleansing oils and precise, colourful makeup.",
   "mono": "SU",
   "color": "#444444",
+  "depth": "expanded",
   "products": [
    {
     "name": "Ultime8 Sublime Beauty Cleansing Oil",
@@ -10324,8 +16374,7 @@ var BRANDS = [
     "desc": "A precious oil-in-essence serum with tsubaki oil that nourishes and boosts radiance.",
     "shades": []
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "SK-II",
@@ -10336,6 +16385,7 @@ var BRANDS = [
   "knownFor": "Luxury Japanese skincare built around PITERA™, the fermented ingredient in its famous essence.",
   "mono": "SK",
   "color": "#8e1f2f",
+  "depth": "expanded",
   "products": [
    {
     "name": "Facial Treatment Essence",
@@ -10477,8 +16527,7 @@ var BRANDS = [
     "desc": "A nourishing hand cream that softens and protects hands.",
     "shades": []
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Solone",
@@ -10524,6 +16573,7 @@ var BRANDS = [
   "knownFor": "Luxury Korean herbal skincare brand known for First Care serum.",
   "mono": "S",
   "color": "#5b8c5a",
+  "depth": "expanded",
   "products": [
    {
     "name": "First Care Activating Serum",
@@ -10710,8 +16760,7 @@ var BRANDS = [
     "desc": "The premium Ultimate S serum for intensive firming and radiance.",
     "shades": []
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "SUQQU",
@@ -10722,6 +16771,7 @@ var BRANDS = [
   "knownFor": "Luxury Japanese brand known for refined eyeshadow palettes and skincare-like base makeup.",
   "mono": "S",
   "color": "#5b8c5a",
+  "depth": "expanded",
   "products": [
    {
     "name": "Signature Color Eyes",
@@ -11008,8 +17058,7 @@ var BRANDS = [
     "desc": "A protective day cream with high sun protection and a comfortable moisturising feel.",
     "shades": []
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Tarte",
@@ -11055,6 +17104,7 @@ var BRANDS = [
   "knownFor": "Japanese holistic brand known for botanical cleansing oil and minimalist makeup.",
   "mono": "T",
   "color": "#444444",
+  "depth": "expanded",
   "products": [
    {
     "name": "Balancing Cleansing Oil",
@@ -11282,8 +17332,7 @@ var BRANDS = [
     "desc": "A creamy face wash that cleanses gently with a rich foam.",
     "shades": []
    }
-  ],
-  "depth": "expanded"
+  ]
  },
  {
   "name": "Too Faced",
@@ -11349,6 +17398,42 @@ var BRANDS = [
      "UF02",
      "UF03"
     ]
+   },
+   {
+    "name": "Spicy Pink Pouty Mirror Tint",
+    "type": "Lip Gloss / Tint",
+    "img": "p:uhue-spicy-pink-pouty-mirror-tint",
+    "desc": "A mirror-shine lip tint in spicy pink shades for glossy, pouty lips.",
+    "shades": [
+     "Y276 Pomelo Sugar",
+     "Y364 Acerola Drop",
+     "Y542 White Peach",
+     "Y720 Crushed Pomegranate",
+     "Y819 Blackberry"
+    ]
+   },
+   {
+    "name": "Horoyoi Glass Lip",
+    "type": "Lip Gloss / Tint",
+    "img": "p:uhue-horoyoi-glass-lip",
+    "desc": "A glass-shine lip and cheek gloss inspired by fruity cocktails.",
+    "shades": [
+     "G621 Peach Fizz",
+     "G622 Guava Bellini",
+     "G626 Cassis Berry",
+     "G627 New York Sour"
+    ]
+   },
+   {
+    "name": "Velvet Mist Eyebrow Mascara",
+    "type": "Brow Pencil / Gel",
+    "img": "p:uhue-velvet-mist-eyebrow-mascara",
+    "desc": "A velvet eyebrow mascara that colours and sets brows with a soft, fuzzy finish.",
+    "shades": [
+     "M01 Velvet Haze Gray",
+     "M02 Velvet Haze Brown",
+     "M03 Velvet Haze Mocha"
+    ]
    }
   ]
  },
@@ -11396,6 +17481,7 @@ var BRANDS = [
   "knownFor": "Valentino makeup known for red lipsticks and studded packaging.",
   "mono": "VB",
   "color": "#111111",
+  "depth": "expanded",
   "products": [
    {
     "name": "Rosso Valentino Lipstick",
@@ -11410,6 +17496,210 @@ var BRANDS = [
     "img": "p:valentino-beauty-very-valentino-foundation",
     "desc": "Lightweight foundation with a soft radiant finish.",
     "shades": []
+   },
+   {
+    "name": "Spike Valentino Matte Lipstick",
+    "type": "Lipstick",
+    "img": "p:valentino-beauty-spike-valentino-matte-lipstick",
+    "desc": "A matte lipstick in Valentino's studded spike case with bold, comfortable colour.",
+    "shades": [
+     "111A Undressed Velvet",
+     "134R Couture in the Streets",
+     "22A Rosso Valentino"
+    ]
+   },
+   {
+    "name": "Spike Valentino Disco Balm",
+    "type": "Lip Balm",
+    "img": "p:valentino-beauty-spike-valentino-disco-balm",
+    "desc": "A shiny tinted lip balm in the studded Spike case for soft, glossy lips.",
+    "shades": [
+     "120A Rose in the Woods",
+     "22A Rosso Valentino"
+    ]
+   },
+   {
+    "name": "Puffer Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:valentino-beauty-puffer-gloss",
+    "desc": "A plumping lip gloss with a cushiony shine and fuller-lip effect.",
+    "shades": [
+     "100R More Cream",
+     "200A Plump in the Pink"
+    ]
+   },
+   {
+    "name": "Liquirosso Lip & Cheek Colour",
+    "type": "Lipstick",
+    "img": "p:valentino-beauty-liquirosso-lip-cheek-colour",
+    "desc": "An easy matte colour for lips and cheeks with intense, buildable payoff.",
+    "shades": [
+     "22A Rosso Valentino",
+     "111A Undressed Velvet"
+    ]
+   },
+   {
+    "name": "Very Valentino Concealer",
+    "type": "Concealer",
+    "img": "p:valentino-beauty-very-valentino-concealer",
+    "desc": "A hydrating concealer that brightens and covers with a natural skin-like finish.",
+    "shades": [
+     "LN2",
+     "MN3",
+     "DN5"
+    ]
+   },
+   {
+    "name": "Go-Cushion Foundation",
+    "type": "Foundation",
+    "img": "p:valentino-beauty-go-cushion-foundation",
+    "desc": "A cushion foundation with buildable coverage and a radiant finish in a couture compact.",
+    "shades": [
+     "LN2",
+     "MN3",
+     "DN5"
+    ]
+   },
+   {
+    "name": "V-Lighter Primer & Highlighter",
+    "type": "Highlighter",
+    "img": "p:valentino-beauty-v-lighter-primer-highlighter",
+    "desc": "A multi-use radiance enhancer that works as primer, highlighter or top coat for glow.",
+    "shades": [
+     "Rosa",
+     "Ambra"
+    ]
+   },
+   {
+    "name": "Eye2Cheek Blush & Eyeshadow",
+    "type": "Blush",
+    "img": "p:valentino-beauty-eye2cheek-blush-eyeshadow",
+    "desc": "A cream-to-powder colour for cheeks and eyes, for an easy monochrome look.",
+    "shades": [
+     "01 Born in Roma",
+     "03 Rosa Emozione",
+     "06 Call Me Coral",
+     "11 Sweet Rebel"
+    ]
+   },
+   {
+    "name": "Color-Flip Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:valentino-beauty-color-flip-eyeshadow-palette",
+    "desc": "A double-decker eyeshadow palette with bases, statement shades and glimmer topcoats.",
+    "shades": [
+     "01 When in Roma",
+     "02 When in Milan"
+    ]
+   },
+   {
+    "name": "Dreamdust Glitter Eyeshadow",
+    "type": "Eyeshadow",
+    "img": "p:valentino-beauty-dreamdust-glitter-eyeshadow",
+    "desc": "A loose glitter for eyes, lips and cheeks that adds high-impact sparkle.",
+    "shades": [
+     "01 Rose",
+     "02 Gold",
+     "03 Green"
+    ]
+   },
+   {
+    "name": "Twin Liner Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:valentino-beauty-twin-liner-eyeliner",
+    "desc": "A double-ended eyeliner with liquid ink on one side and smooth gel colour on the other.",
+    "shades": [
+     "01 Black & Nero",
+     "02 Black & Brown"
+    ]
+   },
+   {
+    "name": "V-Liner Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:valentino-beauty-v-liner-eyeliner",
+    "desc": "A precise liquid eyeliner for sharp wings and graphic eye looks.",
+    "shades": [
+     "01 Black"
+    ]
+   },
+   {
+    "name": "Colorgraph Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:valentino-beauty-colorgraph-eyeliner",
+    "desc": "A creamy eyeliner pencil for bold, smudge-resistant eye definition.",
+    "shades": [
+     "01 Black",
+     "02 Brown"
+    ]
+   },
+   {
+    "name": "Brow Trio Eyebrow Liner",
+    "type": "Brow Pencil / Gel",
+    "img": "p:valentino-beauty-brow-trio-eyebrow-liner",
+    "desc": "A three-in-one brow tool with sheer liner, shading pencil and spoolie brush.",
+    "shades": [
+     "01 Blonde",
+     "02 Brown",
+     "03 Black"
+    ]
+   },
+   {
+    "name": "Magnificent Mascara",
+    "type": "Mascara",
+    "img": "p:valentino-beauty-magnificent-mascara",
+    "desc": "A volumising mascara that builds bold, separated lashes.",
+    "shades": [
+     "01 Black"
+    ]
+   },
+   {
+    "name": "Go-Clutch Compact Powder",
+    "type": "Powder",
+    "img": "p:valentino-beauty-go-clutch-compact-powder",
+    "desc": "A refillable couture clutch compact with face powder and a mini lipstick.",
+    "shades": [
+     "01",
+     "02",
+     "03"
+    ]
+   },
+   {
+    "name": "Rosso Valentino Matte Lipstick",
+    "type": "Lipstick",
+    "img": "p:valentino-beauty-rosso-valentino-matte-lipstick",
+    "desc": "The matte version of Rosso Valentino in a refillable red case with intense colour.",
+    "shades": [
+     "22A Rosso Valentino",
+     "111A Undressed Velvet",
+     "409A Copper Couture"
+    ]
+   },
+   {
+    "name": "Born in Roma Donna Eau de Parfum",
+    "type": "Fragrance",
+    "img": "p:valentino-beauty-born-in-roma-donna-eau-de-parfum",
+    "desc": "A modern floral perfume with jasmine, bourbon vanilla and woody notes.",
+    "shades": [
+     "Original"
+    ]
+   },
+   {
+    "name": "Born in Roma Uomo Eau de Toilette",
+    "type": "Fragrance",
+    "img": "p:valentino-beauty-born-in-roma-uomo-eau-de-toilette",
+    "desc": "A woody aromatic perfume with violet leaf, sage and vetiver.",
+    "shades": [
+     "Original"
+    ]
+   },
+   {
+    "name": "Voce Viva Eau de Parfum",
+    "type": "Fragrance",
+    "img": "p:valentino-beauty-voce-viva-eau-de-parfum",
+    "desc": "A luminous floral perfume with orange blossom, golden gardenia and vanilla.",
+    "shades": [
+     "Original"
+    ]
    }
   ]
  },
@@ -11422,6 +17712,7 @@ var BRANDS = [
   "knownFor": "Yves Saint Laurent beauty: gold-cased lipsticks, the famous Touche Éclat pen and couture palettes.",
   "mono": "YSL",
   "color": "#8a6d1f",
+  "depth": "expanded",
   "products": [
    {
     "name": "Touche Éclat Radiant Touch",
@@ -11481,6 +17772,283 @@ var BRANDS = [
      "500 Medina Glow",
      "700 Over Noir"
     ]
+   },
+   {
+    "name": "All Hours Glow Foundation",
+    "type": "Foundation",
+    "img": "p:ysl-beauty-all-hours-glow-foundation",
+    "desc": "A long-wear foundation with a radiant glow finish and buildable coverage. It evens tone while keeping skin looking fresh.",
+    "shades": [
+     "LC1"
+    ]
+   },
+   {
+    "name": "Le Cushion Encre de Peau SPF 23",
+    "type": "Foundation",
+    "img": "p:ysl-beauty-le-cushion-encre-de-peau-spf-23",
+    "desc": "YSL's cushion foundation in the black quilted compact for a luminous matte finish. It gives buildable coverage and is easy for touch-ups.",
+    "shades": [
+     "#10"
+    ]
+   },
+   {
+    "name": "Touche Éclat Glow-Pact Cushion SPF 50+",
+    "type": "Foundation",
+    "img": "p:ysl-beauty-touche-eclat-glow-pact-cushion-spf-50",
+    "desc": "A glow cushion foundation with high sun protection in the pink Touche Éclat compact. It gives a fresh, radiant finish.",
+    "shades": [
+     "B10"
+    ]
+   },
+   {
+    "name": "All Hours Precise Angles Concealer",
+    "type": "Concealer",
+    "img": "p:ysl-beauty-all-hours-precise-angles-concealer",
+    "desc": "A precise concealer for dark circles and blemishes with long wear. The angled applicator helps place product exactly where needed.",
+    "shades": [
+     "LC2"
+    ]
+   },
+   {
+    "name": "Make Me Blush Bold Blurring Blush",
+    "type": "Blush",
+    "img": "p:ysl-beauty-make-me-blush-bold-blurring-blush",
+    "desc": "A powder blush with a soft blurring effect and buildable colour. It gives cheeks a smooth, matte flush.",
+    "shades": [
+     "6 Rose Haze",
+     "37 Peachy Nude",
+     "42 Babydoll Pink",
+     "44 Nude Lavalliere",
+     "54 Berry Bang",
+     "87 Pink Voltage"
+    ]
+   },
+   {
+    "name": "Make Me Blush Liquid Blush",
+    "type": "Blush",
+    "img": "p:ysl-beauty-make-me-blush-liquid-blush",
+    "desc": "A liquid blush that blends into a natural, long-wearing flush. A small dot goes a long way on cheeks.",
+    "shades": [
+     "37 Peachy Nude",
+     "44 Nude Lavalliere",
+     "54 Berry Bang",
+     "57 Coral Clash",
+     "66 Fuchsia Fling",
+     "74 Hibiscus Heat"
+    ]
+   },
+   {
+    "name": "Top Secrets Instant Moisture Glow",
+    "type": "Primer",
+    "img": "p:ysl-beauty-top-secrets-instant-moisture-glow",
+    "desc": "A hydrating primer that gives skin a fresh glow before makeup. It smooths dry patches so foundation sits better.",
+    "shades": []
+   },
+   {
+    "name": "All Hours Hyper Finish Powder",
+    "type": "Powder",
+    "img": "p:ysl-beauty-all-hours-hyper-finish-powder",
+    "desc": "A multi-use matte powder that sets makeup and blurs shine. It can be used all over or for touch-ups.",
+    "shades": [
+     "0.5",
+     "1"
+    ]
+   },
+   {
+    "name": "All Hours Hyper Bronze",
+    "type": "Bronzer",
+    "img": "p:ysl-beauty-all-hours-hyper-bronze",
+    "desc": "A bronzing powder for a sunkissed glow with a natural finish. It warms up the face without looking orange.",
+    "shades": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   {
+    "name": "All Hours Hyper Luminize",
+    "type": "Highlighter",
+    "img": "p:ysl-beauty-all-hours-hyper-luminize",
+    "desc": "A powder highlighter for a smooth, luminous glow on cheekbones. It blends without emphasising texture.",
+    "shades": [
+     "Hypnotic Honey",
+     "Lavender Lust",
+     "Rosy Sand",
+     "04 Fiery Copper"
+    ]
+   },
+   {
+    "name": "The Slim Lipstick",
+    "type": "Lipstick",
+    "img": "p:ysl-beauty-the-slim-lipstick",
+    "desc": "A slim square lipstick for precise application and bold matte colour. The shape makes it easy to line and fill lips in one.",
+    "shades": [
+     "1977 Pink Voyage"
+    ]
+   },
+   {
+    "name": "The Inks Blur Lip Stain",
+    "type": "Lip Gloss / Tint",
+    "img": "p:ysl-beauty-the-inks-blur-lip-stain",
+    "desc": "A blurring lip stain with a soft matte finish that lasts for hours. It gives a diffused, just-bitten colour effect.",
+    "shades": [
+     "220 Strawberry Thrill"
+    ]
+   },
+   {
+    "name": "Loveshine Plumping Lip Oil Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:ysl-beauty-loveshine-plumping-lip-oil-gloss",
+    "desc": "A plumping lip oil gloss with hyaluronic acid for shine and hydration. It makes lips look fuller with sheer colour.",
+    "shades": [
+     "44 Nude Lavalliere",
+     "01 Thunder Stealer",
+     "02 Lucky Moonstone",
+     "03 Mellow Mallow",
+     "04 Honey Pure Love",
+     "05 California Sunshine"
+    ]
+   },
+   {
+    "name": "Loveshine Candy Glow Tinted Butter Balm",
+    "type": "Lip Balm",
+    "img": "p:ysl-beauty-loveshine-candy-glow-tinted-butter-balm",
+    "desc": "A tinted butter balm that hydrates lips with a sheer wash of colour. It feels like a balm with a glossy finish.",
+    "shades": [
+     "10B Lavender Blaze",
+     "8B That Pink",
+     "9B Cherry Bliss",
+     "1B Pink Sunrise",
+     "44B Nude Lavalliere",
+     "5B Nude Crush"
+    ]
+   },
+   {
+    "name": "Loveshine Lip Oil Stick",
+    "type": "Lipstick",
+    "img": "p:ysl-beauty-loveshine-lip-oil-stick",
+    "desc": "A lip oil in stick form for shine, hydration and sheer colour. It glides on like a balm with a glossy finish.",
+    "shades": [
+     "201 Rosewood Blush",
+     "44 Nude Lavalliere",
+     "150 Nude Lingerie",
+     "202 Peachy Glow",
+     "203 Blushed Mallow",
+     "204 Melted Honey"
+    ]
+   },
+   {
+    "name": "Loveshine Candy Glaze Lip Gloss Stick",
+    "type": "Lip Gloss / Tint",
+    "img": "p:ysl-beauty-loveshine-candy-glaze-lip-gloss-stick",
+    "desc": "A glossy lip stick with a candy-shine finish and hydrating feel. It gives juicy colour without stickiness.",
+    "shades": [
+     "02 healthy glow plumper",
+     "04 Nude Pleasure",
+     "05 Pink Satisfaction",
+     "06 Burgundy Temptation",
+     "14 Scenic Brown",
+     "15 Showcasing Nude"
+    ]
+   },
+   {
+    "name": "Rouge Pur Couture The Slim Velvet Radical",
+    "type": "Lipstick",
+    "img": "p:ysl-beauty-rouge-pur-couture-the-slim-velvet-radical",
+    "desc": "A slim velvet-matte lipstick with intense colour and a soft finish. The square bullet helps define lip edges precisely.",
+    "shades": [
+     "320 Scorching Brown"
+    ]
+   },
+   {
+    "name": "Rouge Pur Couture The Bold",
+    "type": "Lipstick",
+    "img": "p:ysl-beauty-rouge-pur-couture-the-bold",
+    "desc": "A bold, high-pigment lipstick with a satin shine finish. One swipe gives rich colour that stays comfortable.",
+    "shades": [
+     "1 Le Rouge"
+    ]
+   },
+   {
+    "name": "The Inks Vinyl Cream Lip Stain",
+    "type": "Lip Gloss / Tint",
+    "img": "p:ysl-beauty-the-inks-vinyl-cream-lip-stain",
+    "desc": "A high-shine vinyl lip stain with long-wearing colour. It combines gloss shine with the staying power of a stain.",
+    "shades": [
+     "445"
+    ]
+   },
+   {
+    "name": "Lines Liberated Waterproof Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:ysl-beauty-lines-liberated-waterproof-eyeliner",
+    "desc": "A waterproof eyeliner pencil for bold, precise lines that last. It glides on smoothly without tugging.",
+    "shades": [
+     "01 Unbridled Black",
+     "02",
+     "03",
+     "05"
+    ]
+   },
+   {
+    "name": "Crushliner Stylo Waterproof Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:ysl-beauty-crushliner-stylo-waterproof-eyeliner",
+    "desc": "A retractable waterproof eyeliner for the lash line and waterline. It resists smudging through the day.",
+    "shades": [
+     "01 Noir Intense"
+    ]
+   },
+   {
+    "name": "Mascara Volume Effet Faux Cils",
+    "type": "Mascara",
+    "img": "p:ysl-beauty-mascara-volume-effet-faux-cils",
+    "desc": "YSL's false-lash effect mascara for volume and curl. It builds dramatic lashes with a rich black finish.",
+    "shades": []
+   },
+   {
+    "name": "Pure Shots Night Reboot Serum",
+    "type": "Serum",
+    "img": "p:ysl-beauty-pure-shots-night-reboot-serum",
+    "desc": "A night serum with glycolic acid and moonlight cactus to renew skin while you sleep. It helps skin look smoother and more radiant by morning.",
+    "shades": []
+   },
+   {
+    "name": "Pure Shots Perfect Plumper Cream",
+    "type": "Moisturiser",
+    "img": "p:ysl-beauty-pure-shots-perfect-plumper-cream",
+    "desc": "A plumping face cream that hydrates and firms for bouncier-looking skin. It works well as a day or night moisturiser.",
+    "shades": []
+   },
+   {
+    "name": "Top Secrets Expert Makeup Remover Gentle Biphase",
+    "type": "Makeup Remover / Cleansing Oil",
+    "img": "p:ysl-beauty-top-secrets-expert-makeup-remover-gentle-biphase",
+    "desc": "A gentle two-phase makeup remover for eyes and lips. It dissolves waterproof makeup without rubbing.",
+    "shades": []
+   },
+   {
+    "name": "Kiss Shaper Lip Liner",
+    "type": "Lip Liner",
+    "img": "p:ysl-beauty-kiss-shaper-lip-liner",
+    "desc": "A long-lasting sculpting lip liner that defines lips and prevents feathering. It pairs with YSL lipsticks for a fuller look.",
+    "shades": [
+     "104 Burning Mauve",
+     "01 Undressed Pink",
+     "109 Sienna Rebel",
+     "106 Spicy Smoke",
+     "107 Cocoa Flirt",
+     "110 Espresso Dreams"
+    ]
+   },
+   {
+    "name": "Libre Eau de Parfum",
+    "type": "Fragrance",
+    "img": "p:ysl-beauty-libre-eau-de-parfum",
+    "desc": "YSL's famous perfume with lavender, orange blossom and vanilla. A bold floral scent in the bottle with the gold Cassandre logo.",
+    "shades": []
    }
   ]
  },
@@ -11493,6 +18061,7 @@ var BRANDS = [
   "knownFor": "Chinese brand popular for affordable foundation, loose powder and eyeshadow.",
   "mono": "Z",
   "color": "#c98a6b",
+  "depth": "expanded",
   "products": [
    {
     "name": "Liquid Foundation",
@@ -11515,6 +18084,285 @@ var BRANDS = [
      "Green",
      "Skin Tone"
     ]
+   },
+   {
+    "name": "Living Colorfully Slender Mascara",
+    "type": "Mascara",
+    "img": "p:zeesea-living-colorfully-slender-mascara",
+    "desc": "A slender mascara that lengthens and separates lashes for a clean, defined look.",
+    "shades": [
+     "Black"
+    ]
+   },
+   {
+    "name": "Moisture Cloud Lip Glaze",
+    "type": "Lip Gloss / Tint",
+    "img": "p:zeesea-moisture-cloud-lip-glaze",
+    "desc": "A cloud-soft moisturising lip glaze with a light, glossy colour.",
+    "shades": [
+     "02 The Waning Moon"
+    ]
+   },
+   {
+    "name": "Juice Lip Glaze",
+    "type": "Lip Gloss / Tint",
+    "img": "p:zeesea-juice-lip-glaze",
+    "desc": "A juicy lip glaze that makes lips look fresh, glossy and full of colour.",
+    "shades": [
+     "01 Tomato Ice"
+    ]
+   },
+   {
+    "name": "3D Smart Eyebrow Pencil",
+    "type": "Brow Pencil / Gel",
+    "img": "p:zeesea-3d-smart-eyebrow-pencil",
+    "desc": "A smart eyebrow pencil for drawing natural, three-dimensional brow hairs.",
+    "shades": [
+     "Smoke Black",
+     "Deep Brown"
+    ]
+   },
+   {
+    "name": "Glitter Galaxy Liquid Eyeshadow",
+    "type": "Eyeshadow",
+    "img": "p:zeesea-glitter-galaxy-liquid-eyeshadow",
+    "desc": "A glitter liquid eyeshadow that adds sparkling galaxy shine to the eyelids.",
+    "shades": [
+     "BR01 Autumn Wind",
+     "PK03 Twinkling Sakura",
+     "BR03 Goldfish"
+    ]
+   },
+   {
+    "name": "Watery Silky Lipstick",
+    "type": "Lipstick",
+    "img": "p:zeesea-watery-silky-lipstick",
+    "desc": "A watery silky lipstick with smooth colour and a light, moist finish.",
+    "shades": [
+     "Cinnamon",
+     "Red maple",
+     "Reddish orange",
+     "Drop in fall",
+     "Milky",
+     "Blood Red",
+     "Rotten Tomatoes",
+     "Dark Red",
+     "Wooden Rose",
+     "Tender Dahlia"
+    ]
+   },
+   {
+    "name": "Highlight Pressed Powder",
+    "type": "Highlighter",
+    "img": "p:zeesea-highlight-pressed-powder",
+    "desc": "A pressed highlighting powder for a soft, bright glow on the high points of the face.",
+    "shades": [
+     "S02",
+     "S01"
+    ]
+   },
+   {
+    "name": "Soft Velvet Pressed Powder",
+    "type": "Powder",
+    "img": "p:zeesea-soft-velvet-pressed-powder",
+    "desc": "A soft velvet pressed powder that sets makeup with a smooth matte finish.",
+    "shades": [
+     "Natural",
+     "Pearl White"
+    ]
+   },
+   {
+    "name": "Air Wings Light Loose Powder",
+    "type": "Powder",
+    "img": "p:zeesea-air-wings-light-loose-powder",
+    "desc": "A light, airy loose powder that controls shine and blurs pores.",
+    "shades": [
+     "Matte White",
+     "Matte Natural"
+    ]
+   },
+   {
+    "name": "Refreshing Silky Powder",
+    "type": "Powder",
+    "img": "p:zeesea-refreshing-silky-powder",
+    "desc": "A refreshing silky setting powder for a smooth, shine-free finish.",
+    "shades": [
+     "AH02",
+     "AH03",
+     "AH01",
+     "AM02",
+     "AM01"
+    ]
+   },
+   {
+    "name": "Colour Mascara",
+    "type": "Mascara",
+    "img": "p:zeesea-colour-mascara",
+    "desc": "A coloured mascara for playful lash colour with length and definition.",
+    "shades": [
+     "Classic Black",
+     "Fudge Brown",
+     "Marmalade"
+    ]
+   },
+   {
+    "name": "Camellia Soothing Cleansing Mousse",
+    "type": "Cleanser",
+    "img": "p:zeesea-camellia-soothing-cleansing-mousse",
+    "desc": "A camellia cleansing mousse that foams gently to wash away dirt and makeup.",
+    "shades": []
+   },
+   {
+    "name": "Slim Elf Liquid Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:zeesea-slim-elf-liquid-eyeliner",
+    "desc": "A slim liquid eyeliner with a fine tip for sharp, precise wings.",
+    "shades": [
+     "BROWN",
+     "BLACK"
+    ]
+   },
+   {
+    "name": "Alice Face Moisturizer Cream",
+    "type": "Moisturiser",
+    "img": "p:zeesea-alice-face-moisturizer-cream",
+    "desc": "An Alice in Wonderland themed moisturising face cream for soft, hydrated skin.",
+    "shades": []
+   },
+   {
+    "name": "Sculpting Highlighter Stick",
+    "type": "Highlighter",
+    "img": "p:zeesea-sculpting-highlighter-stick",
+    "desc": "A sculpting stick that highlights and shapes the face with a smooth glow.",
+    "shades": [
+     "Natural Skin Tone",
+     "Fair Skin Tone"
+    ]
+   },
+   {
+    "name": "Marvellous Fantasia Sheer Compact Powder",
+    "type": "Powder",
+    "img": "p:zeesea-marvellous-fantasia-sheer-compact-powder",
+    "desc": "A Nutcracker-themed sheer compact powder for a light, matte setting finish.",
+    "shades": [
+     "01 Matte Finish"
+    ]
+   },
+   {
+    "name": "Satin Moisturizing Air Cushion BB Cream",
+    "type": "BB / CC Cream",
+    "img": "p:zeesea-satin-moisturizing-air-cushion-bb-cream",
+    "desc": "A satin moisturising cushion BB cream for light coverage and a fresh base.",
+    "shades": [
+     "Natural"
+    ]
+   },
+   {
+    "name": "Light Matte Liquid Lip Stain",
+    "type": "Lip Gloss / Tint",
+    "img": "p:zeesea-light-matte-liquid-lip-stain",
+    "desc": "A light matte liquid lip stain that sets into soft, lasting colour.",
+    "shades": [
+     "515 Faking Perfection",
+     "506 Maple Leaves"
+    ]
+   },
+   {
+    "name": "Velvet Gauzier Lipstick",
+    "type": "Lipstick",
+    "img": "p:zeesea-velvet-gauzier-lipstick",
+    "desc": "A velvet lipstick with rich colour and a soft matte finish.",
+    "shades": [
+     "02",
+     "03",
+     "04"
+    ]
+   },
+   {
+    "name": "4-Colour Correcting Loose Powder",
+    "type": "Colour Corrector",
+    "img": "p:zeesea-4-colour-correcting-loose-powder",
+    "desc": "A four-colour loose powder that corrects dullness and brightens skin tone.",
+    "shades": [
+     "Light Color",
+     "Light Beige"
+    ]
+   },
+   {
+    "name": "Shell Loose Powder",
+    "type": "Powder",
+    "img": "p:zeesea-shell-loose-powder",
+    "desc": "A loose setting powder in a pretty shell compact for a soft, blurred finish.",
+    "shades": [
+     "J01",
+     "J02",
+     "J03",
+     "B01"
+    ]
+   },
+   {
+    "name": "Porcelain SPF Primer",
+    "type": "Primer",
+    "img": "p:zeesea-porcelain-spf-primer",
+    "desc": "A porcelain-finish primer with sun protection that brightens and preps skin for makeup.",
+    "shades": [
+     "Purple",
+     "GREEN",
+     "Skin"
+    ]
+   },
+   {
+    "name": "Silky Matte Sunscreen Powder",
+    "type": "Sunscreen / SPF",
+    "img": "p:zeesea-silky-matte-sunscreen-powder",
+    "desc": "A silky matte powder with sun protection that sets makeup and controls shine.",
+    "shades": [
+     "01 Natural",
+     "02 Light Beige",
+     "03 Nude"
+    ]
+   },
+   {
+    "name": "Lasting Makeup Setting Spray",
+    "type": "Setting Spray",
+    "img": "p:zeesea-lasting-makeup-setting-spray",
+    "desc": "A setting spray that locks makeup in place and keeps it looking fresh.",
+    "shades": [
+     "White"
+    ]
+   },
+   {
+    "name": "Nourishing Mist Blush Stick",
+    "type": "Blush",
+    "img": "p:zeesea-nourishing-mist-blush-stick",
+    "desc": "A nourishing blush stick that glides on a soft, natural flush.",
+    "shades": [
+     "01",
+     "02"
+    ]
+   },
+   {
+    "name": "Vitality VC Tone-Up Cream",
+    "type": "Primer",
+    "img": "p:zeesea-vitality-vc-tone-up-cream",
+    "desc": "A vitamin C tone-up cream that brightens skin for a fresh, even base.",
+    "shades": []
+   },
+   {
+    "name": "Soft Light Tri-Colour Concealer Palette",
+    "type": "Concealer",
+    "img": "p:zeesea-soft-light-tri-colour-concealer-palette",
+    "desc": "A three-colour concealer palette that covers dark circles, blemishes and dullness.",
+    "shades": [
+     "01"
+    ]
+   },
+   {
+    "name": "Essence Oil Moisturizing Makeup Primer",
+    "type": "Primer",
+    "img": "p:zeesea-essence-oil-moisturizing-makeup-primer",
+    "desc": "An essence-oil moisturising primer that preps dry skin for smooth foundation.",
+    "shades": []
    }
   ]
  }

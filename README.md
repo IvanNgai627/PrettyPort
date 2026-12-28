@@ -1,4 +1,4 @@
-# PrettyPort PP v1.6.1
+# PrettyPort PP v1.7
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -29,9 +29,11 @@ Colours · Profile
   Taiwan 3, Thailand 3, Germany 3, Australia 2, Canada 2), search +
   country filter chips, real logo + country flag on each tile, and a
   database-depth label per brand: "Full range" (Canmake 83 — complete
-  Hong Kong range; Majolica Majorca 27; Moonshot 12), "Expanded range"
-  (Japan + Korea batch 1, plus Rom&nd 37, Judydoll 26, Maybelline 26),
-  or "Popular products" for the rest. 981 products total. Brand → products → detail with the
+  Hong Kong range; Majolica Majorca 27; Moonshot 12; Louis Vuitton 12 —
+  complete La Beauté makeup line), "Expanded range" (Japan + Korea
+  batch 1, China + France/luxury batch 2, plus Rom&nd 37, Judydoll 36,
+  Maybelline 26), or "Popular products" for the rest. 1,583 products
+  total. Brand → products → detail with the
   cutout product photo on the left and description on the right, plus
   shade names where known.
 - **Colours** — colour board with numbers: foundation undertones
@@ -40,6 +42,28 @@ Colours · Profile
   code encoding the profile and cosmetic box (including catalogue photo
   references), camera scan (with paste-code fallback), friends, JSON
   export/import backup, and a "Check for updates" button.
+
+**v1.7** — all-product database, batch 2 (China + France/luxury):
+  +602 products (981 → 1,583), official sources first, every photo a
+  transparent cutout, contact-sheet checked. China: Florasis 32,
+  Perfect Diary 32, Colorkey 23, Into You 32, Girlcult 32, Joocyee 32,
+  Carslan 28, Zeesea 30, Pink Bear 23, Uhue 5 (brand ceased operations
+  in 2025, so only 3 verifiable additions — stays "Popular products"),
+  Marie Dalgar 28, Judydoll topped up to 36. France/luxury: Chanel 33,
+  Dior 33, YSL Beauty 32, Lancôme 33, Guerlain 29, Givenchy 30,
+  Clarins 30, Make Up For Ever 29, Louis Vuitton 12 ("Full range" —
+  complete current La Beauté makeup line, refills/cases/tools excluded),
+  Hermès Beauty 25, Gucci Beauty 26, Armani Beauty 27, Valentino
+  Beauty 22. All other batch-2 brands are "Expanded range"
+  (comprehensive makeup + hero skincare, not literally every
+  SKU/refill/limited edition). Where official stores were unreachable
+  or blocked (e.g. Chanel/Dior/Guerlain/Givenchy/Gucci/Make Up For Ever
+  image CDNs return 403; Perfect Diary/Girlcult/Colorkey/Zeesea/Pink
+  Bear/Marie Dalgar have no usable official English store), authorised
+  retailer pack shots were used and recorded per product in
+  catalogue-src/expand-v17-c1.json, expand-v17-c2.json,
+  expand-v17-f1.json, expand-v17-f2.json. Upload set: index.html,
+  catalogue.js, sw.js, README.md + 25 changed photos/*.js chunks.
 
 **v1.6** — all-product database, batch 1 (Japan + Korea), without
   exploding the download. (1) Architecture split: catalogue.js is now
