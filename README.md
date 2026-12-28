@@ -1,4 +1,4 @@
-# PrettyPort PP v1.5
+# PrettyPort PP v1.6
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -28,10 +28,10 @@ Colours · Profile
   South Korea 13, France 12, China 12, Italy 4, United Kingdom 4,
   Taiwan 3, Thailand 3, Germany 3, Australia 2, Canada 2), search +
   country filter chips, real logo + country flag on each tile, and a
-  database-depth label per brand: "Full range" (Canmake — its complete
-  Hong Kong range, 83 products from canmake.com.hk), "Expanded range"
-  (Rom&nd 25, Judydoll 26, Maybelline 26), or "Popular products" for
-  the rest. 378 products total. Brand → products → detail with the
+  database-depth label per brand: "Full range" (Canmake 83 — complete
+  Hong Kong range; Majolica Majorca 27; Moonshot 12), "Expanded range"
+  (Japan + Korea batch 1, plus Rom&nd 37, Judydoll 26, Maybelline 26),
+  or "Popular products" for the rest. 981 products total. Brand → products → detail with the
   cutout product photo on the left and description on the right, plus
   shade names where known.
 - **Colours** — colour board with numbers: foundation undertones
@@ -40,6 +40,30 @@ Colours · Profile
   code encoding the profile and cosmetic box (including catalogue photo
   references), camera scan (with paste-code fallback), friends, JSON
   export/import backup, and a "Check for updates" button.
+
+**v1.6** — all-product database, batch 1 (Japan + Korea), without
+  exploding the download. (1) Architecture split: catalogue.js is now
+  text + brand logos only (~0.60 MB, ~0.28 MB gzipped; initial download
+  with index.html ~0.32 MB gzipped). Product cutout photos live in
+  per-brand chunks photos/<brand-slug>.js (89 files), loaded lazily only
+  when that brand is viewed (shelf, brand page, picker) with a soft
+  silhouette placeholder patched in place, then runtime-cached by the
+  service worker for offline use. The database can grow to thousands of
+  products while first load stays small. (2) Batch 1 expansion: +603
+  products (378 → 981) from official sources first — Japan: Cezanne 32,
+  KATE 34, Excel 26, Heroine Make 17, Majolica Majorca 27 (full current
+  range), Shu Uemura 28, Shiseido 31, SUQQU 28, Addiction 28, Decorté
+  29, RMK 30, THREE 27, SK-II 20; Korea: Etude 33, Peripera 26, Clio
+  26, Innisfree 26, 3CE 31, Laneige 20, Hera 24, Espoir 25, Jung Saem
+  Mool 25, Banila Co 24, Moonshot 12 (full current range), Sulwhasoo
+  24, Rom&nd topped up to 37. Depth labels are honest: only Canmake,
+  Majolica Majorca and Moonshot are labelled "Full range"; the rest of
+  batch 1 is "Expanded range" (comprehensive makeup + hero skincare,
+  not literally every SKU/refill/limited edition). Every new photo is a
+  transparent cutout, contact-sheet checked. Per-product sources:
+  catalogue-src/expand-v16-j1.json, expand-v16-j2.json,
+  expand-v16-k1.json, expand-v16-k2.json. Upload set: index.html,
+  catalogue.js, sw.js, README.md + photos/*.js (89 chunk files).
 
 **v1.5** — products look like they are really on your shelf, and nobody
   has to search the web themselves. (1) Every catalogue product photo is

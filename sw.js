@@ -1,11 +1,11 @@
-/* PrettyPort PP v1.5 service worker.
-   Reliable updating: the app page (index.html) and catalogue.js are
-   network-first, so a new version shows up on the next open instead of
-   being stuck behind the cache; the cached copy is the offline fallback.
-   Icons/manifest stay cache-first. All brand logos and product photos are
-   base64 data URIs inside catalogue.js, so there are no separate image
-   files to cache. */
-var CACHE = "prettyport-v1.5.0";
+/* PrettyPort PP v1.6 service worker.
+   Architecture: catalogue.js is text + logos only (small, network-first so
+   new versions/products show up on next open). Product cutout photos live in
+   per-brand chunks photos/<brand-slug>.js, loaded lazily by the app only
+   when that brand is viewed, then runtime-cached here cache-first so visited
+   brands work offline. The whole database can grow to thousands of products
+   without the first download growing. */
+var CACHE = "prettyport-v1.6.0";
 var SHELL = [
   "./",
   "index.html",
@@ -39,12 +39,14 @@ function isAppFile(url) {
     url.pathname.endsWith("/index.html") ||
     url.pathname.endsWith("/catalogue.js");
 }
+function isPhotoChunk(url) {
+  return /\/photos\/[a-z0-9\-]+\.js$/.test(url.pathname);
+}
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
-  if (url.origin !== self.location.origin) return; /* CDN etc: browser default */
+  if (url.origin !== self.location.origin) return;
   if (e.request.mode === "navigate" || isAppFile(url)) {
-    /* Network-first: always try for the newest app, fall back to cache offline. */
     e.respondWith(
       fetch(e.request.url, { cache: "no-cache", credentials: "same-origin" }).then(function (res) {
         if (res.ok) {
@@ -61,7 +63,7 @@ self.addEventListener("fetch", function (e) {
     );
     return;
   }
-  /* Everything else (icons, manifest): cache-first, then network. */
+  /* Photo chunks + icons/manifest: cache-first runtime cache, then network. */
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;

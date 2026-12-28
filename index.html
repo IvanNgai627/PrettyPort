@@ -70,6 +70,8 @@ nav.tabs button.feedbtn{color:var(--ink)}
 .item img.ph{max-width:82px;height:98px;width:auto;object-fit:contain;background:none;border:0;
  filter:drop-shadow(0 7px 5px rgba(55,75,85,.38))}
 .item img.ph.userphoto{width:72px;height:92px;object-fit:cover;border-radius:10px;filter:drop-shadow(0 6px 5px rgba(55,75,85,.35))}
+img.phload{background:radial-gradient(ellipse 60% 88% at 50% 55%,rgba(170,190,198,.5),rgba(170,190,198,.14) 68%,transparent 72%);border-radius:14px}
+img[data-imgkey]{transition:opacity .25s}
 .item .nophoto{width:58px;height:88px;border:1.5px dashed #b9c8cd;border-radius:12px;background:rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;color:#8fa3aa;font-size:22px;font-weight:700}
 .glassplank{height:9px;border-radius:4px;margin:2px 0 0;
  background:linear-gradient(180deg,#ffffff,#cfe0e5 55%,#b9ced4);
@@ -220,8 +222,8 @@ footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 
 <script src="catalogue.js"></script>
 <script>
 "use strict";
-/* ============ PrettyPort PP v1.5 — data + pure helpers (testable in Node) ============ */
-var PP_VERSION = "PrettyPort PP v1.5";
+/* ============ PrettyPort PP v1.6 — data + pure helpers (testable in Node) ============ */
+var PP_VERSION = "PrettyPort PP v1.6";
 var DICT = [
 {n:"Moisturiser",c:"Skincare",step:3,what:"A cream or gel that adds water and seals it into the skin.",use:"Stops skin feeling dry, tight or flaky, and helps makeup sit smoothly instead of clinging to dry patches.",how:"After cleansing (and serum), smooth a pea-to-coin amount over the whole face, morning and night.",result:"Skin feels soft and comfortable; foundation goes on more evenly."},
 {n:"Serum",c:"Skincare",step:2,what:"A thin, concentrated liquid with active ingredients (for example vitamin C or hyaluronic acid). It is the one sometimes mis-heard as “syrup”.",use:"Targets one concern — dullness, dryness, dark spots — with a stronger dose than a cream.",how:"A few drops pressed into clean skin before moisturiser. A little goes a long way.",result:"Over weeks, skin can look brighter or more hydrated, depending on the type."},
@@ -248,7 +250,8 @@ var DICT = [
 {n:"Lip Liner",c:"Lips",step:16,what:"A pencil for drawing the outline of the lips.",use:"Stops lipstick bleeding into fine lines and can slightly reshape or overline the lips.",how:"Outline the lip edge first, then fill in with lipstick or gloss.",result:"A cleaner lip edge and lipstick that stays in place longer."},
 {n:"Makeup Remover / Cleansing Oil",c:"Remove",step:17,what:"An oil, balm or micellar water that dissolves makeup. Cleansing oil is massaged on dry skin, then rinsed.",use:"Removes foundation, waterproof mascara and sunscreen properly at night — water alone cannot.",how:"Massage over dry face, add water to emulsify (it turns milky), rinse, then wash with a normal cleanser.",result:"Clean skin with no makeup left in the pores; fewer breakouts."}
 ];
-/* BRANDS catalogue (89 brands, real products + photos) loads from catalogue.js */
+/* BRANDS catalogue (text + logos) loads from catalogue.js; product cutout
+   photos live in per-brand chunks photos/<brand-slug>.js, loaded lazily. */
 /* Shade sets by product type — typical shade naming, not a verified shade range */
 function skinShades(){return [
 {name:"Cold 1",hex:"#f6e3d3",under:"Cold (pink undertone)",suits:"Very fair skin with a pink undertone."},
@@ -345,7 +348,42 @@ function imgKey(v){if(!v||typeof v!=="string")return "";
 function imgSrc(v){if(!v||typeof v!=="string")return "";
   if(v.indexOf("data:")===0||/^https?:\/\//.test(v))return v;
   var k=imgKey(v);
-  return (k&&typeof PP_IMAGES!=="undefined"&&PP_IMAGES[k])||"";}
+  if(k&&typeof PP_IMAGES!=="undefined"&&PP_IMAGES[k])return PP_IMAGES[k];
+  if(k)ensurePhotoKey(k); /* lazy-load that brand's photo chunk */
+  return "";}
+/* ---- Lazy per-brand photo chunks (v1.6) ----
+   catalogue.js carries text + logos only. Each brand's cutout photos are in
+   photos/<brand-slug>.js and load on first need (shelf, brand page, picker),
+   then stay cached by the service worker. Placeholders are soft silhouettes
+   patched in place when the chunk arrives — no white box, no layout jump. */
+var PP_PIXEL="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+var PP_KEY_BRAND={};
+if(typeof BRANDS!=="undefined"){BRANDS.forEach(function(b){
+  if(b.logo)PP_KEY_BRAND[b.logo]=b.slug;
+  (b.products||[]).forEach(function(p){if(p.img)PP_KEY_BRAND[p.img]=b.slug;});});}
+var PP_CHUNK_STATE={}; /* slug -> "loading" | "done" | "failed" */
+function brandSlugForKey(k){return PP_KEY_BRAND[k]||"";}
+function ensureBrandPhotos(slug){
+  if(!slug||PP_CHUNK_STATE[slug]==="done"||PP_CHUNK_STATE[slug]==="loading")return false;
+  if(typeof document==="undefined")return false;
+  PP_CHUNK_STATE[slug]="loading";
+  var sc=document.createElement("script");
+  sc.src="photos/"+slug+".js";
+  sc.onload=function(){PP_CHUNK_STATE[slug]="done";patchLoadedImages();};
+  sc.onerror=function(){PP_CHUNK_STATE[slug]="failed";};
+  document.head.appendChild(sc);
+  return true;}
+function ensurePhotoKey(k){var slug=brandSlugForKey(k);return slug?ensureBrandPhotos(slug):false;}
+function patchLoadedImages(){
+  if(typeof document==="undefined"||typeof PP_IMAGES==="undefined")return 0;
+  var n=0,els=document.querySelectorAll("img[data-imgkey]");
+  for(var i=0;i<els.length;i++){var k=els[i].getAttribute("data-imgkey");
+    if(k&&PP_IMAGES[k]&&els[i].getAttribute("src")!==PP_IMAGES[k]){
+      els[i].src=PP_IMAGES[k];els[i].classList.remove("phload");n++;}}
+  return n;}
+function photoImgTag(key,cls,alt){
+  var src=imgSrc(key);
+  return '<img class="'+cls+(src?"":" phload")+'" data-imgkey="'+esc(key)+'" src="'+esc(src||PP_PIXEL)+'" alt="'+esc(alt||"")+'" loading="lazy">';}
 
 /* Photo backfill (v1.3): items saved by v1.0/v1.1 (including the seed Examples)
    have no img key, so their shelf tiles showed "Add a photo" placeholders.
@@ -632,7 +670,7 @@ globalThis.PP={PP_VERSION:PP_VERSION,DICT:DICT,BRANDS:BRANDS,normalizeState:norm
  brandCountries:brandCountries,filterBrands:filterBrands,brandDepth:brandDepth,brandTypes:brandTypes,productsFor:productsFor,imgKey:imgKey,imgSrc:imgSrc,matchPhotoKey:matchPhotoKey,backfillItemPhoto:backfillItemPhoto,
  OFFICIAL_SITES:OFFICIAL_SITES,officialSiteFor:officialSiteFor,photoSearchUrls:photoSearchUrls,suggestProducts:suggestProducts,
  validPhotoUrl:validPhotoUrl,obfSearchUrl:obfSearchUrl,parseObfResults:parseObfResults,applyFoundPhoto:applyFoundPhoto,
- itemPhotoSrc:itemPhotoSrc,makeDraft:makeDraft,parseDraft:parseDraft,PP_IMAGES:(typeof PP_IMAGES!=="undefined"?PP_IMAGES:{})};
+ itemPhotoSrc:itemPhotoSrc,makeDraft:makeDraft,parseDraft:parseDraft,ensureBrandPhotos:ensureBrandPhotos,ensurePhotoKey:ensurePhotoKey,brandSlugForKey:brandSlugForKey,patchLoadedImages:patchLoadedImages,photoImgTag:photoImgTag,PP_KEY_BRAND:PP_KEY_BRAND,PP_CHUNK_STATE:PP_CHUNK_STATE,PP_IMAGES:(typeof PP_IMAGES!=="undefined"?PP_IMAGES:{})};
 /* ============ app (browser only) ============ */
 if(typeof document!=="undefined"&&document.getElementById("view")){
 var LSKEY="prettyport-v1";
@@ -682,6 +720,8 @@ var TYPE_COLORS={"Foundation":"#d9a06b","Lipstick":"#b02a30","Lip Gloss / Tint":
 function itemPhotoHTML(i){
   var src=itemPhotoSrc(i);
   if(src)return '<img class="ph'+(i.photo?" userphoto":"")+'" src="'+esc(src)+'" alt="" loading="lazy">';
+  var k=imgKey(i.img);
+  if(k)return photoImgTag(k,"ph","");
   return '<span class="nophoto" aria-hidden="true">?</span>';}
 /* Shelf tiles show ONLY the product standing on the shelf, like real life.
    Name/brand/shade appear when the user taps the product (itemDetail). */
@@ -751,7 +791,7 @@ function refreshFinder(){
     var html="";
     if(exact&&finderMode==="add"&&!pendingItemPhoto&&pendingItemImg!==exact){
       var ex=currentSuggestions.filter(function(x){return x.img===exact;})[0];
-      if(ex)html+='<div class="matchprev"><img src="'+esc(imgSrc(ex.img))+'" alt="">'+
+      if(ex)html+='<div class="matchprev">'+photoImgTag(ex.img,"","")+
         '<div><b>This looks like your product</b><div class="smallprint">'+esc(ex.brand+" — "+ex.name)+
         '. Tap it below and this exact photo will stand on your shelf.</div></div></div>';
     }
@@ -759,7 +799,7 @@ function refreshFinder(){
       currentSuggestions.map(function(x,i){
         var on=(finderMode==="add"&&pendingItemImg===x.img&&!pendingItemPhoto);
         return '<button class="cand'+(on?" on":"")+'" onclick="PPapp.pickSuggestion('+i+')">'+
-        '<img src="'+esc(imgSrc(x.img))+'" alt="" loading="lazy"><span><span class="ct">'+esc(x.brand+" — "+x.name)+'</span>'+
+        photoImgTag(x.img,"","")+'<span><span class="ct">'+esc(x.brand+" — "+x.name)+'</span>'+
         '<div class="cs">'+esc(x.type)+(on?" · photo chosen ✓":"")+'</div></span></button>';}).join("");
     else if(bn.name.length>=3)html+='<p class="smallprint">No database match for that name yet — it will stand on the shelf without a photo, or add your own photo below.</p>';
     box.innerHTML=html;
@@ -770,7 +810,7 @@ function pickSuggestion(i){var x=currentSuggestions[i];if(!x)return;
   setPicker("itBrand",x.brand);setPicker("itType",x.type);
   document.getElementById("itName").value=x.name;
   pendingItemImg=x.img;pendingItemPhoto="";
-  var prev=document.getElementById("itPrev");prev.src=imgSrc(x.img);prev.style.display="block";
+  var prev=document.getElementById("itPrev");prev.setAttribute("data-imgkey",imgKey(x.img));prev.src=imgSrc(x.img)||PP_PIXEL;prev.classList.toggle("phload",!imgSrc(x.img));prev.style.display="block";
   refreshFinder();toast("Exact photo chosen — it will stand on your shelf.");}
 
 
@@ -840,7 +880,7 @@ function renderPickProducts(){
   var box=document.getElementById("pickProdList");if(!box)return;
   box.innerHTML=list.length?'<div class="prodgrid">'+list.map(function(pr){
     return '<button class="pickprod" onclick="PPapp.pickProduct(\''+esc(pr.name).replace(/'/g,"\\'")+'\')" aria-label="'+esc(pick.brand.name+" "+pr.name)+'">'+
-    '<img src="'+esc(imgSrc(pr.img))+'" alt="" loading="lazy">'+
+    photoImgTag(pr.img,"","")+
     '<span class="pn">'+esc(pr.name)+'</span><span class="pt2">'+esc(pr.type)+'</span></button>';}).join("")+'</div>'
     :'<div class="empty">No product matches that name in this type.</div>';}
 function pickProduct(name){var b=pick.brand;if(!b)return;
@@ -855,7 +895,7 @@ function pickShadeStep(){var b=pick.brand,pr=pick.product;if(!b||!pr)return pick
   var shades=(pr.shades&&pr.shades.length)?pr.shades:[];
   openSheet('<button class="backbtn" onclick="PPapp.pickProductStep()">‹ Products</button>'+
   '<div class="proddetail"><div class="prodphoto"><div class="panel">'+
-  '<img class="real" src="'+esc(imgSrc(pr.img))+'" alt="Photo of '+esc(b.name+" "+pr.name)+'">'+
+  photoImgTag(pr.img,"real","Photo of "+b.name+" "+pr.name)+
   '<div class="cap">This exact product will stand on your shelf.</div></div></div>'+
   '<div class="proddesc"><h3>'+esc(pr.name)+'</h3><div class="sub">'+esc(b.name)+' · '+esc(pr.type)+'</div>'+
   (pr.desc?'<p class="ln">'+esc(pr.desc)+'</p>':"")+'</div></div>'+pickStepsHTML(4)+
@@ -1002,7 +1042,7 @@ function renderBrandProducts(){var b=brandByName(ui.brand);
   '<div class="depthlabel">'+esc(brandDepth(b).label)+' in our database</div></div></div>'+
   '<h3>Products</h3>'+b.products.map(function(pr){
     return '<button class="prodrow" onclick="PPapp.openProduct(\''+esc(pr.name).replace(/'/g,"\\'")+'\')">'+
-    '<img class="thumb" src="'+esc(imgSrc(pr.img))+'" alt="Photo of '+esc(b.name+" "+pr.name)+'" loading="lazy">'+
+    photoImgTag(pr.img,"thumb","Photo of "+b.name+" "+pr.name)+
     '<span><span class="pt">'+esc(pr.name)+'</span><div class="ps">'+esc(pr.type)+
     (pr.shades&&pr.shades.length?' · '+pr.shades.length+' popular shades':"")+'</div></span>'+
     '<span class="chev">›</span></button>';}).join("");}
@@ -1018,7 +1058,7 @@ function renderProduct(){var b=brandByName(ui.brand),pr=currentProduct();
   if(!ui.shade||shadeNames.indexOf(ui.shade)<0)ui.shade=shadeNames[0];
   view.innerHTML='<button class="backbtn" onclick="PPapp.openBrand(\''+esc(b.name).replace(/'/g,"\\'")+'\')">‹ '+esc(b.name)+'</button>'+
   '<div class="proddetail"><div class="prodphoto"><div class="panel">'+
-  '<img class="real" src="'+esc(imgSrc(pr.img))+'" loading="lazy" decoding="async" alt="Photo of '+esc(b.name+" "+pr.name)+' — the exact packaging">'+
+  photoImgTag(pr.img,"real","Photo of "+b.name+" "+pr.name+" — the exact packaging")+
   '<div class="cap">Real product photo — this is exactly how it looks in store.</div></div></div>'+
   '<div class="proddesc"><h3>'+esc(pr.name)+'</h3>'+
   '<div class="sub">'+esc(b.name)+' · '+esc(pr.type)+' · '+b.flag+' '+esc(b.country)+'</div>'+
@@ -1180,7 +1220,7 @@ function renderProfile(){var p=state.profile;
   '<textarea class="code" id="myCode" readonly></textarea>'+
   '<button class="btn ghost block" onclick="PPapp.copyCode()">Copy my code</button>'+
   '<h3>My cosmetic box ('+myItems.length+')</h3>'+
-  (myItems.length?myItems.map(function(i){return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(i)?'<img class="thumb" src="'+esc(itemPhotoSrc(i))+'" alt="" loading="lazy">':'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+' · '+esc(shelfGroupFor(i.type))+' shelf'+'</div></span></div>';}).join("")
+  (myItems.length?myItems.map(function(i){return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(i)||imgKey(i.img)?(i.photo?'<img class="thumb" src="'+esc(i.photo)+'" alt="" loading="lazy">':photoImgTag(i.img,"thumb","")):'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+' · '+esc(shelfGroupFor(i.type))+' shelf'+'</div></span></div>';}).join("")
     :'<div class="empty">Your box is empty. Add items on the Box page and they will appear in your QR code.</div>')+
   scanSectionHTML()+friendsHTML()+backupHTML()+updateHTML()+versionFooter();
   drawQR();}
@@ -1246,7 +1286,7 @@ function showScanned(data){ui.scanned=data;var box=document.getElementById("scan
   (data.bio?'<p class="smallprint">'+esc(data.bio)+'</p>':"")+
   '<h3 style="margin-top:12px">Their cosmetic box ('+data.items.length+')</h3>'+
   (data.items.length?data.items.map(function(i){
-     return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(i)?'<img class="thumb" src="'+esc(itemPhotoSrc(i))+'" alt="" loading="lazy">':'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+'</div></span></div>';}).join("")
+     return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(i)||imgKey(i.img)?(i.photo?'<img class="thumb" src="'+esc(i.photo)+'" alt="" loading="lazy">':photoImgTag(i.img,"thumb","")):'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+'</div></span></div>';}).join("")
     :'<div class="empty">Their box is empty.</div>')+
   '<div style="margin-top:14px"><button class="btn pink block" onclick="PPapp.saveFriend()">Save as friend</button></div></div>';
   box.scrollIntoView({behavior:"smooth"});}
