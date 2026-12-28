@@ -1,4 +1,4 @@
-# PrettyPort PP v1.3
+# PrettyPort PP v1.4
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -13,7 +13,14 @@ Colours · Profile
   shelf with its real product photo (exact packaging, never cropped or
   stretched). Add from the catalogue to carry the exact photo over, or add
   manually with your own photo; no photo shows a clean brand-logo
-  placeholder, never a cartoon.
+  placeholder, never a cartoon. Typing a brand + product name in the
+  add-item form offers live catalogue matches with their exact photo;
+  for products not in the catalogue, "Find photo" searches the Open
+  Beauty Facts product database live, links to the brand's official
+  site first (then web photo search) in a new tab without losing the
+  half-filled form (saved as a draft), and accepts a pasted photo link
+  from the official site. Existing placeholder items get the same
+  "Find photo" flow from their detail page.
 - **Dictionary** — 24 makeup types in plain words: what it is, what it's for,
   how to use it, and the result. Search + category filter.
 - **Feed** — Instagram-like posts of everyday makeup looks. Default optional
@@ -24,13 +31,26 @@ Colours · Profile
   Brand → real named products → product detail with the real product photo
   on the left (exact packaging and printed text) and description on the
   right, plus popular shade names. Original 18 brands carry 5 products each;
-  newer brands carry 2 each — 232 products total.
+  newer brands carry 2 each (Canmake carries 7) — 234 products total.
 - **Colours** — colour board with numbers: foundation undertones
   (Cold/Warm/Neutral/Olive × depth 1–6), lip, blush and eyeshadow colours.
 - **Profile** — local profile (only name required), QR code + copyable text
   code encoding the profile and cosmetic box (including catalogue photo
   references), camera scan (with paste-code fallback), friends, JSON
   export/import backup, and a "Check for updates" button.
+
+**v1.4** — type it and the exact photo stands on your shelf, even with
+  no photo to upload: live catalogue suggestions while typing, a live
+  Open Beauty Facts photo search (CORS-open API; best for Western
+  drugstore brands, thin for Asian brands), official-site-first search
+  links for 65 of the 89 brands (e.g. canmake.com.hk) that open in a new
+  tab while your half-filled form is kept as a draft, paste-a-photo-link
+  with preview, and "Find photo" on existing items. Canmake Nose Shadow
+  Maker and Shading Powder added with official pack shots (234 products).
+  Honest limit: a static page cannot read brands' official sites
+  directly (browser CORS), so fully automatic official-site photo
+  fetching needs the phase-two backend; v1.4 gets as close as a static
+  app can.
 
 **v1.3** — items saved by older versions (including the seed Examples) that
   had no photo reference now get their exact catalogue product photo back
@@ -68,7 +88,7 @@ summary by brand:
 - **Barry M** (United Kingdom) — 2 products; sources: www.t1limos.com/; www.desertcart.com.kw/products/227144462-barry-m-cosmetics-satin-slick-lip-paint-red-my-lips
 - **Benefit** (United States) — 2 products; sources: pagesix.com/2020/09/04/ulta-21-days-of-beauty-sale-2020-shop-celebrity-makeup-and-skincare/; www.bridestoday.in/beauty-grooming/story/a-step-by-step-guide-to-acing-a-no-makeup-beauty-look-576364-2021-09-27
 - **Bourjois** (France) — 2 products; sources: beautybelleeg.com/brands/bourjois/; www.elcorteingles.es/perfumeria/A53112827-colorete-little-round-pot-bourjois/
-- **Canmake** (Japan) — 5 products; sources: https://wafuu.com/en-gb/products/cammake-glow-fleur-cheeks-01-peach-fleur-6-3g; https://tao.hooos.com/goods_530803666215.html; https://u.yami.com/41997475; https://fineboys-online.jp/fashion/detail.php?id=5770; https://reviews.femaledaily.com/products/lips/lip-treatment/canmake/stay-on-balm-rouge-59?tab=reviews
+- **Canmake** (Japan) — 7 products; sources: https://wafuu.com/en-gb/products/cammake-glow-fleur-cheeks-01-peach-fleur-6-3g; https://tao.hooos.com/goods_530803666215.html; https://u.yami.com/41997475; https://fineboys-online.jp/fashion/detail.php?id=5770; https://reviews.femaledaily.com/products/lips/lip-treatment/canmake/stay-on-balm-rouge-59?tab=reviews; https://canmakeusa.com/products/canmake-nose-shadow-maker (official Canmake USA store; also on official canmake.com.hk, HK$68); https://canmakeusa.com/products/canmake-shading-powder (official Canmake USA store; also on official canmake.com.hk, HK$88)
 - **Carslan** (China) — 2 products; sources: img14.360buyimg.com Carslan mascara image; carslan.com/products/carslan-velvet-essence-lipstick
 - **Cathy Doll** (Thailand) — 2 products; sources: kitbuy.vn/cathy-doll; www.konvy.com/cathy-doll/cathy-doll-speed-white-cc-cream-spf50-pa%2B%2B%2B-20ml-1-light-beige-97854.html
 - **Catrice** (Germany) — 2 products; sources: www.notino.fr/catrice/hd-liquid-coverage-fond-de-teint/; tovaropediya.ru/product
@@ -165,8 +185,8 @@ summary by brand:
 
 - `index.html` — the app (inline CSS/JS; QR libraries from CDN with
   text-code fallbacks)
-- `catalogue.js` — the 89-brand / 232-product catalogue with all 89 brand
-  logos and 232 product photos packed in as base64 data URIs (generated
+- `catalogue.js` — the 89-brand / 234-product catalogue with all 89 brand
+  logos and 234 product photos packed in as base64 data URIs (generated
   from the workspace source images and `catalogue-src/*.json` manifests,
   kept for provenance; not uploaded)
 - `manifest.webmanifest`, `sw.js` — installable PWA; app shell +

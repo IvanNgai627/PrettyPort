@@ -174,6 +174,19 @@ video.scan{width:100%;border-radius:16px;background:#000;display:none}
 .kv{font-size:14.5px;line-height:1.65}
 .kv b{display:inline-block;min-width:96px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;z-index:60;display:none;max-width:92vw;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.suggest{margin:8px 0}
+.suggest .sglabel{font-size:12.5px;color:var(--muted);font-weight:700;margin:6px 0}
+.cand{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin:7px 0;min-height:64px}
+.cand img{width:46px;height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:9px;flex:none}
+.cand .ct{font-weight:650;font-size:14.5px;line-height:1.3}
+.cand .cs{color:var(--muted);font-size:12.5px;line-height:1.35}
+.cand.on{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.findbox{border:1px solid #f6cfdd;background:var(--pinksoft);border-radius:16px;padding:14px;margin:14px 0}
+.findbox h4{margin:0 0 6px;font-size:15px}
+.findbox .btn{margin:5px 6px 5px 0;text-decoration:none}
+a.btn{text-decoration:none}
+.matchprev{display:flex;gap:12px;align-items:center;border:1px solid #bfe3c8;background:#f2fbf4;border-radius:14px;padding:10px 12px;margin:8px 0}
+.matchprev img{width:52px;height:64px;object-fit:contain;background:#fff;border-radius:9px;border:1px solid var(--line)}
 footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 8px}
 </style>
 </head>
@@ -189,8 +202,8 @@ footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 
 <script src="catalogue.js"></script>
 <script>
 "use strict";
-/* ============ PrettyPort PP v1.3 — data + pure helpers (testable in Node) ============ */
-var PP_VERSION = "PrettyPort PP v1.3";
+/* ============ PrettyPort PP v1.4 — data + pure helpers (testable in Node) ============ */
+var PP_VERSION = "PrettyPort PP v1.4";
 var DICT = [
 {n:"Moisturiser",c:"Skincare",step:3,what:"A cream or gel that adds water and seals it into the skin.",use:"Stops skin feeling dry, tight or flaky, and helps makeup sit smoothly instead of clinging to dry patches.",how:"After cleansing (and serum), smooth a pea-to-coin amount over the whole face, morning and night.",result:"Skin feels soft and comfortable; foundation goes on more evenly."},
 {n:"Serum",c:"Skincare",step:2,what:"A thin, concentrated liquid with active ingredients (for example vitamin C or hyaluronic acid). It is the one sometimes mis-heard as “syrup”.",use:"Targets one concern — dullness, dryness, dark spots — with a stronger dose than a cream.",how:"A few drops pressed into clean skin before moisturiser. A little goes a long way.",result:"Over weeks, skin can look brighter or more hydrated, depending on the type."},
@@ -363,6 +376,123 @@ function backfillItemPhoto(i){
   i.img=imgKey(i.img);
   if(!i.img)i.img=matchPhotoKey(i.brand,i.name);
   return i;}
+
+/* ---- Find the exact photo (v1.4): type it -> photo on the shelf ----
+   A static page cannot scrape brands' official sites (browser CORS blocks
+   reading other sites), so PrettyPort combines: (1) live catalogue
+   suggestions with exact photos, (2) a live search of the Open Beauty
+   Facts product database (its API sends Access-Control-Allow-Origin: *,
+   verified 2026-12-28; coverage is best for Western drugstore brands and
+   thin for Asian brands), (3) official-site-first web search links that
+   open in a new tab, and (4) paste-a-photo-link from the official site.
+   True automatic official-site search needs the phase-two backend. */
+var OFFICIAL_SITES={
+"addiction":"addiction-beauty.com","armani-beauty":"armanibeauty.com","artdeco":"artdeco.com",
+"australis":"australiscosmetics.com.au","banila-co":"banilaco.com","barry-m":"barrym.com",
+"benefit":"benefitcosmetics.com","bourjois":"bourjois.fr","canmake":"canmake.com.hk",
+"carslan":"carslan.com","catrice":"catricecosmetics.com","cezanne":"cezanne.co.jp",
+"chanel":"chanel.com","charlotte-tilbury":"charlottetilbury.com","clarins":"clarins.com",
+"clinique":"clinique.com","clio":"clubclio.co.kr","decorte":"decorte-cosmetics.com",
+"dior":"dior.com","elf":"elfcosmetics.com","espoir":"espoir.com","essence":"essence.eu",
+"estee-lauder":"esteelauder.com","etude":"etude.com","fenty-beauty":"fentybeauty.com",
+"florasis":"florasis.com","givenchy":"givenchybeauty.com","glossier":"glossier.com",
+"gucci-beauty":"gucci.com","guerlain":"guerlain.com","hermes-beauty":"hermes.com",
+"innisfree":"innisfree.com","kate":"kate-global.net","kiko-milano":"kikocosmetics.com",
+"loreal-paris":"lorealparis.com","lancome":"lancome.com","laneige":"laneige.com",
+"lise-watier":"lisewatier.com","louis-vuitton":"louisvuitton.com","mac":"maccosmetics.com",
+"make-up-for-ever":"makeupforever.com","maybelline":"maybelline.com","milk-makeup":"milkmakeup.com",
+"nars":"narscosmetics.com","natio":"natio.com.au","nyx":"nyxcosmetics.com",
+"pat-mcgrath-labs":"patmcgrath.com","rare-beauty":"rarebeauty.com","revlon":"revlon.com",
+"revolution":"revolutionbeauty.com","rhode":"rhodeskin.com","rimmel":"rimmellondon.com",
+"rmk":"rmkrmk.com","romand":"romand.co.kr","shiseido":"shiseido.com","shu-uemura":"shuuemura.com",
+"sk-ii":"sk-ii.com","sulwhasoo":"sulwhasoo.com","suqqu":"suqqu.com","tarte":"tartecosmetics.com",
+"three":"threecosmetics.com","too-faced":"toofaced.com","urban-decay":"urbandecay.com",
+"valentino-beauty":"valentino-beauty.com","ysl-beauty":"yslbeauty.com"};
+function brandSlugFor(brand){
+  if(typeof BRANDS==="undefined"||!brand)return "";
+  var bk=brandKey(brand);
+  for(var i=0;i<BRANDS.length;i++){if(brandKey(BRANDS[i].name)===bk)return BRANDS[i].slug;}
+  return "";}
+function officialSiteFor(brand){var slug=brandSlugFor(brand);
+  return (slug&&OFFICIAL_SITES[slug])||"";}
+function photoSearchUrls(brand,name){
+  brand=String(brand||"").trim();name=String(name||"").trim();
+  var q=[brand,name].filter(Boolean).join(" ");
+  var domain=officialSiteFor(brand);
+  var official=domain
+    ? "https://www.google.com/search?q="+encodeURIComponent("site:"+domain+" "+(name||brand))
+    : "https://www.google.com/search?q="+encodeURIComponent(q+" official site");
+  return {domain:domain,official:official,
+    images:"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q+" product photo"),
+    web:"https://www.google.com/search?q="+encodeURIComponent(q)};}
+function suggestProducts(brand,name,limit){
+  if(typeof BRANDS==="undefined")return [];
+  limit=limit||6;
+  var bk=brandKey(brand||""),words=normWords(name||"");
+  var brandWords=normWords(brand||"");
+  if(!words.length&&brandWords.length<2)return [];
+  var out=[];
+  BRANDS.forEach(function(b){
+    var sameBrand=bk&&brandKey(b.name)===bk;
+    var brandHit=brandWords.length&&normWords(b.name).join(" ").indexOf(brandWords.join(" "))>=0;
+    b.products.forEach(function(pr){
+      var pw=normWords(pr.name),score=0;
+      if(words.length){
+        var joined=words.join(" "),pj=pw.join(" ");
+        if(pj===joined)score=100;
+        else if(pj.indexOf(joined)>=0)score=85;
+        else{
+          var common=words.filter(function(w){return pw.some(function(x){return x.indexOf(w)===0||w.indexOf(x)===0;});}).length;
+          if(common)score=40+50*(common/Math.max(words.length,pw.length));
+        }
+      }
+      if(sameBrand)score+=30; else if(brandHit)score+=15;
+      else if(bk&&words.length&&score<85)score=0; /* typed a known brand: stay in it unless exact-ish */
+      if(score>=45)out.push({brand:b.name,name:pr.name,type:pr.type,img:pr.img,shades:pr.shades||[],score:score});
+    });
+  });
+  out.sort(function(a,b){return b.score-a.score||a.brand.localeCompare(b.brand)||a.name.localeCompare(b.name);});
+  return out.slice(0,limit);}
+function validPhotoUrl(v){
+  v=String(v||"").trim();
+  if(!v||v.length>2000||/\s/.test(v))return "";
+  if(!/^https?:\/\/[^\s]+\.[^\s]+$/.test(v))return "";
+  try{var u=new URL(v);if(u.protocol!=="http:"&&u.protocol!=="https:")return "";}
+  catch(e){return "";}
+  return v;}
+function obfSearchUrl(brand,name){
+  var q=[String(brand||"").trim(),String(name||"").trim()].filter(Boolean).join(" ");
+  return "https://world.openbeautyfacts.org/cgi/search.pl?search_terms="+
+    encodeURIComponent(q)+"&search_simple=1&action=process&json=1&page_size=12"+
+    "&fields=product_name,brands,image_front_url,image_url,code";}
+function parseObfResults(data){
+  var seen={},out=[];
+  ((data&&data.products)||[]).forEach(function(p){
+    var img=validPhotoUrl(p.image_front_url||p.image_url||"");
+    var nm=String(p.product_name||"").trim();
+    if(!img||!nm||seen[img])return;seen[img]=1;
+    out.push({brand:String(p.brands||"").split(",")[0].trim(),name:nm,photoUrl:img,code:String(p.code||"")});
+  });
+  return out.slice(0,8);}
+function applyFoundPhoto(item,found){
+  if(!item||!found)return item;
+  if(found.img){item.img=imgKey(found.img);item.photo="";}
+  else if(found.photoUrl&&validPhotoUrl(found.photoUrl)){item.photo=validPhotoUrl(found.photoUrl);item.img="";}
+  else if(found.photo){item.photo=found.photo;item.img="";}
+  if(found.brand)item.brand=found.brand;
+  if(found.name)item.name=found.name;
+  if(found.type)item.type=found.type;
+  return item;}
+function itemPhotoSrc(i){if(!i)return "";return i.photo||imgSrc(i.img);}
+function makeDraft(d){d=d||{};
+  var photoUrl=(d.photo&&/^https?:\/\//.test(d.photo))?d.photo:"";
+  return {brand:String(d.brand||""),type:String(d.type||""),name:String(d.name||""),
+    shade:String(d.shade||""),note:String(d.note||""),img:imgKey(d.img||""),photo:photoUrl};}
+function parseDraft(text){
+  try{var d=JSON.parse(text);if(!d||typeof d!=="object")return null;
+    var out=makeDraft(d);
+    if(!out.brand&&!out.type&&!out.name&&!out.shade&&!out.note&&!out.img&&!out.photo)return null;
+    return out;}catch(e){return null;}}
 function seedState(){return {profile:null,customBrands:[],customTypes:[],friends:[],
  items:[
   {id:uid(),owner:"main",brand:"Rom&nd",type:"Lip Gloss / Tint",name:"Juicy Lasting Tint",shade:"06 Fig Fig",note:"Example — an everyday lip colour.",photo:"",img:"p:romand-juicy-lasting-tint",example:true},
@@ -434,7 +564,9 @@ function b64urlDecode(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%
 function encodeProfileCode(state){var p=state.profile||{};
   var payload={app:"PrettyPort",v:1,name:p.name||"",username:p.username||"",bio:p.bio||"",
     items:(state.items||[]).filter(function(i){return !i.example;}).map(function(i){
-      return {o:"main",b:i.brand,t:i.type,n:i.name,s:i.shade,g:imgKey(i.img)||(i.photo?"":matchPhotoKey(i.brand,i.name))};})};
+      var url=(i.photo&&/^https?:\/\//.test(i.photo)&&i.photo.length<=280)?i.photo:"";
+      return {o:"main",b:i.brand,t:i.type,n:i.name,s:i.shade,
+        g:imgKey(i.img)||(i.photo?"":matchPhotoKey(i.brand,i.name)),u:url||undefined};})};
   return "PP1:"+b64urlEncode(JSON.stringify(payload));}
 function decodeProfileCode(code){code=String(code||"").trim();
   var json;
@@ -444,7 +576,7 @@ function decodeProfileCode(code){code=String(code||"").trim();
   var p=JSON.parse(json);
   if(!p||p.app!=="PrettyPort")throw new Error("That code is not a PrettyPort profile code.");
   return {name:p.name||"",username:p.username||"",bio:p.bio||"",
-    items:(p.items||[]).map(function(i){return backfillItemPhoto({owner:"main",brand:i.b||"",type:i.t||"",name:i.n||"",shade:i.s||"",img:imgKey(i.g)});})};}
+    items:(p.items||[]).map(function(i){return backfillItemPhoto({owner:"main",brand:i.b||"",type:i.t||"",name:i.n||"",shade:i.s||"",img:imgKey(i.g),photo:validPhotoUrl(i.u||"")});})};}
 function serializeBackup(state){return JSON.stringify({app:"PrettyPort",kind:"backup",v:1,state:state},null,2);}
 function parseBackup(text){var data=JSON.parse(text);
   if(!data||data.app!=="PrettyPort"||!data.state)throw new Error("That file is not a PrettyPort backup.");
@@ -464,7 +596,10 @@ globalThis.PP={PP_VERSION:PP_VERSION,DICT:DICT,BRANDS:BRANDS,normalizeState:norm
  allTypeNames:allTypeNames,filterDict:filterDict,filledRows:filledRows,buildShareText:buildShareText,
  encodeProfileCode:encodeProfileCode,decodeProfileCode:decodeProfileCode,serializeBackup:serializeBackup,
  parseBackup:parseBackup,shadesFor:shadesFor,productCount:productCount,colourCount:colourCount,esc:esc,
- brandCountries:brandCountries,filterBrands:filterBrands,imgKey:imgKey,imgSrc:imgSrc,matchPhotoKey:matchPhotoKey,backfillItemPhoto:backfillItemPhoto,PP_IMAGES:(typeof PP_IMAGES!=="undefined"?PP_IMAGES:{})};
+ brandCountries:brandCountries,filterBrands:filterBrands,imgKey:imgKey,imgSrc:imgSrc,matchPhotoKey:matchPhotoKey,backfillItemPhoto:backfillItemPhoto,
+ OFFICIAL_SITES:OFFICIAL_SITES,officialSiteFor:officialSiteFor,photoSearchUrls:photoSearchUrls,suggestProducts:suggestProducts,
+ validPhotoUrl:validPhotoUrl,obfSearchUrl:obfSearchUrl,parseObfResults:parseObfResults,applyFoundPhoto:applyFoundPhoto,
+ itemPhotoSrc:itemPhotoSrc,makeDraft:makeDraft,parseDraft:parseDraft,PP_IMAGES:(typeof PP_IMAGES!=="undefined"?PP_IMAGES:{})};
 /* ============ app (browser only) ============ */
 if(typeof document!=="undefined"&&document.getElementById("view")){
 var LSKEY="prettyport-v1";
@@ -512,7 +647,7 @@ var TYPE_COLORS={"Foundation":"#d9a06b","Lipstick":"#b02a30","Lip Gloss / Tint":
  "Eyeliner":"#222","Mascara":"#333","Eyeshadow":"#b08a68","Moisturiser":"#7fb3d5","Serum":"#a8c8a2",
  "Sunscreen / SPF":"#f2c94c","Concealer":"#eac9a4","Powder":"#e8dccb"};
 function itemPhotoHTML(i){
-  var src=i.photo||imgSrc(i.img);
+  var src=itemPhotoSrc(i);
   if(src)return '<img class="ph" src="'+esc(src)+'" alt="Photo of '+esc((i.brand?i.brand+" ":"")+(i.name||i.type))+'" loading="lazy">';
   var b=brandByName(i.brand);
   return '<span class="nophoto">'+(b?'<img src="'+esc(imgSrc(b.logo))+'" alt="" loading="lazy">':"")+
@@ -541,6 +676,7 @@ function renderBox(){
   SHELF_GROUPS.map(shelfHTML).join("")+
   '<div class="drawers"><button class="drawer" onclick="PPapp.addItemForm()"><span class="knob"></span>Drawer · Add</button>'+
   '<button class="drawer" onclick="PPapp.addItemForm()"><span class="knob"></span>Drawer · Add</button></div></div>'+
+  (loadDraft()?'<div class="card"><b>Unfinished item</b><p class="smallprint">You started adding an item and left to look for its photo. Nothing you typed was lost.</p><button class="btn pink block" onclick="PPapp.addItemForm()">Continue adding it</button></div>':"")+
   '<button class="btn pink block" onclick="PPapp.addItemForm()">+ Add to box</button>'+
   '<p class="smallprint" style="margin-top:12px">Tap any product on a shelf to see its details or delete it. Your box is saved on this phone.</p>';}
 var pendingItemPhoto="";var pendingItemImg="";
@@ -553,38 +689,199 @@ function pickerOther(id){var s=document.getElementById(id),o=document.getElement
   o.style.display=s.value==="__other"?"block":"none";if(s.value==="__other")o.focus();}
 function pickerValue(id){var s=document.getElementById(id);
   return s.value==="__other"?document.getElementById(id+"Other").value.trim():s.value;}
-function addItemForm(){pendingItemPhoto="";pendingItemImg="";
-  openSheet('<h3>Add to box</h3><p class="smallprint">Fill in what you know — only the product name or type is needed. It will stand on the right shelf by type. Adding a photo last will not erase anything you typed.</p>'+
+var DRAFTKEY="prettyport-item-draft-v1";
+function loadDraft(){try{return parseDraft(localStorage.getItem(DRAFTKEY)||"");}catch(e){return null;}}
+function saveDraft(){try{var d=makeDraft({brand:pickerValue("itBrand"),type:pickerValue("itType"),
+  name:document.getElementById("itName").value,shade:document.getElementById("itShade").value,
+  note:document.getElementById("itNote").value,img:pendingItemImg,photo:pendingItemPhoto});
+  if(d.brand||d.type||d.name||d.shade||d.note||d.img||d.photo)localStorage.setItem(DRAFTKEY,JSON.stringify(d));
+  else localStorage.removeItem(DRAFTKEY);}catch(e){}}
+function clearDraft(){try{localStorage.removeItem(DRAFTKEY);}catch(e){}}
+function setPicker(id,value){var sel=document.getElementById(id),other=document.getElementById(id+"Other");
+  if(!sel)return;
+  var has=false;for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===value)has=true;
+  if(value&&has){sel.value=value;other.style.display="none";}
+  else if(value){sel.value="__other";other.value=value;other.style.display="block";}
+  else{sel.value="";other.style.display="none";}}
+var finderMode="add",finderItemId="",currentSuggestions=[],currentObf=[];
+function finderHTML(){
+  return '<div class="findbox"><h4>No photo? Find the exact product photo</h4>'+
+  '<p class="smallprint" style="margin:0 0 8px">Type the brand and product name above — matches from the PrettyPort catalogue appear with their real photo. '+
+  'Not in the catalogue? Search the product database, or look on the brand’s official site first, then paste the photo link here. '+
+  'Search opens in a new tab and everything you typed is saved as a draft, so you will not lose it.</p>'+
+  '<div id="findLinks"></div>'+
+  '<button class="btn ghost small" onclick="PPapp.obfSearch()">Search product database for photos</button>'+
+  '<div id="obfResults"></div>'+
+  '<label class="f" for="photoUrl">Paste photo link <span class="opt">(from the official site: long-press the photo, copy image link, paste here)</span></label>'+
+  '<input type="text" id="photoUrl" inputmode="url" placeholder="https://…/product-photo.jpg" autocomplete="off">'+
+  '<div id="photoUrlMsg" class="smallprint" style="margin-top:6px"></div>'+
+  '<img class="photoprev" id="photoUrlPrev" alt="Preview of the photo from your pasted link">'+
+  '<div style="margin-top:8px"><button class="btn small" id="photoUrlUse" style="display:none" onclick="PPapp.usePhotoUrl()">Use this photo</button></div></div>';}
+function finderBrandName(){
+  if(finderMode==="item")return {brand:document.getElementById("fpBrand").value.trim(),
+    name:document.getElementById("fpName").value.trim()};
+  return {brand:pickerValue("itBrand"),name:document.getElementById("itName").value.trim()};}
+function refreshFinder(){
+  var bn=finderBrandName(),urls=photoSearchUrls(bn.brand,bn.name);
+  var links=document.getElementById("findLinks");
+  if(links)links.innerHTML=
+    '<a class="btn ghost small" target="_blank" rel="noopener" href="'+esc(urls.official)+'">'+
+    (urls.domain?"Search official site ("+esc(urls.domain)+")":"Find official site")+'</a>'+
+    '<a class="btn ghost small" target="_blank" rel="noopener" href="'+esc(urls.images)+'">Search the web for photos</a>';
+  var box=document.getElementById("suggestBox");
+  if(box){
+    currentSuggestions=suggestProducts(bn.brand,bn.name,6);
+    var exact=matchPhotoKey(bn.brand,bn.name);
+    var html="";
+    if(exact&&finderMode==="add"&&!pendingItemPhoto&&pendingItemImg!==exact){
+      var ex=currentSuggestions.filter(function(x){return x.img===exact;})[0];
+      if(ex)html+='<div class="matchprev"><img src="'+esc(imgSrc(ex.img))+'" alt="">'+
+        '<div><b>This looks like your product</b><div class="smallprint">'+esc(ex.brand+" — "+ex.name)+
+        '. Tap it below and this exact photo will stand on your shelf.</div></div></div>';
+    }
+    if(currentSuggestions.length)html+='<div class="sglabel">Catalogue matches — tap one to use its exact photo:</div>'+
+      currentSuggestions.map(function(x,i){
+        var on=(finderMode==="add"&&pendingItemImg===x.img&&!pendingItemPhoto);
+        return '<button class="cand'+(on?" on":"")+'" onclick="PPapp.pickSuggestion('+i+')">'+
+        '<img src="'+esc(imgSrc(x.img))+'" alt="" loading="lazy"><span><span class="ct">'+esc(x.brand+" — "+x.name)+'</span>'+
+        '<div class="cs">'+esc(x.type)+(on?" · photo chosen ✓":"")+'</div></span></button>';}).join("");
+    else if(bn.name.length>=3)html+='<p class="smallprint">No catalogue match yet — try the product database or official site search below.</p>';
+    box.innerHTML=html;
+  }
+  if(finderMode==="add")saveDraft();}
+function pickSuggestion(i){var x=currentSuggestions[i];if(!x)return;
+  if(finderMode==="item"){applyToItem({brand:x.brand,name:x.name,type:x.type,img:x.img});return;}
+  setPicker("itBrand",x.brand);setPicker("itType",x.type);
+  document.getElementById("itName").value=x.name;
+  pendingItemImg=x.img;pendingItemPhoto="";
+  var prev=document.getElementById("itPrev");prev.src=imgSrc(x.img);prev.style.display="block";
+  refreshFinder();toast("Exact photo chosen — it will stand on your shelf.");}
+function obfSearch(){
+  var bn=finderBrandName(),box=document.getElementById("obfResults");
+  if(!bn.brand&&!bn.name){box.innerHTML='<p class="smallprint">Type a brand or product name first.</p>';return;}
+  box.innerHTML='<p class="smallprint">Searching the Open Beauty Facts product database…</p>';
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},12000):null;
+  fetch(obfSearchUrl(bn.brand,bn.name),ctrl?{signal:ctrl.signal}:undefined)
+   .then(function(r){if(!r.ok)throw new Error("bad status");return r.json();})
+   .then(function(data){if(timer)clearTimeout(timer);
+     currentObf=parseObfResults(data);
+     if(!currentObf.length){box.innerHTML='<p class="smallprint">No photo found in the product database for that name '+
+       '(it is strongest for Western drugstore brands). Try the official site search above, then paste the photo link.</p>';return;}
+     box.innerHTML='<div class="sglabel">Product database photos — check it is exactly yours, then tap:</div>'+
+       currentObf.map(function(x,i){
+         return '<button class="cand" onclick="PPapp.pickObf('+i+')">'+
+         '<img src="'+esc(x.photoUrl)+'" alt="" loading="lazy" onerror="this.closest(\'.cand\').style.display=\'none\'">'+
+         '<span><span class="ct">'+esc(x.name)+'</span><div class="cs">'+esc(x.brand||"Open Beauty Facts")+'</div></span></button>';}).join("")+
+       '<p class="smallprint">Photos from Open Beauty Facts (community database) — only use one that matches your exact packaging.</p>';})
+   .catch(function(){if(timer)clearTimeout(timer);
+     box.innerHTML='<p class="smallprint">The product database could not be reached (no internet, or it is busy). '+
+     'The official site and web photo searches above still work, and you can paste a photo link.</p>';});}
+function pickObf(i){var x=currentObf[i];if(!x)return;
+  if(finderMode==="item"){applyToItem({photoUrl:x.photoUrl});return;}
+  pendingItemPhoto=x.photoUrl;pendingItemImg="";
+  var prev=document.getElementById("itPrev");prev.src=x.photoUrl;prev.style.display="block";
+  refreshFinder();toast("Photo chosen — it will stand on your shelf.");}
+function bindPhotoUrl(){
+  var input=document.getElementById("photoUrl");if(!input)return;
+  input.addEventListener("input",function(){
+    var v=input.value.trim(),msg=document.getElementById("photoUrlMsg"),
+        prev=document.getElementById("photoUrlPrev"),use=document.getElementById("photoUrlUse");
+    use.style.display="none";prev.style.display="none";
+    if(!v){msg.textContent="";return;}
+    var url=validPhotoUrl(v);
+    if(!url){msg.textContent="That does not look like a photo link. Copy the image link itself (it usually ends in .jpg or .png), not the page address.";return;}
+    msg.textContent="Loading preview…";
+    prev.onload=function(){msg.textContent="That photo loaded. If it is exactly your product, tap “Use this photo”.";
+      prev.style.display="block";use.style.display="inline-flex";};
+    prev.onerror=function(){msg.textContent="That link would not load as a photo — the site may block it. Try another photo, or upload a photo instead.";
+      prev.style.display="none";use.style.display="none";};
+    prev.src=url;});}
+function usePhotoUrl(){
+  var url=validPhotoUrl(document.getElementById("photoUrl").value);
+  if(!url){toast("Paste a working photo link first.");return;}
+  if(finderMode==="item"){applyToItem({photoUrl:url});return;}
+  pendingItemPhoto=url;pendingItemImg="";
+  var prev=document.getElementById("itPrev");prev.src=url;prev.style.display="block";
+  refreshFinder();toast("Photo chosen — it will stand on your shelf.");}
+function applyToItem(found){
+  var i=state.items.filter(function(x){return x.id===finderItemId;})[0];if(!i)return;
+  applyFoundPhoto(i,found);save();closeSheet();render();
+  toast("Photo added — "+(i.name||i.type)+" now stands on your shelf with its real photo.");}
+function findPhotoForm(id){var i=state.items.filter(function(x){return x.id===id;})[0];if(!i)return;
+  finderMode="item";finderItemId=id;currentSuggestions=[];currentObf=[];
+  openSheet('<h3>Find photo</h3><p class="smallprint">Find the exact photo for this item so it stands on your shelf properly. '+
+  'Catalogue matches first, then the product database, then the brand’s official site.</p>'+
+  '<label class="f" for="fpBrand">Brand</label><input type="text" id="fpBrand" value="'+esc(i.brand||"")+'">'+
+  '<label class="f" for="fpName">Product name</label><input type="text" id="fpName" value="'+esc(i.name||"")+'">'+
+  '<div class="suggest" id="suggestBox"></div>'+finderHTML()+
+  '<label class="f">Or upload your own photo</label>'+
+  '<label class="filebtn" for="fpPhoto">Choose photo</label><input class="hidden" type="file" id="fpPhoto" accept="image/*">');
+  ["fpBrand","fpName"].forEach(function(id2){
+    document.getElementById(id2).addEventListener("input",refreshFinder);});
+  bindPhotoUrl();
+  document.getElementById("fpPhoto").addEventListener("change",function(e){
+    fileToPhoto(e.target.files[0],700,function(d){applyToItem({photo:d});});});
+  refreshFinder();}
+function addItemForm(){finderMode="add";finderItemId="";currentSuggestions=[];currentObf=[];
+  var draft=loadDraft();
+  pendingItemPhoto="";pendingItemImg="";
+  openSheet('<h3>Add to box</h3><p class="smallprint">Type the brand and product name — if it is in the catalogue, its exact real photo is offered straight away, no photo-taking needed. '+
+  'Only the product name or type is needed. Adding a photo last will not erase anything you typed, and leaving to search for a photo keeps a draft.</p>'+
+  (draft?'<p class="smallprint"><b>Draft restored</b> — this is the item you started earlier. <button class="removerow" onclick="PPapp.startFresh()">Start fresh instead</button></p>':"")+
   pickerHTML("itBrand","Brand",allBrandNames(state),true)+
   pickerHTML("itType","Type of makeup",allTypeNames(state),true)+
-  '<label class="f" for="itName">Product name</label><input type="text" id="itName" placeholder="e.g. Juicy Lasting Tint">'+
+  '<label class="f" for="itName">Product name</label><input type="text" id="itName" placeholder="e.g. Nose Shadow Maker" autocomplete="off">'+
+  '<div class="suggest" id="suggestBox"></div>'+
   '<label class="f" for="itShade">Shade / colour <span class="opt">(optional)</span></label><input type="text" id="itShade" placeholder="e.g. Warm 2, or 06 Fig Fig">'+
   '<label class="f" for="itNote">Note <span class="opt">(optional)</span></label><input type="text" id="itNote" placeholder="e.g. bought in Seoul, nearly finished">'+
   '<label class="f">Photo <span class="opt">(optional)</span></label>'+
   '<label class="filebtn" for="itPhoto">Choose photo</label><input class="hidden" type="file" id="itPhoto" accept="image/*">'+
-  '<img class="photoprev" id="itPrev" alt="Preview of the product photo you chose">'+
+  '<img class="photoprev" id="itPrev" alt="Preview of the product photo for your shelf">'+
+  finderHTML()+
   '<div style="margin-top:20px"><button class="btn pink block" onclick="PPapp.saveItem()">Save to box</button></div>');
+  if(draft){setPicker("itBrand",draft.brand);setPicker("itType",draft.type);
+    document.getElementById("itName").value=draft.name;
+    document.getElementById("itShade").value=draft.shade;
+    document.getElementById("itNote").value=draft.note;
+    pendingItemImg=draft.img;pendingItemPhoto=draft.photo;
+    var src=draft.photo||imgSrc(draft.img);
+    if(src){var p0=document.getElementById("itPrev");p0.src=src;p0.style.display="block";}}
+  ["itBrand","itType"].forEach(function(id){
+    document.getElementById(id).addEventListener("change",refreshFinder);
+    document.getElementById(id+"Other").addEventListener("input",refreshFinder);});
+  ["itName","itShade","itNote"].forEach(function(id){
+    document.getElementById(id).addEventListener("input",refreshFinder);});
+  bindPhotoUrl();
   document.getElementById("itPhoto").addEventListener("change",function(e){
-    fileToPhoto(e.target.files[0],700,function(d){pendingItemPhoto=d;
-      var p=document.getElementById("itPrev");p.src=d;p.style.display="block";});});}
+    fileToPhoto(e.target.files[0],700,function(d){pendingItemPhoto=d;pendingItemImg="";
+      var p=document.getElementById("itPrev");p.src=d;p.style.display="block";saveDraft();});});
+  refreshFinder();}
+function startFresh(){clearDraft();pendingItemPhoto="";pendingItemImg="";addItemForm();}
 function saveItem(){var name=document.getElementById("itName").value.trim();
   var type=pickerValue("itType"),brand=pickerValue("itBrand");
   if(!name&&!type){toast("Give it a product name or a type first.");return;}
   registerBrand(state,brand);registerType(state,type);
+  var img=pendingItemPhoto?"":(pendingItemImg||matchPhotoKey(brand,name));
   state.items.push({id:uid(),owner:"main",brand:brand,type:type,name:name,
     shade:document.getElementById("itShade").value.trim(),
-    note:document.getElementById("itNote").value.trim(),photo:pendingItemPhoto,img:pendingItemPhoto?"":pendingItemImg,example:false});
-  save();closeSheet();render();toast("Saved — it is standing on the "+shelfGroupFor(type)+" shelf.");}
+    note:document.getElementById("itNote").value.trim(),photo:pendingItemPhoto,img:img,example:false});
+  clearDraft();save();closeSheet();render();
+  toast(img||pendingItemPhoto
+    ? "Saved — it is standing on the "+shelfGroupFor(type)+" shelf with its real photo."
+    : "Saved on the "+shelfGroupFor(type)+" shelf. Tap it any time and choose Find photo.");}
 function itemDetail(id){var i=state.items.filter(function(x){return x.id===id;})[0];if(!i)return;
   openSheet('<h3>'+esc(i.name||i.type)+'</h3>'+(i.example?'<span class="pill">Example</span> <span class="smallprint">Sample item, not yours.</span>':"")+
-  ((i.photo||imgSrc(i.img))?'<img src="'+esc(i.photo||imgSrc(i.img))+'" alt="Photo of '+esc((i.brand?i.brand+" ":"")+(i.name||i.type))+'" style="width:100%;max-height:320px;object-fit:contain;background:#fff;border-radius:14px;margin:12px 0">':'<p class="smallprint" style="margin:12px 0">No photo yet for this item.</p>')+
+  (itemPhotoSrc(i)?'<img src="'+esc(itemPhotoSrc(i))+'" alt="Photo of '+esc((i.brand?i.brand+" ":"")+(i.name||i.type))+'" style="width:100%;max-height:320px;object-fit:contain;background:#fff;border-radius:14px;margin:12px 0">':'<p class="smallprint" style="margin:12px 0">No photo yet for this item.</p>')+
   '<div class="kv" style="margin-top:10px">'+
   (i.brand?'<div><b>Brand</b>'+esc(i.brand)+'</div>':"")+
   (i.type?'<div><b>Type</b>'+esc(i.type)+'</div>':"")+
   (i.shade?'<div><b>Shade</b>'+esc(i.shade)+'</div>':"")+
   '<div><b>Shelf</b>'+esc(shelfGroupFor(i.type))+'</div>'+
   (i.note?'<div><b>Note</b>'+esc(i.note)+'</div>':"")+'</div>'+
-  '<div style="margin-top:18px"><button class="btn danger block" onclick="PPapp.deleteItem(\''+i.id+'\')">Delete this item</button></div>');}
+  '<div style="margin-top:18px"><button class="btn pink block" onclick="PPapp.findPhotoForm(\''+i.id+'\')">'+
+  (itemPhotoSrc(i)?"Find a better photo":"Find photo")+'</button></div>'+
+  '<div style="margin-top:10px"><button class="btn danger block" onclick="PPapp.deleteItem(\''+i.id+'\')">Delete this item</button></div>');}
 function deleteItem(id){state.items=state.items.filter(function(i){return i.id!==id;});
   save();closeSheet();render();toast("Item deleted.");}
 function clearEx(){clearExamples(state);save();render();toast("Examples cleared. The box is yours now.");}
@@ -683,13 +980,13 @@ function renderProduct(){var b=brandByName(ui.brand),pr=currentProduct();
   '<button class="btn ghost block" onclick="PPapp.addThisToBox()">Add this to your cosmetic box</button>';}
 function pickShade(n){ui.shade=n;render();}
 function addThisToBox(){var b=ui.brand,pr=currentProduct(),shade=ui.shade;
-  go("box");addItemForm();
+  clearDraft();go("box");addItemForm();
   pendingItemImg=pr?pr.img:"";
   if(pr){var prev=document.getElementById("itPrev");prev.src=imgSrc(pr.img);prev.style.display="block";}
   var bs=document.getElementById("itBrand");if(bs)bs.value=b;
   var ts=document.getElementById("itType");if(ts&&pr)ts.value=pr.type;
   document.getElementById("itName").value=pr?pr.name:"";
-  document.getElementById("itShade").value=shade||"";}
+  document.getElementById("itShade").value=shade||"";refreshFinder();}
 /* ---------- Colours ---------- */
 function renderColours(){
   view.innerHTML='<h2>Colour board</h2><p class="lead">Every colour with its number, so “Warm 2” or “L04” stops being a mystery. Tap any swatch for detail.</p>'+
@@ -826,13 +1123,13 @@ function renderProfile(){var p=state.profile;
   (p.username?'<div class="sub">@'+esc(p.username.replace(/^@/,""))+'</div>':"")+'</div></div>'+
   (p.bio?'<p style="line-height:1.55;margin:12px 0 0">'+esc(p.bio)+'</p>':"")+
   '<div style="margin-top:14px"><button class="btn ghost small" onclick="PPapp.editProfile()">Edit profile</button></div></div>'+
-  '<h3>My QR code</h3><p class="smallprint">Let a friend scan this with PrettyPort (Profile page → Scan) and they will see your name and the '+myItems.length+' item(s) in your cosmetic box. Your own uploaded photos are not included in the QR code, to keep it scannable — catalogue products carry a tiny photo reference, so the exact product photo still shows on their phone.</p>'+
+  '<h3>My QR code</h3><p class="smallprint">Let a friend scan this with PrettyPort (Profile page → Scan) and they will see your name and the '+myItems.length+' item(s) in your cosmetic box. Your own uploaded photos are not included in the QR code, to keep it scannable — catalogue products carry a tiny photo reference, and linked photos found online are included when the link is short, so the exact product photo still shows on their phone.</p>'+
   '<div class="card qrbox"><div id="qrTarget" aria-label="QR code for your PrettyPort profile"></div><div id="qrMsg" class="smallprint"></div></div>'+
   '<label class="f" for="myCode">Or share this text code instead</label>'+
   '<textarea class="code" id="myCode" readonly></textarea>'+
   '<button class="btn ghost block" onclick="PPapp.copyCode()">Copy my code</button>'+
   '<h3>My cosmetic box ('+myItems.length+')</h3>'+
-  (myItems.length?myItems.map(function(i){return '<div class="prodrow" style="cursor:default">'+((i.photo||imgSrc(i.img))?'<img class="thumb" src="'+esc(i.photo||imgSrc(i.img))+'" alt="" loading="lazy">':'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+' · '+esc(shelfGroupFor(i.type))+' shelf'+'</div></span></div>';}).join("")
+  (myItems.length?myItems.map(function(i){return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(i)?'<img class="thumb" src="'+esc(itemPhotoSrc(i))+'" alt="" loading="lazy">':'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+' · '+esc(shelfGroupFor(i.type))+' shelf'+'</div></span></div>';}).join("")
     :'<div class="empty">Your box is empty. Add items on the Box page and they will appear in your QR code.</div>')+
   scanSectionHTML()+friendsHTML()+backupHTML()+updateHTML()+versionFooter();
   drawQR();}
@@ -898,7 +1195,7 @@ function showScanned(data){ui.scanned=data;var box=document.getElementById("scan
   (data.bio?'<p class="smallprint">'+esc(data.bio)+'</p>':"")+
   '<h3 style="margin-top:12px">Their cosmetic box ('+data.items.length+')</h3>'+
   (data.items.length?data.items.map(function(i){
-     return '<div class="prodrow" style="cursor:default">'+(imgSrc(i.img)?'<img class="thumb" src="'+esc(imgSrc(i.img))+'" alt="" loading="lazy">':'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+'</div></span></div>';}).join("")
+     return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(i)?'<img class="thumb" src="'+esc(itemPhotoSrc(i))+'" alt="" loading="lazy">':'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+'</div></span></div>';}).join("")
     :'<div class="empty">Their box is empty.</div>')+
   '<div style="margin-top:14px"><button class="btn pink block" onclick="PPapp.saveFriend()">Save as friend</button></div></div>';
   box.scrollIntoView({behavior:"smooth"});}
@@ -920,7 +1217,7 @@ function viewFriend(i){var f=state.friends[i];if(!f)return;
   openSheet('<h3>'+esc(f.name)+'</h3>'+(f.username?'<div class="sub">@'+esc(f.username.replace(/^@/,""))+'</div>':"")+
   (f.bio?'<p style="line-height:1.55">'+esc(f.bio)+'</p>':"")+
   '<h3>Their cosmetic box ('+f.items.length+')</h3>'+
-  (f.items.length?f.items.map(function(it){return '<div class="prodrow" style="cursor:default">'+(imgSrc(it.img)?'<img class="thumb" src="'+esc(imgSrc(it.img))+'" alt="" loading="lazy">':'<span class="dot" style="background:'+(TYPE_COLORS[it.type]||"#c9a0b4")+'">'+esc((it.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(it.name||it.type)+'</span><div class="ps">'+esc([it.brand,it.type,it.shade].filter(Boolean).join(" · "))+'</div></span></div>';}).join("")
+  (f.items.length?f.items.map(function(it){return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(it)?'<img class="thumb" src="'+esc(itemPhotoSrc(it))+'" alt="" loading="lazy">':'<span class="dot" style="background:'+(TYPE_COLORS[it.type]||"#c9a0b4")+'">'+esc((it.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(it.name||it.type)+'</span><div class="ps">'+esc([it.brand,it.type,it.shade].filter(Boolean).join(" · "))+'</div></span></div>';}).join("")
    :'<div class="empty">Their box is empty.</div>'));}
 function deleteFriend(i){state.friends.splice(i,1);save();render();toast("Friend removed.");}
 function backupHTML(){return '<h3>Backup</h3><p class="smallprint">Export saves your profile, box, posts and friends as one file. Import brings it back on a new phone or after reinstalling.</p>'+
@@ -977,7 +1274,9 @@ window.PPapp={go:go,closeSheet:closeSheet,addItemForm:addItemForm,saveItem:saveI
  colourDetail:colourDetail,composeForm:composeForm,addOthersRow:addOthersRow,savePost:savePost,
  deletePost:deletePost,sharePost:sharePost,copyShare:copyShare,createProfile:createProfile,
  editProfile:editProfile,saveProfile:saveProfile,copyCode:copyCode,startScan:startScan,pasteScan:pasteScan,
- saveFriend:saveFriend,viewFriend:viewFriend,deleteFriend:deleteFriend,exportBackup:exportBackup,importClick:importClick,checkUpdates:checkUpdates};
+ saveFriend:saveFriend,viewFriend:viewFriend,deleteFriend:deleteFriend,exportBackup:exportBackup,importClick:importClick,checkUpdates:checkUpdates,
+ pickSuggestion:pickSuggestion,obfSearch:obfSearch,pickObf:pickObf,usePhotoUrl:usePhotoUrl,
+ findPhotoForm:findPhotoForm,startFresh:startFresh};
 renderTabs();render();
 if("serviceWorker" in navigator){
   var hadController=!!navigator.serviceWorker.controller;
