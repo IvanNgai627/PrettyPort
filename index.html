@@ -50,22 +50,36 @@ nav.tabs button.on{color:var(--ink)}
 nav.tabs button.feedbtn .disc{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:-18px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 nav.tabs button.feedbtn.on .disc{background:var(--pink)}
 nav.tabs button.feedbtn{color:var(--ink)}
-/* cosmetic boxes */
-.boxes{display:flex;gap:12px;align-items:stretch;margin:14px 0}
-.cosbox{border:2px solid var(--ink);border-radius:18px;padding:12px 10px 10px;background:linear-gradient(#fff,#fff8fa);min-width:0}
-.cosbox.gf{flex:2.25}
-.cosbox.bf{flex:1;background:linear-gradient(#fff,#f4f8ff)}
-.cosbox h3{margin:2px 2px 2px;font-size:15px}
-.cosbox.bf h3{font-size:13.5px}
-.count{color:var(--muted);font-size:12px;margin:0 2px 8px}
-.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.cosbox.bf .shelf{grid-template-columns:1fr}
-.item{border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px 4px 7px;text-align:center;min-height:86px;display:flex;flex-direction:column;align-items:center;gap:3px;width:100%}
-.item img{width:44px;height:44px;object-fit:cover;border-radius:9px}
-.item .bottle{width:30px;height:44px;border-radius:6px 6px 8px 8px;display:flex;align-items:flex-end;justify-content:center;color:#fff;font-size:10px;font-weight:800;padding-bottom:4px}
-.item .nm{font-size:11px;font-weight:600;line-height:1.25;word-break:break-word}
-.item .br{font-size:10px;color:var(--muted);line-height:1.2}
-.plank{height:6px;background:#f0d9c8;border-radius:3px;margin:8px 0 2px}
+/* vanity organiser (the Box) */
+.vanity{border:2px solid #d7e2e6;border-radius:22px;margin:14px 0;padding:14px 12px 12px;
+ background:linear-gradient(180deg,#fdfefe 0%,#f2f7f8 55%,#eaf1f3 100%);
+ box-shadow:inset 0 1px 0 #fff,inset 0 -14px 24px rgba(140,170,180,.16),0 6px 18px rgba(0,0,0,.06)}
+.vanityhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 4px 4px}
+.vanityhead h3{margin:0;font-size:16.5px}
+.vanityhead .count{color:var(--muted);font-size:12.5px;margin:0;text-align:right}
+.mirrorbar{height:10px;border-radius:999px;margin:8px 26px 12px;
+ background:linear-gradient(90deg,#e8f1f4,#fdfefe 45%,#dfe9ec);border:1px solid #d7e2e6}
+.shelfrow{margin:0 0 6px}
+.shelflabel{display:flex;justify-content:space-between;align-items:baseline;margin:10px 4px 2px}
+.shelflabel b{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#7d8b90}
+.shelflabel span{font-size:11.5px;color:var(--muted)}
+.shelfgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-items:end;min-height:118px;padding:6px 2px 0}
+.item{background:none;border:0;padding:4px 2px 2px;text-align:center;width:100%;min-height:112px;
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;border-radius:12px}
+.item:active{background:rgba(255,255,255,.75)}
+.item img.ph{width:56px;height:72px;object-fit:cover;border-radius:9px;border:1px solid rgba(0,0,0,.08)}
+.item svg{height:74px;width:auto;max-width:62px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.16))}
+.item .nm{font-size:11px;font-weight:650;line-height:1.25;word-break:break-word}
+.item .br{font-size:10px;color:var(--muted);line-height:1.25;word-break:break-word}
+.glassplank{height:9px;border-radius:4px;margin:2px 0 0;
+ background:linear-gradient(180deg,#ffffff,#cfe0e5 55%,#b9ced4);
+ box-shadow:0 4px 7px rgba(90,120,130,.28),inset 0 1px 0 #fff}
+.shelfempty{grid-column:1/-1;color:var(--muted);font-size:13px;text-align:center;padding:20px 10px 8px;line-height:1.5}
+.drawers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.drawer{border:1.5px solid #cfdde2;border-radius:12px;background:linear-gradient(180deg,#ffffff,#eef4f6);
+ min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+ color:#7d8b90;font-size:11px;font-weight:650;letter-spacing:.6px;text-transform:uppercase;width:100%}
+.drawer .knob{width:34px;height:7px;border-radius:999px;background:linear-gradient(180deg,#f4d7e2,#e7aec4);border:1px solid #dfa4bc}
 .empty{color:var(--muted);font-size:13px;text-align:center;padding:18px 8px;line-height:1.5}
 /* forms */
 label.f{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
@@ -98,9 +112,15 @@ input[type=file].hidden{position:absolute;opacity:0;width:1px;height:1px;overflo
 .dictitem .ln{margin:3px 0}
 /* brands */
 .brandgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
-.brandtile{border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px 6px 12px;text-align:center;min-height:118px;width:100%}
+.brandtile{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 6px 12px;text-align:center;min-height:128px;width:100%}
 .mono{width:52px;height:52px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px;position:relative}
 .mono .flag{position:absolute;right:-7px;bottom:-4px;font-size:17px;background:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.logowrap{position:relative;display:flex;align-items:center;justify-content:center;height:66px;margin:0 auto 8px;max-width:100%}
+.logowrap img.logoimg{max-width:100%;max-height:66px;width:auto;height:auto;object-fit:contain;border-radius:8px}
+.logowrap .mono{display:none;margin:0}
+.logowrap .flag{position:absolute;right:-2px;bottom:-6px;font-size:16px;background:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);z-index:2}
+.logowrap.small{height:52px;margin:0;min-width:92px}
+.logowrap.small img.logoimg{max-height:52px}
 .brandtile .bn{font-weight:700;font-size:13.5px;line-height:1.3}
 .brandtile .bc{color:var(--muted);font-size:11.5px;margin-top:2px}
 .prodrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:13px 2px;min-height:56px}
@@ -165,8 +185,8 @@ footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 
 <nav class="tabs" aria-label="Main"><div class="inner" id="tabbar"></div></nav>
 <script>
 "use strict";
-/* ============ PrettyPort PP v1.0 — data + pure helpers (testable in Node) ============ */
-var PP_VERSION = "PrettyPort PP v1.0";
+/* ============ PrettyPort PP v1.1 — data + pure helpers (testable in Node) ============ */
+var PP_VERSION = "PrettyPort PP v1.1";
 var DICT = [
 {n:"Moisturiser",c:"Skincare",step:3,what:"A cream or gel that adds water and seals it into the skin.",use:"Stops skin feeling dry, tight or flaky, and helps makeup sit smoothly instead of clinging to dry patches.",how:"After cleansing (and serum), smooth a pea-to-coin amount over the whole face, morning and night.",result:"Skin feels soft and comfortable; foundation goes on more evenly."},
 {n:"Serum",c:"Skincare",step:2,what:"A thin, concentrated liquid with active ingredients (for example vitamin C or hyaluronic acid). It is the one sometimes mis-heard as “syrup”.",use:"Targets one concern — dullness, dryness, dark spots — with a stronger dose than a cream.",how:"A few drops pressed into clean skin before moisturiser. A little goes a long way.",result:"Over weeks, skin can look brighter or more hydrated, depending on the type."},
@@ -194,24 +214,24 @@ var DICT = [
 {n:"Makeup Remover / Cleansing Oil",c:"Remove",step:17,what:"An oil, balm or micellar water that dissolves makeup. Cleansing oil is massaged on dry skin, then rinsed.",use:"Removes foundation, waterproof mascara and sunscreen properly at night — water alone cannot.",how:"Massage over dry face, add water to emulsify (it turns milky), rinse, then wash with a normal cleanser.",result:"Clean skin with no makeup left in the pores; fewer breakouts."}
 ];
 var BRANDS = [
-{name:"Chanel",country:"France",flag:"🇫🇷",mono:"Ch",color:"#111111",types:["Foundation","Lipstick","Eyeshadow","Blush","Mascara","Powder","Serum"]},
-{name:"Dior",country:"France",flag:"🇫🇷",mono:"Di",color:"#3a3a3a",types:["Foundation","Lipstick","Lip Gloss / Tint","Blush","Mascara","Concealer"]},
-{name:"Louis Vuitton",country:"France",flag:"🇫🇷",mono:"LV",color:"#7a5a2e",types:["Lipstick","Eyeshadow","Blush","Highlighter"]},
-{name:"Make Up For Ever",country:"France",flag:"🇫🇷",mono:"MU",color:"#c0392b",types:["Foundation","Concealer","Powder","Primer","Eyeliner","Setting Spray"]},
-{name:"YSL Beauty",country:"France",flag:"🇫🇷",mono:"YSL",color:"#8a6d1f",types:["Foundation","Lipstick","Concealer","Mascara","Blush"]},
-{name:"Lancôme",country:"France",flag:"🇫🇷",mono:"La",color:"#b76e79",types:["Foundation","Serum","Moisturiser","Mascara","Lipstick","Toner"]},
-{name:"MAC",country:"Canada",flag:"🇨🇦",mono:"MAC",color:"#222222",types:["Foundation","Lipstick","Eyeshadow","Powder","Blush","Lip Liner"],note:"Founded in Toronto, Canada."},
-{name:"NARS",country:"United States",flag:"🇺🇸",mono:"NA",color:"#000000",types:["Foundation","Blush","Concealer","Lipstick","Powder"],note:"Founded in New York, USA."},
-{name:"Estée Lauder",country:"United States",flag:"🇺🇸",mono:"EL",color:"#1b3a5c",types:["Foundation","Serum","Moisturiser","Concealer","Lipstick"]},
-{name:"Clinique",country:"United States",flag:"🇺🇸",mono:"Cl",color:"#5b8c5a",types:["Moisturiser","Foundation","Lip Gloss / Tint","Mascara","Toner"]},
-{name:"Shiseido",country:"Japan",flag:"🇯🇵",mono:"Sh",color:"#a6192e",types:["Foundation","Sunscreen / SPF","Serum","Lipstick","Powder"]},
-{name:"SK-II",country:"Japan",flag:"🇯🇵",mono:"SK",color:"#8e1f2f",types:["Serum","Toner","Moisturiser","Sunscreen / SPF"]},
-{name:"Canmake",country:"Japan",flag:"🇯🇵",mono:"Ca",color:"#e75480",types:["Blush","Eyeshadow","Lip Gloss / Tint","Powder","Mascara"]},
-{name:"Rom&nd",country:"South Korea",flag:"🇰🇷",mono:"Ro",color:"#d96c4f",types:["Lip Gloss / Tint","Eyeshadow","Blush","Foundation","Brow Pencil / Gel"]},
-{name:"Etude",country:"South Korea",flag:"🇰🇷",mono:"Et",color:"#e58bb1",types:["Lip Gloss / Tint","Eyeshadow","Blush","BB / CC Cream","Mascara"]},
-{name:"3CE",country:"South Korea",flag:"🇰🇷",mono:"3CE",color:"#444444",types:["Lipstick","Eyeshadow","Blush","Foundation","Eyeliner"]},
-{name:"Charlotte Tilbury",country:"United Kingdom",flag:"🇬🇧",mono:"CT",color:"#9c6b4f",types:["Foundation","Lipstick","Highlighter","Blush","Eyeshadow"]},
-{name:"Rare Beauty",country:"United States",flag:"🇺🇸",mono:"Ra",color:"#c98a6b",types:["Blush","Foundation","Highlighter","Lip Gloss / Tint","Concealer"]}
+{name:"Chanel",logo:"brands/chanel.png",country:"France",flag:"🇫🇷",mono:"Ch",color:"#111111",types:["Foundation","Lipstick","Eyeshadow","Blush","Mascara","Powder","Serum"]},
+{name:"Dior",logo:"brands/dior.png",country:"France",flag:"🇫🇷",mono:"Di",color:"#3a3a3a",types:["Foundation","Lipstick","Lip Gloss / Tint","Blush","Mascara","Concealer"]},
+{name:"Louis Vuitton",logo:"brands/louis-vuitton.png",country:"France",flag:"🇫🇷",mono:"LV",color:"#7a5a2e",types:["Lipstick","Eyeshadow","Blush","Highlighter"]},
+{name:"Make Up For Ever",logo:"brands/make-up-for-ever.png",country:"France",flag:"🇫🇷",mono:"MU",color:"#c0392b",types:["Foundation","Concealer","Powder","Primer","Eyeliner","Setting Spray"]},
+{name:"YSL Beauty",logo:"brands/ysl-beauty.png",country:"France",flag:"🇫🇷",mono:"YSL",color:"#8a6d1f",types:["Foundation","Lipstick","Concealer","Mascara","Blush"]},
+{name:"Lancôme",logo:"brands/lancome.png",country:"France",flag:"🇫🇷",mono:"La",color:"#b76e79",types:["Foundation","Serum","Moisturiser","Mascara","Lipstick","Toner"]},
+{name:"MAC",logo:"brands/mac.png",country:"Canada",flag:"🇨🇦",mono:"MAC",color:"#222222",types:["Foundation","Lipstick","Eyeshadow","Powder","Blush","Lip Liner"],note:"Founded in Toronto, Canada."},
+{name:"NARS",logo:"brands/nars.png",country:"United States",flag:"🇺🇸",mono:"NA",color:"#000000",types:["Foundation","Blush","Concealer","Lipstick","Powder"],note:"Founded in New York, USA."},
+{name:"Estée Lauder",logo:"brands/estee-lauder.png",country:"United States",flag:"🇺🇸",mono:"EL",color:"#1b3a5c",types:["Foundation","Serum","Moisturiser","Concealer","Lipstick"]},
+{name:"Clinique",logo:"brands/clinique.png",country:"United States",flag:"🇺🇸",mono:"Cl",color:"#5b8c5a",types:["Moisturiser","Foundation","Lip Gloss / Tint","Mascara","Toner"]},
+{name:"Shiseido",logo:"brands/shiseido.png",country:"Japan",flag:"🇯🇵",mono:"Sh",color:"#a6192e",types:["Foundation","Sunscreen / SPF","Serum","Lipstick","Powder"]},
+{name:"SK-II",logo:"brands/sk-ii.png",country:"Japan",flag:"🇯🇵",mono:"SK",color:"#8e1f2f",types:["Serum","Toner","Moisturiser","Sunscreen / SPF"]},
+{name:"Canmake",logo:"brands/canmake.png",country:"Japan",flag:"🇯🇵",mono:"Ca",color:"#e75480",types:["Blush","Eyeshadow","Lip Gloss / Tint","Powder","Mascara"]},
+{name:"Rom&nd",logo:"brands/romand.png",country:"South Korea",flag:"🇰🇷",mono:"Ro",color:"#d96c4f",types:["Lip Gloss / Tint","Eyeshadow","Blush","Foundation","Brow Pencil / Gel"]},
+{name:"Etude",logo:"brands/etude.png",country:"South Korea",flag:"🇰🇷",mono:"Et",color:"#e58bb1",types:["Lip Gloss / Tint","Eyeshadow","Blush","BB / CC Cream","Mascara"]},
+{name:"3CE",logo:"brands/3ce.png",country:"South Korea",flag:"🇰🇷",mono:"3CE",color:"#444444",types:["Lipstick","Eyeshadow","Blush","Foundation","Eyeliner"]},
+{name:"Charlotte Tilbury",logo:"brands/charlotte-tilbury.png",country:"United Kingdom",flag:"🇬🇧",mono:"CT",color:"#9c6b4f",types:["Foundation","Lipstick","Highlighter","Blush","Eyeshadow"]},
+{name:"Rare Beauty",logo:"brands/rare-beauty.png",country:"United States",flag:"🇺🇸",mono:"Ra",color:"#c98a6b",types:["Blush","Foundation","Highlighter","Lip Gloss / Tint","Concealer"]}
 ];
 /* Shade sets by product type — typical shade naming, not a verified shade range */
 function skinShades(){return [
@@ -299,10 +319,10 @@ function uid(){return "id"+Date.now().toString(36)+Math.random().toString(36).sl
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function seedState(){return {profile:null,customBrands:[],customTypes:[],friends:[],
  items:[
-  {id:uid(),owner:"gf",brand:"Rom&nd",type:"Lip Gloss / Tint",name:"Juicy Lasting Tint",shade:"06 Fig Fig",note:"Example — her everyday lip colour.",photo:"",example:true},
-  {id:uid(),owner:"gf",brand:"Make Up For Ever",type:"Foundation",name:"HD Skin Foundation",shade:"Warm 2",note:"Example — check the shade number on the bottle.",photo:"",example:true},
-  {id:uid(),owner:"gf",brand:"Canmake",type:"Blush",name:"Glow Fleur Cheeks",shade:"B02 Peach",note:"Example item.",photo:"",example:true},
-  {id:uid(),owner:"bf",brand:"Clinique",type:"Moisturiser",name:"Moisture Surge",shade:"",note:"Example — boyfriend box, for his own skincare.",photo:"",example:true}],
+  {id:uid(),owner:"main",brand:"Rom&nd",type:"Lip Gloss / Tint",name:"Juicy Lasting Tint",shade:"06 Fig Fig",note:"Example — her everyday lip colour.",photo:"",example:true},
+  {id:uid(),owner:"main",brand:"Make Up For Ever",type:"Foundation",name:"HD Skin Foundation",shade:"Warm 2",note:"Example — check the shade number on the bottle.",photo:"",example:true},
+  {id:uid(),owner:"main",brand:"Canmake",type:"Blush",name:"Glow Fleur Cheeks",shade:"B02 Peach",note:"Example item.",photo:"",example:true},
+  {id:uid(),owner:"main",brand:"Clinique",type:"Moisturiser",name:"Moisture Surge",shade:"",note:"Example — skincare sits on the skincare shelf.",photo:"",example:true}],
  posts:[
   {id:uid(),author:"Example — Mei",caption:"Example post: everyday office makeup, soft and quick.",photo:"",art:1,example:true,rows:[
     {label:"Foundation",brand:"Make Up For Ever",text:"HD Skin, Warm 2"},
@@ -314,6 +334,21 @@ function seedState(){return {profile:null,customBrands:[],customTypes:[],friends
     {label:"Eyeliner",brand:"",text:""},
     {label:"Lips",brand:"Chanel",text:"Rouge Coco, Rose"},
     {label:"Others",brand:"Rare Beauty",text:"Soft Pinch Blush, Happy"}]}]};}
+function normalizeState(state){
+  (state.items||[]).forEach(function(i){i.owner="main";});
+  (state.friends||[]).forEach(function(f){(f.items||[]).forEach(function(i){i.owner="main";});});
+  return state;}
+function shelfGroupFor(type){
+  var base=["Primer","Colour Corrector","Foundation","BB / CC Cream","Concealer","Powder","Setting Spray","Blush","Bronzer","Highlighter","Contour"];
+  var eyes=["Eyeshadow","Eyeliner","Mascara","Brow Pencil / Gel","False Lashes"];
+  var lips=["Lipstick","Lip Gloss / Tint","Lip Liner"];
+  var skin=["Moisturiser","Serum","Toner","Sunscreen / SPF","Makeup Remover / Cleansing Oil"];
+  if(base.indexOf(type)>=0)return "Base & cheeks";
+  if(eyes.indexOf(type)>=0)return "Eyes";
+  if(lips.indexOf(type)>=0)return "Lips";
+  if(skin.indexOf(type)>=0)return "Skincare";
+  return "Other";}
+var SHELF_GROUPS=["Base & cheeks","Eyes","Lips","Skincare","Other"];
 function clearExamples(state){state.items=state.items.filter(function(i){return !i.example;});
   state.posts=state.posts.filter(function(p){return !p.example;});return state;}
 function hasExamples(state){return state.items.some(function(i){return i.example;})||state.posts.some(function(p){return p.example;});}
@@ -353,7 +388,7 @@ function b64urlDecode(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%
 function encodeProfileCode(state){var p=state.profile||{};
   var payload={app:"PrettyPort",v:1,name:p.name||"",username:p.username||"",bio:p.bio||"",
     items:(state.items||[]).filter(function(i){return !i.example;}).map(function(i){
-      return {o:i.owner,b:i.brand,t:i.type,n:i.name,s:i.shade};})};
+      return {o:"main",b:i.brand,t:i.type,n:i.name,s:i.shade};})};
   return "PP1:"+b64urlEncode(JSON.stringify(payload));}
 function decodeProfileCode(code){code=String(code||"").trim();
   var json;
@@ -363,16 +398,16 @@ function decodeProfileCode(code){code=String(code||"").trim();
   var p=JSON.parse(json);
   if(!p||p.app!=="PrettyPort")throw new Error("That code is not a PrettyPort profile code.");
   return {name:p.name||"",username:p.username||"",bio:p.bio||"",
-    items:(p.items||[]).map(function(i){return{owner:i.o||"gf",brand:i.b||"",type:i.t||"",name:i.n||"",shade:i.s||""};})};}
+    items:(p.items||[]).map(function(i){return{owner:"main",brand:i.b||"",type:i.t||"",name:i.n||"",shade:i.s||""};})};}
 function serializeBackup(state){return JSON.stringify({app:"PrettyPort",kind:"backup",v:1,state:state},null,2);}
 function parseBackup(text){var data=JSON.parse(text);
   if(!data||data.app!=="PrettyPort"||!data.state)throw new Error("That file is not a PrettyPort backup.");
   var s=data.state;
-  return {profile:s.profile||null,items:s.items||[],posts:s.posts||[],friends:s.friends||[],
-    customBrands:s.customBrands||[],customTypes:s.customTypes||[]};}
+  return normalizeState({profile:s.profile||null,items:s.items||[],posts:s.posts||[],friends:s.friends||[],
+    customBrands:s.customBrands||[],customTypes:s.customTypes||[]});}
 function productCount(){return BRANDS.reduce(function(a,b){return a+b.types.length;},0);}
 function colourCount(){return COLOUR_GROUPS.reduce(function(a,g){return a+g.items.length;},0);}
-globalThis.PP={DICT:DICT,BRANDS:BRANDS,COLOUR_GROUPS:COLOUR_GROUPS,seedState:seedState,clearExamples:clearExamples,
+globalThis.PP={PP_VERSION:PP_VERSION,DICT:DICT,BRANDS:BRANDS,normalizeState:normalizeState,shelfGroupFor:shelfGroupFor,SHELF_GROUPS:SHELF_GROUPS,COLOUR_GROUPS:COLOUR_GROUPS,seedState:seedState,clearExamples:clearExamples,
  hasExamples:hasExamples,registerBrand:registerBrand,registerType:registerType,allBrandNames:allBrandNames,
  allTypeNames:allTypeNames,filterDict:filterDict,filledRows:filledRows,buildShareText:buildShareText,
  encodeProfileCode:encodeProfileCode,decodeProfileCode:decodeProfileCode,serializeBackup:serializeBackup,
@@ -404,7 +439,7 @@ function fileToPhoto(file,maxDim,cb){if(!file)return;
   img.onerror=function(){URL.revokeObjectURL(url);toast("That photo could not be read.");};
   img.src=url;}
 var TABS=[
-{id:"box",label:"Box",sub:"Her makeup box — and his small one",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-5 9 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 9h18M9 20v-6h6v6"/></svg>'},
+{id:"box",label:"Box",sub:"Everything she owns, on show",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-5 9 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 9h18M9 20v-6h6v6"/></svg>'},
 {id:"dict",label:"Dictionary",sub:"What each product is, in plain words",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4a2 2 0 0 1 2-2h13v17H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>'},
 {id:"feed",label:"Feed",sub:"Everyday makeup looks",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>'},
 {id:"brands",label:"Brands",sub:"Products by brand, with shades",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2M9 20a1 1 0 1 0 0 .01M18 20a1 1 0 1 0 0 .01"/></svg>'},
@@ -423,22 +458,53 @@ function render(){({box:renderBox,dict:renderDict,feed:renderFeed,brands:renderB
 var TYPE_COLORS={"Foundation":"#d9a06b","Lipstick":"#b02a30","Lip Gloss / Tint":"#e75480","Blush":"#f0a6b8",
  "Eyeliner":"#222","Mascara":"#333","Eyeshadow":"#b08a68","Moisturiser":"#7fb3d5","Serum":"#a8c8a2",
  "Sunscreen / SPF":"#f2c94c","Concealer":"#eac9a4","Powder":"#e8dccb"};
-function itemTile(i){var inner=i.photo?'<img src="'+i.photo+'" alt="Photo of '+esc(i.name||i.type)+'">'
-  :'<span class="bottle" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>';
-  return '<button class="item" onclick="PPapp.itemDetail(\''+i.id+'\')">'+inner+
+function productShapeSVG(i){
+  var col=TYPE_COLORS[i.type]||"#c9a0b4";
+  var initial=esc((i.brand||i.type||"?").slice(0,1).toUpperCase());
+  var label='<text x="30" y="52" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">'+initial+'</text>';
+  var shape;
+  if(i.type==="Lipstick"){
+    shape='<rect x="22" y="6" width="16" height="26" rx="3" fill="#222"/><rect x="19" y="32" width="22" height="52" rx="4" fill="'+col+'"/>'+label;
+  }else if(["Lip Gloss / Tint","Lip Liner","Eyeliner","Mascara","Brow Pencil / Gel"].indexOf(i.type)>=0){
+    shape='<rect x="25" y="4" width="10" height="30" rx="3" fill="#222"/><rect x="21" y="34" width="18" height="50" rx="5" fill="'+col+'"/>'+label;
+  }else if(["Powder","Blush","Highlighter","Bronzer","Contour","Eyeshadow"].indexOf(i.type)>=0){
+    shape='<rect x="8" y="34" width="44" height="44" rx="10" fill="'+col+'"/><rect x="8" y="34" width="44" height="12" rx="6" fill="rgba(255,255,255,.35)"/><text x="30" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">'+initial+'</text>';
+  }else if(i.type==="Moisturiser"){
+    shape='<rect x="14" y="30" width="32" height="12" rx="4" fill="#222"/><path d="M12 42h36v30a12 12 0 0 1-12 12H24A12 12 0 0 1 12 72z" fill="'+col+'"/><text x="30" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">'+initial+'</text>';
+  }else if(i.type==="Serum"){
+    shape='<rect x="26" y="2" width="8" height="14" rx="3" fill="#222"/><rect x="22" y="16" width="16" height="10" fill="#444"/><rect x="17" y="26" width="26" height="58" rx="7" fill="'+col+'"/>'+label;
+  }else if(["Foundation","Concealer","BB / CC Cream","Primer","Colour Corrector"].indexOf(i.type)>=0){
+    shape='<rect x="24" y="4" width="12" height="18" rx="3" fill="#222"/><path d="M18 28c0-4 4-6 12-6s12 2 12 6v48a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z" fill="'+col+'"/><rect x="18" y="46" width="24" height="22" fill="rgba(255,255,255,.85)"/><text x="30" y="61" text-anchor="middle" font-size="12" font-weight="800" fill="#111">'+initial+'</text>';
+  }else{
+    shape='<rect x="23" y="4" width="14" height="16" rx="3" fill="#222"/><rect x="17" y="20" width="26" height="64" rx="8" fill="'+col+'"/>'+label;
+  }
+  return '<svg viewBox="0 0 60 90" role="img" aria-label="Drawn '+esc(i.type||"makeup")+' product">'+shape+'</svg>';}
+function itemTile(i){
+  var inner=i.photo?'<img class="ph" src="'+i.photo+'" alt="Photo of '+esc(i.name||i.type)+'">':productShapeSVG(i);
+  return '<button class="item" onclick="PPapp.itemDetail(\''+i.id+'\')" aria-label="'+esc((i.brand?i.brand+" ":"")+(i.name||i.type))+'">'+inner+
    '<span class="nm">'+esc(i.name||i.type)+'</span><span class="br">'+esc(i.brand)+(i.shade?" · "+esc(i.shade):"")+'</span>'+
    (i.example?'<span class="pill">Example</span>':"")+'</button>';}
-function boxHTML(owner,title,cls){var items=state.items.filter(function(i){return i.owner===owner;});
-  return '<section class="cosbox '+cls+'" aria-label="'+title+'"><h3>'+title+'</h3>'+
-   '<p class="count">'+items.length+(items.length===1?" item":" items")+' in this box</p>'+
-   (items.length?'<div class="shelf">'+items.map(itemTile).join("")+'</div><div class="plank"></div>'
-     :'<div class="empty">Nothing here yet.<br>Tap “Add to box” below.</div>')+'</section>';}
+function shelfHTML(group){
+  var items=state.items.filter(function(i){return shelfGroupFor(i.type)===group;});
+  if(group==="Other"&&!items.length)return "";
+  return '<section class="shelfrow" aria-label="'+group+' shelf">'+
+   '<div class="shelflabel"><b>'+group+'</b><span>'+items.length+(items.length===1?" item":" items")+'</span></div>'+
+   '<div class="shelfgrid">'+
+   (items.length?items.map(itemTile).join("")
+     :'<div class="shelfempty">This shelf is empty — tap “Add to box” to put something here.</div>')+
+   '</div><div class="glassplank" aria-hidden="true"></div></section>';}
 function renderBox(){
-  view.innerHTML='<h2>Cosmetic box</h2><p class="lead">Everything she actually owns and bought, in one box — so you can see what she already has before buying more. The small box beside it is the boyfriend box.</p>'+
-  (hasExamples(state)?'<div class="card"><span class="pill">Example</span> <span class="smallprint">Items marked “Example” are samples so the box is not empty. They are not yours.</span><div style="margin-top:10px"><button class="btn ghost small" onclick="PPapp.clearEx()">Clear examples</button></div></div>':"")+
-  '<div class="boxes">'+boxHTML("gf","Girlfriend’s box","gf")+boxHTML("bf","Boyfriend box","bf")+'</div>'+
+  var total=state.items.length;
+  view.innerHTML='<h2>Cosmetic box</h2><p class="lead">Her vanity organiser: everything she actually owns and bought, standing on the shelves — so you can see what she already has before buying more.</p>'+
+  (hasExamples(state)?'<div class="card"><span class="pill">Example</span> <span class="smallprint">Items marked “Example” are samples so the shelves are not empty. They are not yours.</span><div style="margin-top:10px"><button class="btn ghost small" onclick="PPapp.clearEx()">Clear examples</button></div></div>':"")+
+  '<div class="vanity"><div class="vanityhead"><h3>Vanity organiser</h3>'+
+  '<p class="count">'+total+(total===1?" item":" items")+' she owns</p></div>'+
+  '<div class="mirrorbar" aria-hidden="true"></div>'+
+  SHELF_GROUPS.map(shelfHTML).join("")+
+  '<div class="drawers"><button class="drawer" onclick="PPapp.addItemForm()"><span class="knob"></span>Drawer · Add</button>'+
+  '<button class="drawer" onclick="PPapp.addItemForm()"><span class="knob"></span>Drawer · Add</button></div></div>'+
   '<button class="btn pink block" onclick="PPapp.addItemForm()">+ Add to box</button>'+
-  '<p class="smallprint" style="margin-top:12px">Tap any item to see its details or delete it. Your box is saved on this phone.</p>';}
+  '<p class="smallprint" style="margin-top:12px">Tap any product on a shelf to see its details or delete it. Your box is saved on this phone.</p>';}
 var pendingItemPhoto="";
 function pickerHTML(id,label,options,optional){return '<label class="f" for="'+id+'">'+label+(optional?' <span class="opt">(optional)</span>':"")+'</label>'+
  '<select id="'+id+'" onchange="PPapp.pickerOther(\''+id+'\')"><option value="">Choose…</option>'+
@@ -449,12 +515,8 @@ function pickerOther(id){var s=document.getElementById(id),o=document.getElement
   o.style.display=s.value==="__other"?"block":"none";if(s.value==="__other")o.focus();}
 function pickerValue(id){var s=document.getElementById(id);
   return s.value==="__other"?document.getElementById(id+"Other").value.trim():s.value;}
-var addOwner="gf";
-function addItemForm(){pendingItemPhoto="";addOwner="gf";
-  openSheet('<h3>Add to box</h3><p class="smallprint">Fill in what you know — only the product name or type is needed. Adding a photo last will not erase anything you typed.</p>'+
-  '<label class="f">Whose box?</label><div class="seg" role="group" aria-label="Whose box">'+
-  '<button id="ownGf" class="on" onclick="PPapp.setOwner(\'gf\')">Girlfriend’s box</button>'+
-  '<button id="ownBf" onclick="PPapp.setOwner(\'bf\')">Boyfriend box</button></div>'+
+function addItemForm(){pendingItemPhoto="";
+  openSheet('<h3>Add to box</h3><p class="smallprint">Fill in what you know — only the product name or type is needed. It will stand on the right shelf by type. Adding a photo last will not erase anything you typed.</p>'+
   pickerHTML("itBrand","Brand",allBrandNames(state),true)+
   pickerHTML("itType","Type of makeup",allTypeNames(state),true)+
   '<label class="f" for="itName">Product name</label><input type="text" id="itName" placeholder="e.g. Juicy Lasting Tint">'+
@@ -467,17 +529,14 @@ function addItemForm(){pendingItemPhoto="";addOwner="gf";
   document.getElementById("itPhoto").addEventListener("change",function(e){
     fileToPhoto(e.target.files[0],700,function(d){pendingItemPhoto=d;
       var p=document.getElementById("itPrev");p.src=d;p.style.display="block";});});}
-function setOwner(o){addOwner=o;
-  document.getElementById("ownGf").classList.toggle("on",o==="gf");
-  document.getElementById("ownBf").classList.toggle("on",o==="bf");}
 function saveItem(){var name=document.getElementById("itName").value.trim();
   var type=pickerValue("itType"),brand=pickerValue("itBrand");
   if(!name&&!type){toast("Give it a product name or a type first.");return;}
   registerBrand(state,brand);registerType(state,type);
-  state.items.push({id:uid(),owner:addOwner,brand:brand,type:type,name:name,
+  state.items.push({id:uid(),owner:"main",brand:brand,type:type,name:name,
     shade:document.getElementById("itShade").value.trim(),
     note:document.getElementById("itNote").value.trim(),photo:pendingItemPhoto,example:false});
-  save();closeSheet();render();toast("Saved to the "+(addOwner==="gf"?"girlfriend’s":"boyfriend")+" box.");}
+  save();closeSheet();render();toast("Saved — it is standing on the "+shelfGroupFor(type)+" shelf.");}
 function itemDetail(id){var i=state.items.filter(function(x){return x.id===id;})[0];if(!i)return;
   openSheet('<h3>'+esc(i.name||i.type)+'</h3>'+(i.example?'<span class="pill">Example</span> <span class="smallprint">Sample item, not yours.</span>':"")+
   (i.photo?'<img src="'+i.photo+'" alt="Photo of '+esc(i.name||i.type)+'" style="width:100%;border-radius:14px;margin:12px 0">':"")+
@@ -485,7 +544,7 @@ function itemDetail(id){var i=state.items.filter(function(x){return x.id===id;})
   (i.brand?'<div><b>Brand</b>'+esc(i.brand)+'</div>':"")+
   (i.type?'<div><b>Type</b>'+esc(i.type)+'</div>':"")+
   (i.shade?'<div><b>Shade</b>'+esc(i.shade)+'</div>':"")+
-  '<div><b>Box</b>'+(i.owner==="gf"?"Girlfriend’s box":"Boyfriend box")+'</div>'+
+  '<div><b>Shelf</b>'+esc(shelfGroupFor(i.type))+'</div>'+
   (i.note?'<div><b>Note</b>'+esc(i.note)+'</div>':"")+'</div>'+
   '<div style="margin-top:18px"><button class="btn danger block" onclick="PPapp.deleteItem(\''+i.id+'\')">Delete this item</button></div>');}
 function deleteItem(id){state.items=state.items.filter(function(i){return i.id!==id;});
@@ -512,20 +571,26 @@ function renderDict(){var cats=["All"];DICT.forEach(function(d){if(cats.indexOf(
 function dictCat(c){ui.dictCat=c;renderDict();
   var s=document.getElementById("dictSearch");if(s)s.value=ui.dictQ;}
 /* ---------- Brands & products ---------- */
+function brandLogoHTML(b,small){
+  return '<span class="logowrap'+(small?" small":"")+'">'+
+   '<img class="logoimg" src="'+esc(b.logo)+'" alt="'+esc(b.name)+' logo" loading="lazy" '+
+   'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'+
+   '<span class="mono" style="background:'+b.color+'" aria-hidden="true">'+esc(b.mono)+'</span>'+
+   '<span class="flag" aria-hidden="true">'+b.flag+'</span></span>';}
 function renderBrands(){
   if(ui.brand&&ui.product)return renderProduct();
   if(ui.brand)return renderBrandProducts();
   view.innerHTML='<h2>Brands</h2><p class="lead">Tap a brand to see its products and shades. The small flag on each logo shows which country the brand is from.</p>'+
   '<div class="brandgrid">'+BRANDS.map(function(b){
     return '<button class="brandtile" onclick="PPapp.openBrand(\''+esc(b.name).replace(/'/g,"\\'")+'\')" aria-label="'+esc(b.name)+', from '+esc(b.country)+'">'+
-    '<span class="mono" style="background:'+b.color+'">'+esc(b.mono)+'<span class="flag" aria-hidden="true">'+b.flag+'</span></span>'+
+    brandLogoHTML(b,false)+
     '<span class="bn">'+esc(b.name)+'</span><div class="bc">'+b.flag+' '+esc(b.country)+'</div></button>';}).join("")+'</div>'+
-  '<p class="smallprint">Brand tiles use simple letter monograms drawn for PrettyPort, not the brands’ real logos. Product names and shades here are typical examples to help you recognise types and shade naming — always check the real product in store.</p>';}
+  '<p class="smallprint">Brand logos are the brands’ own marks, shown only so you can recognise each brand. Product names and shades here are typical examples to help you recognise types and shade naming — always check the real product in store.</p>';}
 function brandByName(n){return BRANDS.filter(function(b){return b.name===n;})[0];}
 function openBrand(n){ui.brand=n;ui.product=null;render();window.scrollTo(0,0);}
 function renderBrandProducts(){var b=brandByName(ui.brand);
   view.innerHTML='<button class="backbtn" onclick="PPapp.backBrands()">‹ All brands</button>'+
-  '<div class="rowflex"><span class="mono" style="background:'+b.color+';margin:0">'+esc(b.mono)+'<span class="flag">'+b.flag+'</span></span>'+
+  '<div class="rowflex">'+brandLogoHTML(b,true)+
   '<div><h2 style="margin:0">'+esc(b.name)+'</h2><div class="sub">'+b.flag+' From '+esc(b.country)+(b.note?" · "+esc(b.note):"")+'</div></div></div>'+
   '<h3>Products</h3>'+b.types.map(function(t){var d=DICT.filter(function(x){return x.n===t;})[0];
     return '<button class="prodrow" onclick="PPapp.openProduct(\''+esc(t).replace(/'/g,"\\'")+'\')">'+
@@ -711,12 +776,12 @@ function renderProfile(){var p=state.profile;
   '<textarea class="code" id="myCode" readonly></textarea>'+
   '<button class="btn ghost block" onclick="PPapp.copyCode()">Copy my code</button>'+
   '<h3>My cosmetic box ('+myItems.length+')</h3>'+
-  (myItems.length?myItems.map(function(i){return '<div class="prodrow" style="cursor:default"><span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span><span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+' · '+(i.owner==="gf"?"Girlfriend’s box":"Boyfriend box")+'</div></span></div>';}).join("")
+  (myItems.length?myItems.map(function(i){return '<div class="prodrow" style="cursor:default"><span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span><span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+' · '+esc(shelfGroupFor(i.type))+' shelf'+'</div></span></div>';}).join("")
     :'<div class="empty">Your box is empty. Add items on the Box page and they will appear in your QR code.</div>')+
   scanSectionHTML()+friendsHTML()+backupHTML()+versionFooter();
   drawQR();}
 function versionFooter(){return '<footer class="ver">'+PP_VERSION+'<br>'+
-  'v1 account and data live on this phone only. Cloud accounts and sync across phones (like Certport) are phase two — '+
+  'Account and data live on this phone only. Cloud accounts and sync across phones (like Certport) are phase two — '+
   'use Export backup below before changing phone.</footer>';}
 function drawQR(){var code=encodeProfileCode(state);
   var ta=document.getElementById("myCode");if(ta)ta.value=code;
@@ -840,7 +905,7 @@ function startScan(){var video=document.getElementById("scanVideo"),msg=document
       s.onerror=function(){msg.textContent="Scanner could not load (no internet?). Paste her text code below instead.";};
       document.head.appendChild(s);}
   }).catch(function(){msg.textContent="Camera permission was not given. You can paste her text code below instead.";});}
-window.PPapp={go:go,closeSheet:closeSheet,addItemForm:addItemForm,setOwner:setOwner,saveItem:saveItem,
+window.PPapp={go:go,closeSheet:closeSheet,addItemForm:addItemForm,saveItem:saveItem,
  itemDetail:itemDetail,deleteItem:deleteItem,clearEx:clearEx,pickerOther:pickerOther,dictCat:dictCat,
  openBrand:openBrand,backBrands:backBrands,openProduct:openProduct,pickShade:pickShade,addThisToBox:addThisToBox,
  colourDetail:colourDetail,composeForm:composeForm,addOthersRow:addOthersRow,savePost:savePost,

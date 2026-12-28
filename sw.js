@@ -1,5 +1,5 @@
-/* PrettyPort PP v1.0 service worker — cache-first app shell */
-var CACHE = "prettyport-v1.0.0";
+/* PrettyPort PP v1.1 service worker — cache-first app shell */
+var CACHE = "prettyport-v1.1.0";
 var SHELL = [
   "./",
   "index.html",
@@ -7,7 +7,25 @@ var SHELL = [
   "icon.svg",
   "icon-192.png",
   "icon-512.png",
-  "apple-touch-icon.png"
+  "apple-touch-icon.png",
+  "brands/chanel.png",
+  "brands/dior.png",
+  "brands/louis-vuitton.png",
+  "brands/make-up-for-ever.png",
+  "brands/ysl-beauty.png",
+  "brands/lancome.png",
+  "brands/mac.png",
+  "brands/nars.png",
+  "brands/estee-lauder.png",
+  "brands/clinique.png",
+  "brands/shiseido.png",
+  "brands/sk-ii.png",
+  "brands/canmake.png",
+  "brands/romand.png",
+  "brands/etude.png",
+  "brands/3ce.png",
+  "brands/charlotte-tilbury.png",
+  "brands/rare-beauty.png"
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); })
