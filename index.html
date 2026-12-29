@@ -332,6 +332,9 @@ html[data-theme="dark"] .shade.on{border-color:var(--pink);box-shadow:0 0 0 1px 
 html[data-theme="dark"] .prodrow .chev{color:#5c5560}
 html[data-theme="dark"] .filebtn{background:var(--soft);border-color:#4a4552;color:var(--ink)}
 html[data-theme="dark"] .pcard{box-shadow:0 16px 36px rgba(0,0,0,.55)}
+.meter{height:10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.meterbar{height:100%;background:var(--pink);border-radius:999px;transition:width .3s}
+button[disabled]{opacity:.55}
 footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 8px}
 </style>
 </head>
@@ -348,9 +351,9 @@ footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 
 <script src="catalogue.js"></script>
 <script>
 "use strict";
-/* ============ PrettyPort PP v1.9 — data + pure helpers (testable in Node) ============ */
-var PP_VERSION = "PrettyPort PP v1.9";
-var PP_CHUNK_VERSION = "1.9"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
+/* ============ PrettyPort PP v2.0 — data + pure helpers (testable in Node) ============ */
+var PP_VERSION = "PrettyPort PP v2.0";
+var PP_CHUNK_VERSION = "2.0"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
 var DICT = [
 {n:"Moisturiser",c:"Skincare",step:3,what:"A cream or gel that adds water and seals it into the skin.",use:"Stops skin feeling dry, tight or flaky, and helps makeup sit smoothly instead of clinging to dry patches.",how:"After cleansing (and serum), smooth a pea-to-coin amount over the whole face, morning and night.",result:"Skin feels soft and comfortable; foundation goes on more evenly."},
 {n:"Serum",c:"Skincare",step:2,what:"A thin, concentrated liquid with active ingredients (for example vitamin C or hyaluronic acid). It is the one sometimes mis-heard as “syrup”.",use:"Targets one concern — dullness, dryness, dark spots — with a stronger dose than a cream.",how:"A few drops pressed into clean skin before moisturiser. A little goes a long way.",result:"Over weeks, skin can look brighter or more hydrated, depending on the type."},
@@ -707,7 +710,7 @@ function parseDraft(text){
     var out=makeDraft(d);
     if(!out.brand&&!out.type&&!out.name&&!out.shade&&!out.note&&!out.img&&!out.photo)return null;
     return out;}catch(e){return null;}}
-function seedState(){return {profile:null,settings:defaultAppearance(),customBrands:[],customTypes:[],friends:[],
+function seedState(){return {profile:null,settings:defaultAppearance(),cloud:defaultCloudState(),customBrands:[],customTypes:[],friends:[],
  items:[
   {id:uid(),owner:"main",brand:"Rom&nd",type:"Lip Gloss / Tint",name:"Juicy Lasting Tint",shade:"06 Fig Fig",note:"Example — an everyday lip colour.",photo:"",img:"p:romand-juicy-lasting-tint",example:true},
   {id:uid(),owner:"main",brand:"Make Up For Ever",type:"Foundation",name:"HD Skin Foundation",shade:"Warm 2",note:"Example — check the shade number on the bottle.",photo:"",img:"p:make-up-for-ever-hd-skin-foundation",example:true},
@@ -726,6 +729,7 @@ function seedState(){return {profile:null,settings:defaultAppearance(),customBra
     {label:"Others",brand:"Rare Beauty",text:"Soft Pinch Blush, Happy"}]}]};}
 function normalizeState(state){
   state.settings=normalizeAppearance(state.settings);
+  state.cloud=normalizeCloudState(state.cloud);
   if(state.profile)state.profile.decor=normalizeCardDecor(state.profile.decor);
   (state.items||[]).forEach(function(i){i.owner="main";backfillItemPhoto(i);});
   (state.friends||[]).forEach(function(f){f.decor=normalizeCardDecor(f.decor);
@@ -885,7 +889,7 @@ function serializeBackup(state){return JSON.stringify({app:"PrettyPort",kind:"ba
 function parseBackup(text){var data=JSON.parse(text);
   if(!data||data.app!=="PrettyPort"||!data.state)throw new Error("That file is not a PrettyPort backup.");
   var s=data.state;
-  return normalizeState({profile:s.profile||null,settings:s.settings,items:s.items||[],posts:s.posts||[],friends:s.friends||[],
+  return normalizeState({profile:s.profile||null,settings:s.settings,cloud:s.cloud,items:s.items||[],posts:s.posts||[],friends:s.friends||[],
     customBrands:s.customBrands||[],customTypes:s.customTypes||[]});}
 function productCount(){return BRANDS.reduce(function(a,b){return a+b.products.length;},0);}
 /* database selection helpers: brand -> types it really has -> products */
@@ -910,7 +914,39 @@ function filterBrands(query,country){query=String(query||"").trim().toLowerCase(
     if(!query)return true;
     return (b.name+" "+b.country+" "+(b.knownFor||"")+" "+b.products.map(function(p){return p.name;}).join(" ")).toLowerCase().indexOf(query)>=0;});}
 function colourCount(){return COLOUR_GROUPS.reduce(function(a,g){return a+g.items.length;},0);}
-globalThis.PP={PP_VERSION:PP_VERSION,DICT:DICT,BRANDS:BRANDS,normalizeState:normalizeState,shelfGroupFor:shelfGroupFor,SHELF_GROUPS:SHELF_GROUPS,COLOUR_GROUPS:COLOUR_GROUPS,seedState:seedState,clearExamples:clearExamples,
+
+/* ---- cloud account helpers (v2.0) ----
+   Supabase project PrettyPort (Singapore). The publishable key is safe to
+   ship in the app: row-level security decides who can see what. There is
+   deliberately no secret/service key anywhere in this file. */
+var PP_SUPABASE_URL="https://rutfkzayublderwqkwsj.supabase.co";
+var PP_SUPABASE_KEY="sb_publishable_sRVzfZlTZ4oxNYTHFCfp7A_qdU1Wxf0";
+function normalizeUsername(v){
+  return String(v||"").trim().replace(/^@/,"").toLowerCase();}
+function validUsername(v){return /^[a-z0-9_.]{3,24}$/.test(normalizeUsername(v));}
+function itemDedupeKey(i){
+  i=i||{};
+  return [i.brand,i.name||i.type,i.shade].map(function(x){
+    return String(x||"").trim().toLowerCase();}).join("|");}
+function formatBytes(n){
+  n=Math.max(0,Number(n)||0);
+  if(n<1024)return Math.round(n)+" B";
+  if(n<1024*1024)return (n/1024).toFixed(n<10240?1:0)+" KB";
+  return (n/(1024*1024)).toFixed(n<10*1024*1024?1:0)+" MB";}
+function quotaPct(used,quota){
+  if(!quota)return 0;
+  return Math.min(100,Math.round(100*(Number(used)||0)/quota));}
+function defaultCloudState(){
+  return {shareProfile:false,shareBox:false,storageUsed:0,mergedFor:"",sizes:{}};}
+function normalizeCloudState(c){
+  var out=defaultCloudState();
+  if(!c||typeof c!=="object")return out;
+  out.shareProfile=!!c.shareProfile;out.shareBox=!!c.shareBox;
+  out.storageUsed=Math.max(0,Number(c.storageUsed)||0);
+  out.mergedFor=typeof c.mergedFor==="string"?c.mergedFor:"";
+  if(c.sizes&&typeof c.sizes==="object")out.sizes=c.sizes;
+  return out;}
+globalThis.PP={PP_VERSION:PP_VERSION,PP_SUPABASE_URL:PP_SUPABASE_URL,normalizeUsername:normalizeUsername,validUsername:validUsername,itemDedupeKey:itemDedupeKey,formatBytes:formatBytes,quotaPct:quotaPct,normalizeCloudState:normalizeCloudState,DICT:DICT,BRANDS:BRANDS,normalizeState:normalizeState,shelfGroupFor:shelfGroupFor,SHELF_GROUPS:SHELF_GROUPS,COLOUR_GROUPS:COLOUR_GROUPS,seedState:seedState,clearExamples:clearExamples,
  hasExamples:hasExamples,registerBrand:registerBrand,registerType:registerType,allBrandNames:allBrandNames,
  allTypeNames:allTypeNames,filterDict:filterDict,filledRows:filledRows,buildShareText:buildShareText,
  encodeProfileCode:encodeProfileCode,decodeProfileCode:decodeProfileCode,serializeBackup:serializeBackup,
@@ -1006,7 +1042,9 @@ function renderBox(){
   '<button class="drawer" onclick="PPapp.addItemForm()"><span class="knob"></span>Drawer · Add</button></div></div>'+
   (loadDraft()?'<div class="card"><b>Unfinished item</b><p class="smallprint">You started adding an item earlier. Nothing you typed was lost.</p><button class="btn pink block" onclick="PPapp.addItemForm()">Continue adding it</button></div>':"")+
   '<button class="btn pink block" onclick="PPapp.addItemForm()">+ Add to box</button>'+
-  '<p class="smallprint" style="margin-top:12px">Tap any product on a shelf to see its name and details, or delete it. Your box is saved on this phone.</p>';}
+  '<p class="smallprint" style="margin-top:12px">Tap any product on a shelf to see its name and details, or delete it. '+
+  (cloudSignedIn()?'Your box is saved on this phone and synced to your account.'
+                  :'Your box is saved on this phone. Log in in Profile to sync it across phones.')+'</p>';}
 var pendingItemPhoto="";var pendingItemImg="";
 function pickerHTML(id,label,options,optional){return '<label class="f" for="'+id+'">'+label+(optional?' <span class="opt">(optional)</span>':"")+'</label>'+
  '<select id="'+id+'" onchange="PPapp.pickerOther(\''+id+'\')"><option value="">Choose…</option>'+
@@ -1074,7 +1112,7 @@ function pickSuggestion(i){var x=currentSuggestions[i];if(!x)return;
 
 function applyToItem(found){
   var i=state.items.filter(function(x){return x.id===finderItemId;})[0];if(!i)return;
-  applyFoundPhoto(i,found);save();closeSheet();render();
+  applyFoundPhoto(i,found);save();cloudSyncItem(i);closeSheet();render();
   toast("Photo added — "+(i.name||i.type)+" now stands on your shelf with its real photo.");}
 function findPhotoForm(id){var i=state.items.filter(function(x){return x.id===id;})[0];if(!i)return;
   pick={brand:brandByName(i.brand)||null,type:null,product:null,shade:"",q:"",brandQ:"",applyItemId:id};
@@ -1168,9 +1206,10 @@ function confirmPick(){var b=pick.brand,pr=pick.product;if(!b||!pr)return;
   var shadeEl=document.getElementById("pickShadeText");
   var shade=shadeEl?shadeEl.value.trim():pick.shade;
   var note=(document.getElementById("pickNote")||{}).value||"";
-  state.items.push({id:uid(),owner:"main",brand:b.name,type:pr.type,name:pr.name,
-    shade:shade,note:note.trim(),photo:"",img:pr.img,example:false});
-  clearDraft();save();closeSheet();go("box");
+  var picked={id:uid(),owner:"main",brand:b.name,type:pr.type,name:pr.name,
+    shade:shade,note:note.trim(),photo:"",img:pr.img,example:false};
+  state.items.push(picked);
+  clearDraft();save();cloudSyncItem(picked);closeSheet();go("box");
   toast(pr.name+" is standing on the "+shelfGroupFor(pr.type)+" shelf.");}
 
 function manualAddForm(){finderMode="add";finderItemId="";currentSuggestions=[];currentObf=[];
@@ -1211,10 +1250,11 @@ function saveItem(){var name=document.getElementById("itName").value.trim();
   if(!name&&!type){toast("Give it a product name or a type first.");return;}
   registerBrand(state,brand);registerType(state,type);
   var img=pendingItemPhoto?"":(pendingItemImg||matchPhotoKey(brand,name));
-  state.items.push({id:uid(),owner:"main",brand:brand,type:type,name:name,
+  var manual={id:uid(),owner:"main",brand:brand,type:type,name:name,
     shade:document.getElementById("itShade").value.trim(),
-    note:document.getElementById("itNote").value.trim(),photo:pendingItemPhoto,img:img,example:false});
-  clearDraft();save();closeSheet();render();
+    note:document.getElementById("itNote").value.trim(),photo:pendingItemPhoto,img:img,example:false};
+  state.items.push(manual);
+  clearDraft();save();cloudSyncItem(manual);closeSheet();render();
   toast(img||pendingItemPhoto
     ? "Saved — it is standing on the "+shelfGroupFor(type)+" shelf with its real photo."
     : "Saved on the "+shelfGroupFor(type)+" shelf. Tap it any time and choose Find photo.");}
@@ -1230,8 +1270,11 @@ function itemDetail(id){var i=state.items.filter(function(x){return x.id===id;})
   '<div style="margin-top:18px"><button class="btn pink block" onclick="PPapp.findPhotoForm(\''+i.id+'\')">'+
   (itemPhotoSrc(i)?"Change photo from database":"Find photo in database")+'</button></div>'+
   '<div style="margin-top:10px"><button class="btn danger block" onclick="PPapp.deleteItem(\''+i.id+'\')">Delete this item</button></div>');}
-function deleteItem(id){state.items=state.items.filter(function(i){return i.id!==id;});
-  save();closeSheet();render();toast("Item deleted.");}
+function deleteItem(id){
+  var gone=state.items.filter(function(i){return i.id===id;})[0];
+  state.items=state.items.filter(function(i){return i.id!==id;});
+  save();if(gone)cloudDeleteItemRow(gone.cloudId,gone.cloudPhotoPath,gone.cloudPhotoSize);
+  closeSheet();render();toast("Item deleted.");}
 function clearEx(){clearExamples(state);save();render();toast("Examples cleared. The box is yours now.");}
 /* ---------- Dictionary ---------- */
 function dictListHTML(){var list=filterDict(ui.dictQ,ui.dictCat);
@@ -1331,9 +1374,10 @@ function renderProduct(){var b=brandByName(ui.brand),pr=currentProduct();
 function pickShade(n){ui.shade=n;render();}
 function addThisToBox(){var b=ui.brand,pr=currentProduct(),shade=ui.shade;
   if(!pr)return;
-  state.items.push({id:uid(),owner:"main",brand:b,type:pr.type,name:pr.name,
-    shade:shade||"",note:"",photo:"",img:pr.img,example:false});
-  save();go("box");toast(pr.name+" is standing on the "+shelfGroupFor(pr.type)+" shelf.");}
+  var added={id:uid(),owner:"main",brand:b,type:pr.type,name:pr.name,
+    shade:shade||"",note:"",photo:"",img:pr.img,example:false};
+  state.items.push(added);
+  save();cloudSyncItem(added);go("box");toast(pr.name+" is standing on the "+shelfGroupFor(pr.type)+" shelf.");}
 /* ---------- Colours ---------- */
 function renderColours(){
   view.innerHTML='<h2>Colour board</h2><p class="lead">Every colour with its number, so “Warm 2” or “L04” stops being a mystery. Tap any swatch for detail.</p>'+
@@ -1376,11 +1420,25 @@ function postHTML(p){var rows=filledRows(p);
   (rows.length?'<button class="btn small" onclick="PPapp.sharePost(\''+p.id+'\')">Share brands used</button>':"")+
   '<button class="btn ghost small" onclick="PPapp.deletePost(\''+p.id+'\')">Delete post</button></div></article>';}
 function renderFeed(){
+  var signedIn=cloudSignedIn();
+  if(signedIn&&cloud.feed===null&&!cloud.feedLoading&&!cloud.feedError)cloudLoadFeed();
+  var cloudSection="";
+  if(signedIn){
+    cloudSection='<h3>Friends &amp; public feed</h3>'+
+    (cloud.feedError?'<div class="empty">'+esc(cloud.feedError)+
+     '<div style="margin-top:10px"><button class="btn ghost small" onclick="PPapp.cloudRetryFeed()">Try again</button></div></div>':
+     cloud.feed===null?'<div class="empty">Loading your feed…</div>':
+     cloud.feed.length?cloud.feed.map(cloudPostHTML).join(""):
+     '<div class="empty">No cloud posts yet. Post today’s makeup, or add friends in Profile to see theirs.</div>');
+  }
   view.innerHTML='<h2>Feed</h2><p class="lead">Post today’s makeup look, choose what you used, and share the brands. Every row is optional — foundation only, lips only, or everything.</p>'+
   '<button class="btn pink block" onclick="PPapp.composeForm()">+ Post today’s makeup</button>'+
-  (hasExamples(state)?'<p class="smallprint" style="margin-top:12px">Posts marked “Example” are samples with drawn illustrations, not real people. <button class="removerow" onclick="PPapp.clearEx()">Clear examples</button></p>':"")+
-  (state.posts.length?state.posts.map(postHTML).join(""):'<div class="empty">No posts yet. Tap “Post today’s makeup” to add the first one.</div>')+
-  '<p class="smallprint" style="margin-top:16px">In v1 your posts live on this phone only — friends see your makeup box through your QR code on the Profile page. A shared online feed with accounts is phase two.</p>';}
+  (signedIn?'<p class="smallprint" style="margin-top:12px">You are logged in — new posts go to your account feed. Choose who sees each post when you write it.</p>'
+           :'<p class="smallprint" style="margin-top:12px">You are not logged in, so posts stay <b>on this phone only</b>. Create a free account in Profile to share with friends.</p>')+
+  cloudSection+
+  '<h3>'+(signedIn?"Saved on this phone":"On this phone only")+'</h3>'+
+  (hasExamples(state)?'<p class="smallprint">Posts marked “Example” are samples with drawn illustrations, not real people. <button class="removerow" onclick="PPapp.clearEx()">Clear examples</button></p>':"")+
+  (state.posts.length?state.posts.map(postHTML).join(""):'<div class="empty">No on-phone posts yet.</div>');}
 var pendingPostPhoto="",rowSeq=0;
 function makeupRowHTML(label,removable){rowSeq++;var id="row"+rowSeq;
   var brands=allBrandNames(state);
@@ -1404,6 +1462,10 @@ function composeForm(){pendingPostPhoto="";
   makeupRowHTML("Foundation",false)+makeupRowHTML("Eyeliner",false)+
   makeupRowHTML("Lips",false)+makeupRowHTML("Others",true)+'</div>'+
   '<button class="btn ghost block" onclick="PPapp.addOthersRow()">+ Add another Others row</button>'+
+  (cloudSignedIn()?'<label class="f" for="postVisibility">Who can see this post?</label>'+
+   '<select id="postVisibility"><option value="friends">Friends only</option>'+
+   '<option value="public">Public — anyone logged in</option>'+
+   '<option value="private">Private — only me</option></select>':"")+
   '<div style="margin-top:16px"><button class="btn pink block" onclick="PPapp.savePost()">Post it</button></div>');
   document.getElementById("postPhoto").addEventListener("change",function(e){
     fileToPhoto(e.target.files[0],900,function(d){pendingPostPhoto=d;
@@ -1421,9 +1483,23 @@ function savePost(){var rows=[];
   var caption=document.getElementById("postCaption").value.trim();
   if(!pendingPostPhoto&&!caption&&!filledRows({rows:rows}).length){
     toast("Add a photo, a caption, or one makeup row first.");return;}
+  if(cloudSignedIn()){
+    var visEl=document.getElementById("postVisibility");
+    var visibility=visEl?visEl.value:"friends";
+    var photo=pendingPostPhoto;
+    closeSheet();toast("Posting to your account…");
+    cloudSavePost(rows,caption,photo,visibility).then(function(){
+      toast("Posted to your feed.");render();
+    }).catch(function(e){
+      state.posts.unshift({id:uid(),author:(state.profile&&state.profile.name)||"You",
+        caption:caption,photo:photo,art:1,example:false,rows:rows});
+      save();render();
+      toast("Cloud post failed ("+e.message+") — saved on this phone instead.");});
+    return;
+  }
   state.posts.unshift({id:uid(),author:(state.profile&&state.profile.name)||"You",
     caption:caption,photo:pendingPostPhoto,art:1,example:false,rows:rows});
-  save();closeSheet();render();toast("Posted to your feed.");}
+  save();closeSheet();render();toast("Posted on this phone.");}
 function deletePost(id){state.posts=state.posts.filter(function(p){return p.id!==id;});
   save();render();toast("Post deleted.");}
 function sharePost(id){var p=state.posts.filter(function(x){return x.id===id;})[0];if(!p)return;
@@ -1540,7 +1616,7 @@ function setDecor(group,value){
   state.profile.decor=normalizeCardDecor(d);save();
   var top=sheet.scrollTop;sheet.innerHTML='<button class="x" aria-label="Close" onclick="PPapp.closeSheet()">✕</button>'+decorateSheetHTML();
   sheet.scrollTop=top;}
-function doneDecorate(){closeSheet();render();toast("Card design saved.");}
+function doneDecorate(){closeSheet();render();cloudSyncProfile();toast("Card design saved.");}
 /* ---- download / share the card as an image (canvas) ---- */
 function loadCardImage(src){
   return new Promise(function(resolve){
@@ -1713,14 +1789,16 @@ function shareCard(){
   .catch(function(){toast("Card image could not be made.");});}
 function renderProfile(){var p=state.profile;
   if(!p){view.innerHTML='<h2>Profile</h2><p class="lead">Create your profile card so anyone can scan your QR code and see the makeup in your box. PrettyPort is for girls and boys — anyone who uses makeup. Only your name is required — then decorate your card your way.</p>'+
-    profileFormHTML({},true)+
+    accountHTML()+
+    '<h3>Or just on this phone</h3>'+profileFormHTML({},true)+
     '<div style="margin-top:20px"><button class="btn pink block" onclick="PPapp.createProfile()">Create profile</button></div>'+
     scanSectionHTML()+friendsHTML()+backupHTML()+updateHTML()+versionFooter();
     bindProfilePhoto();return;}
   var myItems=state.items.filter(function(i){return !i.example;});
   view.innerHTML='<h2>My profile card</h2>'+
   '<p class="lead">Your shareable PrettyPort card. A friend scans the QR code on the card (PrettyPort → Profile → Scan) and sees your name and the '+myItems.length+' item(s) in your cosmetic box, with your card design.</p>'+
-  profileCardHTML(p,myItems,{qr:true})+
+  accountHTML()+
+  profileCardHTML(Object.assign({},p,{photo:p.photo||cloud.avatarUrl}),myItems,{qr:true})+
   '<div id="qrMsg" class="smallprint" style="text-align:center"></div>'+
   '<div class="rowflex" style="margin-top:12px">'+
   '<button class="btn pink" style="flex:1" onclick="PPapp.openDecorate()">Decorate card</button>'+
@@ -1748,8 +1826,10 @@ function checkUpdates(){save();toast("Checking for updates…");
       setTimeout(function(){location.reload();},700);});
   }).catch(function(){location.reload();});}
 function versionFooter(){return '<footer class="ver">'+PP_VERSION+'<br>'+
-  'Account and data live on this phone only. Cloud accounts and sync across phones (like Certport) are phase two — '+
-  'use Export backup below before changing phone.</footer>';}
+  (cloudSignedIn()?
+    'Logged in — your profile and box sync to your account, and stay on this phone too. Export backup still works any time.':
+    'No account needed: your data lives on this phone only. Create a free account above to sync across phones — or Export backup before changing phone.')+
+  '</footer>';}
 function drawQR(){var code=encodeProfileCode(state);
   var ta=document.getElementById("myCode");if(ta)ta.value=code;
   var target=document.getElementById("qrTarget"),msg=document.getElementById("qrMsg");
@@ -1771,7 +1851,8 @@ function createProfile(){var name=document.getElementById("pfName").value.trim()
     title:document.getElementById("pfTitle").value.trim(),
     bio:document.getElementById("pfBio").value.trim(),photo:pendingProfilePhoto||"",
     decor:defaultCardDecor(),createdAt:new Date().toISOString().slice(0,10)};
-  save();render();toast("Profile created. Decorate your card below.");}
+  save();cloudSyncProfile();cloudUploadAvatar();
+  render();toast("Profile created. Decorate your card below.");}
 function editProfile(){var p=state.profile;
   openSheet('<h3>Edit profile</h3>'+profileFormHTML(p,false)+
   '<div class="rowflex" style="margin-top:20px"><button class="btn pink" style="flex:1" onclick="PPapp.saveProfile()">Save</button>'+
@@ -1785,7 +1866,8 @@ function saveProfile(){var name=document.getElementById("pfName").value.trim();
     bio:document.getElementById("pfBio").value.trim(),
     photo:pendingProfilePhoto!==null?pendingProfilePhoto:(old.photo||""),
     decor:normalizeCardDecor(old.decor),createdAt:old.createdAt||""};
-  save();closeSheet();render();toast("Profile saved.");}
+  save();cloudSyncProfile();cloudUploadAvatar();
+  closeSheet();render();toast("Profile saved.");}
 function scanSectionHTML(){return '<h3>Scan a friend’s QR code</h3>'+
  '<p class="smallprint">Scan a friend’s PrettyPort QR code to see the makeup in their box. '+
  'When you tap “Start camera”, your phone will ask for camera permission. On iPhone that prompt shows the website address '+
@@ -1875,6 +1957,885 @@ function startScan(){var video=document.getElementById("scanVideo"),msg=document
       document.head.appendChild(s);}
   }).catch(function(){msg.textContent="Camera permission was not given. You can paste their text code below instead.";});}
 
+/* ---------- Cloud account (v2.0, Supabase REST) ----------
+   Local-only mode is the default and keeps working signed-out (box,
+   examples, QR phone-to-phone). Signing in adds: profile + box sync,
+   friends by username, and a shared feed. Only the publishable key is
+   in the app; row-level security in Supabase protects the data.
+   Session tokens live in their own localStorage key, never in backups. */
+var SESSIONKEY="prettyport-session-v1";
+var PENDINGKEY="prettyport-pending-profile-v1";
+var cloud={session:null,profile:null,friends:[],requests:[],sent:[],
+  feed:null,feedLoading:false,feedError:"",busy:false,msg:"",
+  searchResult:null,searchMsg:"",quota:31457280,avatarUrl:"",mergeSnoozed:false};
+function cloudUid(){return cloud.session&&cloud.session.user?cloud.session.user.id:"";}
+function cloudEmail(){return cloud.session&&cloud.session.user?(cloud.session.user.email||""):"";}
+function cloudSignedIn(){return !!cloudUid();}
+function cloudSaveSession(s){
+  cloud.session=s;
+  try{if(s)localStorage.setItem(SESSIONKEY,JSON.stringify(s));
+      else localStorage.removeItem(SESSIONKEY);}catch(e){}}
+function cloudLoadSession(){
+  /* Email-confirmation links land back here with tokens in the URL hash. */
+  try{
+    if(location.hash&&location.hash.indexOf("access_token=")>=0){
+      var h={};location.hash.slice(1).split("&").forEach(function(kv){
+        var i=kv.indexOf("=");if(i>0)h[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));});
+      if(h.access_token){
+        cloudSaveSession({access_token:h.access_token,refresh_token:h.refresh_token||"",
+          expires_at:Math.floor(Date.now()/1000)+(parseInt(h.expires_in,10)||3600),user:null});
+        history.replaceState(null,"",location.pathname+location.search);
+        setTimeout(function(){toast("Email confirmed — welcome to PrettyPort.");},600);
+      }
+    }
+  }catch(e){}
+  if(!cloud.session){
+    try{var raw=localStorage.getItem(SESSIONKEY);
+      if(raw)cloud.session=JSON.parse(raw);}catch(e){cloud.session=null;}
+  }
+  return cloud.session;}
+function sbHeaders(extra){
+  var h={"apikey":PP_SUPABASE_KEY,
+    "Authorization":"Bearer "+((cloud.session&&cloud.session.access_token)||PP_SUPABASE_KEY)};
+  if(extra)Object.keys(extra).forEach(function(k){h[k]=extra[k];});
+  return h;}
+function sbError(data,status){
+  if(data&&(data.message||data.msg||data.error_description||data.error))
+    return new Error(data.message||data.msg||data.error_description||data.error);
+  return new Error("Cloud request failed ("+status+"). Check your connection and try again.");}
+function sbFetch(path,opts,retried){
+  opts=opts||{};
+  var init={method:opts.method||"GET",headers:sbHeaders(opts.headers)};
+  if(opts.body!==undefined){
+    if(typeof opts.body==="string"||opts.body instanceof Blob)init.body=opts.body;
+    else{init.body=JSON.stringify(opts.body);
+      if(!init.headers["Content-Type"])init.headers["Content-Type"]="application/json";}
+  }
+  return fetch(PP_SUPABASE_URL+path,init).then(function(res){
+    if(res.status===401&&cloud.session&&cloud.session.refresh_token&&!retried){
+      return cloudRefresh().then(function(){return sbFetch(path,opts,true);});
+    }
+    if(res.status===204)return null;
+    return res.text().then(function(text){
+      var data=null;try{data=text?JSON.parse(text):null;}catch(e){}
+      if(!res.ok)throw sbError(data,res.status);
+      return data;});
+  });}
+function cloudRefresh(){
+  var rt=cloud.session&&cloud.session.refresh_token;
+  if(!rt)return Promise.reject(new Error("Session expired. Please log in again."));
+  return fetch(PP_SUPABASE_URL+"/auth/v1/token?grant_type=refresh_token",{
+    method:"POST",
+    headers:{"apikey":PP_SUPABASE_KEY,"Content-Type":"application/json"},
+    body:JSON.stringify({refresh_token:rt})}).then(function(res){
+    return res.json().catch(function(){return null;}).then(function(data){
+      if(!res.ok||!data||!data.access_token){
+        cloudSaveSession(null);cloud.profile=null;
+        throw sbError(data,res.status);}
+      cloudSaveSession({access_token:data.access_token,
+        refresh_token:data.refresh_token||rt,
+        expires_at:data.expires_at||(Math.floor(Date.now()/1000)+(data.expires_in||3600)),
+        user:data.user||(cloud.session&&cloud.session.user)||null});
+      return cloud.session;});});}
+function cloudEnsureUser(){
+  if(!cloud.session)return Promise.resolve(null);
+  if(cloud.session.user&&cloud.session.user.id)return Promise.resolve(cloud.session.user);
+  return sbFetch("/auth/v1/user").then(function(u){
+    cloud.session.user=u;cloudSaveSession(cloud.session);return u;});}
+function cloudInit(){
+  cloudLoadSession();
+  if(!cloud.session)return;
+  cloudEnsureUser().then(function(){return cloudAfterLogin(false);})
+    .catch(function(e){
+      if(!cloud.session){cloud.msg="Your session expired — please log in again.";}
+      if(ui.tab==="profile"||ui.tab==="feed")render();});
+}
+/* ----- profile + box sync ----- */
+function cloudProfilePayload(){
+  var p=state.profile||{},d=normalizeCardDecor(p.decor);
+  var username=normalizeUsername(p.username);
+  return {id:cloudUid(),
+    username:validUsername(username)?username:null,
+    display_name:(p.name||"").slice(0,80),
+    bio:(p.bio||"").slice(0,160),
+    card_theme:d.theme,card_ribbon:d.ribbon,card_frame:d.frame,card_accent:d.accent,
+    share_profile:!!state.cloud.shareProfile,
+    share_box:!!state.cloud.shareBox,
+    updated_at:new Date().toISOString()};}
+function cloudFetchMyProfile(){
+  return sbFetch("/rest/v1/profiles?id=eq."+cloudUid()+"&select=*").then(function(rows){
+    return rows&&rows.length?rows[0]:null;});}
+function cloudEnsureProfile(){
+  return cloudFetchMyProfile().then(function(row){
+    if(row){cloud.profile=row;return row;}
+    var pending={};
+    try{pending=JSON.parse(localStorage.getItem(PENDINGKEY)||"{}");}catch(e){}
+    if(!state.profile&&(pending.name||cloudEmail())){
+      state.profile={name:pending.name||cloudEmail().split("@")[0],
+        username:pending.username||"",title:"",bio:"",photo:"",
+        decor:defaultCardDecor(),createdAt:new Date().toISOString().slice(0,10)};
+      save();}
+    var payload=cloudProfilePayload();
+    if(!payload.display_name)payload.display_name=cloudEmail().split("@")[0];
+    return sbFetch("/rest/v1/profiles",{method:"POST",
+      headers:{"Prefer":"return=representation"},body:payload})
+      .then(function(rows){cloud.profile=rows[0];return rows[0];})
+      .catch(function(e){
+        /* Username may already be taken: retry without it, never block login. */
+        if(payload.username){
+          payload.username=null;
+          return sbFetch("/rest/v1/profiles",{method:"POST",
+            headers:{"Prefer":"return=representation"},body:payload})
+            .then(function(rows){cloud.profile=rows[0];
+              toast("That username is taken — pick another in Edit profile.");return rows[0];});
+        }
+        throw e;});
+  });}
+function cloudApplyProfile(row){
+  if(!row)return;
+  state.cloud.shareProfile=!!row.share_profile;
+  state.cloud.shareBox=!!row.share_box;
+  state.cloud.storageUsed=row.storage_used_bytes||0;
+  var merged=state.cloud.mergedFor===cloudUid();
+  if(!state.profile||merged){
+    var old=state.profile||{};
+    state.profile={name:row.display_name||old.name||"",
+      username:row.username||old.username||"",
+      title:old.title||"",bio:row.bio||"",
+      photo:old.photo||"",
+      decor:normalizeCardDecor({theme:row.card_theme,ribbon:row.card_ribbon,
+        frame:row.card_frame,accent:row.card_accent}),
+      createdAt:old.createdAt||(row.created_at||"").slice(0,10)};
+  }
+  save();
+  if(row.avatar_path){
+    cloudSignedUrl(row.avatar_path).then(function(url){
+      cloud.avatarUrl=url;
+      if(ui.tab==="profile")render();}).catch(function(){});}
+}
+function cloudSyncProfile(){
+  if(!cloudSignedIn()||!state.profile)return Promise.resolve();
+  if(state.profile.username&&!validUsername(state.profile.username))
+    toast("Username needs 3–24 letters, numbers, dots or underscores for friends to find you.");
+  var payload=cloudProfilePayload();
+  var check=Promise.resolve(true);
+  if(payload.username&&(!cloud.profile||cloud.profile.username!==payload.username)){
+    check=sbFetch("/rest/v1/rpc/username_available",
+      {method:"POST",body:{candidate:payload.username}})
+      .then(function(ok){
+        if(ok!==true){toast("Username @"+payload.username+" is taken — your cloud profile kept its old username.");
+          delete payload.username;}
+        return true;}).catch(function(){return true;});
+  }
+  return check.then(function(){
+    return sbFetch("/rest/v1/profiles?id=eq."+cloudUid(),{method:"PATCH",
+      headers:{"Prefer":"return=representation"},body:payload});
+  }).then(function(rows){
+    if(rows&&rows.length)cloud.profile=rows[0];
+  }).catch(function(e){toast("Cloud sync: "+e.message);});
+}
+function cloudItemPayload(i,sortOrder){
+  return {user_id:cloudUid(),
+    product_key:imgKey(i.img)||null,
+    brand:(i.brand||"").slice(0,120),name:(i.name||i.type||"Item").slice(0,200),
+    type:(i.type||"").slice(0,80),shade:(i.shade||"").slice(0,120),
+    note:(i.note||"").slice(0,500),
+    custom_photo_path:i.cloudPhotoPath||null,
+    sort_order:sortOrder||0,updated_at:new Date().toISOString()};}
+function cloudUploadItemPhoto(i){
+  if(!i.photo||i.photo.indexOf("data:")!==0||i.cloudPhotoPath)return Promise.resolve();
+  var path=cloudUid()+"/box/"+(i.cloudId||i.id)+".jpg";
+  return cloudUploadPhoto(i.photo,path).then(function(size){
+    i.cloudPhotoPath=path;i.cloudPhotoSize=size;save();});}
+function cloudSyncItem(i){
+  if(!cloudSignedIn()||!i||i.example)return Promise.resolve();
+  var sortOrder=state.items.filter(function(x){return !x.example;}).indexOf(i);
+  return cloudUploadItemPhoto(i).then(function(){
+    if(i.cloudId){
+      return sbFetch("/rest/v1/box_items?id=eq."+i.cloudId,{method:"PATCH",
+        body:cloudItemPayload(i,sortOrder)});
+    }
+    return sbFetch("/rest/v1/box_items",{method:"POST",
+      headers:{"Prefer":"return=representation"},body:cloudItemPayload(i,sortOrder)})
+      .then(function(rows){if(rows&&rows.length){i.cloudId=rows[0].id;save();}});
+  }).catch(function(e){toast("Box sync: "+e.message);});
+}
+function cloudDeleteItemRow(cloudId,photoPath,photoSize){
+  if(!cloudSignedIn()||!cloudId)return;
+  sbFetch("/rest/v1/box_items?id=eq."+cloudId,{method:"DELETE"})
+    .then(function(){
+      if(photoPath)return cloudDeletePhoto(photoPath,photoSize);
+    }).catch(function(e){toast("Box sync: "+e.message);});
+}
+function cloudPullBox(){
+  return sbFetch("/rest/v1/box_items?user_id=eq."+cloudUid()+
+    "&select=*&order=sort_order.asc,created_at.asc").then(function(rows){
+    rows=rows||[];
+    var byId={},byKey={};
+    rows.forEach(function(r){byId[r.id]=r;byKey[itemDedupeKey(r)]=r;});
+    var merged=state.cloud.mergedFor===cloudUid();
+    /* Items deleted on another phone disappear here too (only after the
+       first merge, so a first login can never wipe the on-phone box). */
+    if(merged){
+      state.items=state.items.filter(function(i){
+        return i.example||!i.cloudId||byId[i.cloudId];});
+    }
+    state.items.forEach(function(i){
+      if(i.example||i.cloudId)return;
+      var r=byKey[itemDedupeKey(i)];
+      if(r){i.cloudId=r.id;i.cloudPhotoPath=r.custom_photo_path||i.cloudPhotoPath||"";}
+    });
+    var localCloudIds={};
+    state.items.forEach(function(i){if(i.cloudId)localCloudIds[i.cloudId]=1;});
+    var jobs=[];
+    rows.forEach(function(r){
+      if(localCloudIds[r.id])return;
+      var item={id:uid(),owner:"main",cloudId:r.id,brand:r.brand||"",
+        type:r.type||"",name:r.name||"",shade:r.shade||"",note:r.note||"",
+        photo:"",img:imgKey(r.product_key||""),
+        cloudPhotoPath:r.custom_photo_path||"",example:false};
+      state.items.push(item);
+      if(r.custom_photo_path){
+        jobs.push(cloudSignedUrl(r.custom_photo_path).then(function(url){
+          item.photo=url;}).catch(function(){}));}
+    });
+    save();
+    return Promise.all(jobs);
+  });}
+function cloudPushAll(){
+  if(!cloudSignedIn())return Promise.resolve();
+  cloud.busy=true;render();
+  return cloudSyncProfile()
+    .then(function(){return cloudPullBox();})
+    .then(function(){
+      var items=state.items.filter(function(i){return !i.example;});
+      var chain=Promise.resolve(),added=0;
+      items.forEach(function(i){
+        chain=chain.then(function(){
+          var wasNew=!i.cloudId;
+          return cloudSyncItem(i).then(function(){if(wasNew&&i.cloudId)added++;});});
+      });
+      return chain.then(function(){return added;});
+    })
+    .then(function(added){
+      state.cloud.mergedFor=cloudUid();save();
+      cloud.busy=false;
+      toast("Your box is in your account now ("+added+" item(s) uploaded). It stays on this phone too.");
+      render();
+    })
+    .catch(function(e){cloud.busy=false;toast("Upload: "+e.message);render();});
+}
+function cloudSyncNow(){
+  if(!cloudSignedIn())return;
+  cloud.busy=true;render();
+  cloudEnsureProfile()
+    .then(function(row){cloudApplyProfile(row);return cloudSyncProfile();})
+    .then(function(){return cloudPullBox();})
+    .then(function(){
+      var items=state.items.filter(function(i){return !i.example;});
+      var chain=Promise.resolve();
+      items.forEach(function(i){chain=chain.then(function(){return cloudSyncItem(i);});});
+      return chain;})
+    .then(function(){return cloudLoadFriends();})
+    .then(function(){
+      cloud.busy=false;toast("Synced with your account.");render();})
+    .catch(function(e){cloud.busy=false;toast("Sync: "+e.message);render();});
+}
+function cloudAfterLogin(announce){
+  return cloudEnsureProfile().then(function(row){
+    cloudApplyProfile(row);
+    return Promise.all([cloudPullBox().catch(function(){}),
+      cloudLoadFriends().catch(function(){}),
+      sbFetch("/rest/v1/rpc/storage_quota_bytes",{method:"POST",body:{}})
+        .then(function(q){if(q)cloud.quota=q;}).catch(function(){})]);
+  }).then(function(){
+    if(announce)toast("Logged in as "+cloudEmail()+".");
+    if(ui.tab==="profile"||ui.tab==="feed"||ui.tab==="box")render();
+  });
+}
+/* ----- photos: compress, quota, signed URLs ----- */
+function dataUrlToBlob(dataUrl){
+  var parts=dataUrl.split(","),mime=(parts[0].match(/:(.*?);/)||[])[1]||"image/jpeg";
+  var bin=atob(parts[1]||""),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new Blob([bytes],{type:mime});}
+function compressPhoto(dataUrl,maxDim){
+  return new Promise(function(resolve,reject){
+    var img=new Image();
+    img.onload=function(){
+      var scale=Math.min(1,(maxDim||1200)/Math.max(img.width,img.height));
+      var c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(img.width*scale));
+      c.height=Math.max(1,Math.round(img.height*scale));
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      var q=0.82,out=c.toDataURL("image/jpeg",q);
+      while(out.length>280000&&q>0.45){q-=0.12;out=c.toDataURL("image/jpeg",q);}
+      resolve(dataUrlToBlob(out));};
+    img.onerror=function(){reject(new Error("That photo could not be read."));};
+    img.src=dataUrl;});}
+function cloudSetStorageUsed(bytes){
+  state.cloud.storageUsed=Math.max(0,bytes||0);save();
+  if(cloud.profile)cloud.profile.storage_used_bytes=state.cloud.storageUsed;
+  return sbFetch("/rest/v1/profiles?id=eq."+cloudUid(),{method:"PATCH",
+    body:{storage_used_bytes:state.cloud.storageUsed}}).catch(function(){});}
+function cloudUploadPhoto(dataUrl,path){
+  return compressPhoto(dataUrl,1200).then(function(blob){
+    if(blob.size>2097152)throw new Error("Photo is still over 2 MB after compression.");
+    var oldSize=(state.cloud.sizes&&state.cloud.sizes[path])||0;
+    var used=(cloud.profile&&cloud.profile.storage_used_bytes)||state.cloud.storageUsed||0;
+    if(used-oldSize+blob.size>cloud.quota)
+      throw new Error("Your 30 MB photo space is full. Delete some feed photos first.");
+    return sbFetch("/storage/v1/object/user-photos/"+path,{method:"POST",
+      headers:{"Content-Type":"image/jpeg","x-upsert":"true"},body:blob})
+      .then(function(){
+        if(!state.cloud.sizes)state.cloud.sizes={};
+        state.cloud.sizes[path]=blob.size;
+        return cloudSetStorageUsed(used-oldSize+blob.size)
+          .then(function(){return blob.size;});});
+  });}
+function cloudDeletePhoto(path,knownSize){
+  var size=knownSize||(state.cloud.sizes&&state.cloud.sizes[path])||0;
+  return sbFetch("/storage/v1/object/user-photos",{method:"DELETE",
+    body:{prefixes:[path]}}).then(function(){
+    if(state.cloud.sizes)delete state.cloud.sizes[path];
+    var used=(cloud.profile&&cloud.profile.storage_used_bytes)||state.cloud.storageUsed||0;
+    if(size)return cloudSetStorageUsed(used-size);
+  }).catch(function(){});}
+function cloudSignedUrl(path){
+  return sbFetch("/storage/v1/object/sign/user-photos/"+path,
+    {method:"POST",body:{expiresIn:3600}}).then(function(data){
+    var rel=data&&(data.signedURL||data.signedUrl);
+    if(!rel)throw new Error("No signed URL");
+    return rel.indexOf("http")===0?rel:PP_SUPABASE_URL+"/storage/v1"+rel;});}
+/* ----- auth actions ----- */
+function authField(id){var el=document.getElementById(id);return el?el.value.trim():"";}
+function cloudSignUp(){
+  var name=authField("authName")||(state.profile&&state.profile.name)||"";
+  var username=normalizeUsername(authField("authUser")||
+    (state.profile&&state.profile.username)||"");
+  var email=authField("authEmail"),password=authField("authPass");
+  if(!name){toast("Only your name is required — please add it.");return;}
+  if(!email||!password){toast("Add your email and a password.");return;}
+  if(password.length<6){toast("Password needs at least 6 characters.");return;}
+  if(username&&!validUsername(username)){
+    toast("Username: 3–24 letters, numbers, dots or underscores.");return;}
+  cloud.busy=true;cloud.msg="";render();
+  var proceed=function(){
+    try{localStorage.setItem(PENDINGKEY,
+      JSON.stringify({name:name,username:username}));}catch(e){}
+    if(!state.profile){
+      state.profile={name:name,username:username,title:"",bio:"",photo:"",
+        decor:defaultCardDecor(),createdAt:new Date().toISOString().slice(0,10)};
+      save();}
+    return sbFetch("/auth/v1/signup?redirect_to="+encodeURIComponent("https://ivanngai627.github.io/PrettyPort/"),{method:"POST",body:{
+      email:email,password:password,
+      data:{display_name:name,username:username||null}}});
+  };
+  var check=username?
+    sbFetch("/rest/v1/rpc/username_available",{method:"POST",body:{candidate:username}})
+      .then(function(ok){
+        if(ok!==true)throw new Error("Username @"+username+" is taken — try another.");})
+    :Promise.resolve();
+  check.then(proceed).then(function(data){
+    cloud.busy=false;
+    if(data&&data.access_token){
+      cloudSaveSession({access_token:data.access_token,
+        refresh_token:data.refresh_token||"",
+        expires_at:data.expires_at||(Math.floor(Date.now()/1000)+(data.expires_in||3600)),
+        user:data.user||null});
+      return cloudAfterLogin(true);
+    }
+    cloud.msg="Account created. Check "+email+" and tap the confirmation link — it brings you back here, logged in.";
+    render();
+  }).catch(function(e){
+    cloud.busy=false;
+    cloud.msg=/already registered|already exists/i.test(e.message)?
+      "That email already has an account — log in instead.":e.message;
+    render();});
+}
+function cloudLogIn(){
+  var email=authField("authEmail"),password=authField("authPass");
+  if(!email||!password){toast("Add your email and password.");return;}
+  cloud.busy=true;cloud.msg="";render();
+  sbFetch("/auth/v1/token?grant_type=password",{method:"POST",
+    body:{email:email,password:password}}).then(function(data){
+    cloud.busy=false;
+    cloudSaveSession({access_token:data.access_token,
+      refresh_token:data.refresh_token||"",
+      expires_at:data.expires_at||(Math.floor(Date.now()/1000)+(data.expires_in||3600)),
+      user:data.user||null});
+    return cloudAfterLogin(true);
+  }).catch(function(e){
+    cloud.busy=false;
+    cloud.msg=/confirm/i.test(e.message)?
+      "Please confirm your email first — check your inbox for the link.":
+      (/invalid/i.test(e.message)?"Email or password is not right.":e.message);
+    render();});
+}
+function cloudForgot(){
+  var email=authField("authEmail");
+  if(!email){toast("Type your email first, then tap Forgot password.");return;}
+  sbFetch("/auth/v1/recover?redirect_to="+
+    encodeURIComponent("https://ivanngai627.github.io/PrettyPort/"),
+    {method:"POST",body:{email:email}})
+    .then(function(){cloud.msg="Password reset email sent to "+email+".";render();})
+    .catch(function(e){cloud.msg=e.message;render();});
+}
+function cloudLogOut(){
+  var done=function(){
+    cloudSaveSession(null);cloud.profile=null;cloud.friends=[];
+    cloud.requests=[];cloud.sent=[];cloud.feed=null;cloud.avatarUrl="";
+    cloud.mergeSnoozed=false;
+    toast("Logged out. Your box stays on this phone.");
+    render();};
+  sbFetch("/auth/v1/logout",{method:"POST",body:{}}).then(done).catch(done);
+}
+function cloudDeleteAccount(){
+  if(!confirm("Delete your PrettyPort account and all cloud data (profile, box, friends, feed posts, photos)? This cannot be undone. The copy on this phone stays."))
+    return;
+  if(!confirm("Really delete? Tap OK only if you are sure."))return;
+  cloud.busy=true;render();
+  sbFetch("/rest/v1/rpc/delete_my_account",{method:"POST",body:{}})
+    .then(function(){
+      cloud.busy=false;cloudSaveSession(null);cloud.profile=null;
+      cloud.friends=[];cloud.requests=[];cloud.sent=[];cloud.feed=null;
+      state.cloud.mergedFor="";state.cloud.storageUsed=0;save();
+      toast("Account deleted. Your on-phone copy is still here.");
+      render();})
+    .catch(function(e){cloud.busy=false;toast("Delete account: "+e.message);render();});
+}
+function cloudChangePassword(){
+  var pw=authField("newPass");
+  if(!pw||pw.length<6){toast("New password needs at least 6 characters.");return;}
+  cloud.busy=true;render();
+  sbFetch("/auth/v1/user",{method:"PUT",body:{password:pw}})
+    .then(function(){cloud.busy=false;cloud.msg="Password changed.";render();})
+    .catch(function(e){cloud.busy=false;cloud.msg=e.message;render();});
+}
+function cloudSetShare(which,on){
+  if(which==="profile")state.cloud.shareProfile=!!on;
+  else state.cloud.shareBox=!!on;
+  save();render();cloudSyncProfile().then(function(){
+    toast(on?"Sharing on.":"Sharing off — private again.");});
+}
+function cloudMergeLater(){cloud.mergeSnoozed=true;render();}
+/* ----- friends ----- */
+function cloudLoadFriends(){
+  if(!cloudSignedIn())return Promise.resolve();
+  var me=cloudUid();
+  return sbFetch("/rest/v1/friendships?or=(requester_id.eq."+me+
+    ",addressee_id.eq."+me+")&select=*").then(function(rows){
+    rows=rows||[];
+    var ids={};
+    rows.forEach(function(r){
+      ids[r.requester_id===me?r.addressee_id:r.requester_id]=1;});
+    var idList=Object.keys(ids);
+    var profileJob=idList.length?
+      sbFetch("/rest/v1/profiles?id=in.("+idList.join(",")+")"+
+        "&select=id,username,display_name,bio,avatar_path,card_theme,card_ribbon,card_frame,card_accent,share_profile,share_box")
+        .catch(function(){return [];})
+      :Promise.resolve([]);
+    return profileJob.then(function(profiles){
+      var byId={};(profiles||[]).forEach(function(p){byId[p.id]=p;});
+      cloud.friends=[];cloud.requests=[];cloud.sent=[];
+      rows.forEach(function(r){
+        var otherId=r.requester_id===me?r.addressee_id:r.requester_id;
+        var entry={row:r,profile:byId[otherId]||null,otherId:otherId};
+        if(r.status==="accepted")cloud.friends.push(entry);
+        else if(r.status==="pending"&&r.addressee_id===me)cloud.requests.push(entry);
+        else if(r.status==="pending")cloud.sent.push(entry);
+      });
+    });
+  });}
+function cloudSearchFriend(){
+  var username=normalizeUsername(authField("friendSearch"));
+  if(!validUsername(username)){
+    cloud.searchMsg="Type their exact username (3–24 letters, numbers, dots or underscores).";
+    cloud.searchResult=null;render();return;}
+  if(cloud.profile&&cloud.profile.username===username){
+    cloud.searchMsg="That is your own username.";cloud.searchResult=null;render();return;}
+  cloud.busy=true;cloud.searchMsg="";render();
+  sbFetch("/rest/v1/profiles?username=eq."+encodeURIComponent(username)+
+    "&select=id,username,display_name,bio,card_theme,card_ribbon,card_frame,card_accent,share_profile,share_box")
+    .then(function(rows){
+      cloud.busy=false;
+      if(rows&&rows.length){cloud.searchResult=rows[0];cloud.searchMsg="";}
+      else{cloud.searchResult=null;
+        cloud.searchMsg="No findable @"+username+". They may not have an account yet, or their “Share my profile card” is off — ask them to turn it on in Profile.";}
+      render();})
+    .catch(function(e){cloud.busy=false;cloud.searchMsg=e.message;render();});
+}
+function cloudSendRequest(otherId){
+  sbFetch("/rest/v1/friendships",{method:"POST",
+    body:{requester_id:cloudUid(),addressee_id:otherId,status:"pending"}})
+    .then(function(){cloud.searchResult=null;
+      toast("Friend request sent.");
+      return cloudLoadFriends();})
+    .then(function(){render();})
+    .catch(function(e){
+      toast(/duplicate|unique/i.test(e.message)?
+        "A request already exists between you two.":e.message);});
+}
+function cloudFriendAction(rowId,action){
+  var job;
+  if(action==="accept")
+    job=sbFetch("/rest/v1/friendships?id=eq."+rowId,
+      {method:"PATCH",body:{status:"accepted",updated_at:new Date().toISOString()}});
+  else if(action==="block")
+    job=sbFetch("/rest/v1/friendships?id=eq."+rowId,
+      {method:"PATCH",body:{status:"blocked",updated_at:new Date().toISOString()}});
+  else
+    job=sbFetch("/rest/v1/friendships?id=eq."+rowId,{method:"DELETE"});
+  job.then(function(){return cloudLoadFriends();})
+    .then(function(){
+      toast(action==="accept"?"Friend added.":
+        action==="block"?"Blocked. They cannot see your card or box.":
+        "Removed.");render();})
+    .catch(function(e){toast(e.message);});
+}
+function cloudViewFriend(otherId){
+  var entry=cloud.friends.filter(function(f){return f.otherId===otherId;})[0];
+  var prof=entry&&entry.profile;
+  openSheet('<h3>'+esc(prof?(prof.display_name||"Friend"):"Friend")+'</h3>'+
+    '<p class="smallprint">Loading their box…</p>');
+  sbFetch("/rest/v1/box_items?user_id=eq."+otherId+"&select=*&order=sort_order.asc")
+    .then(function(rows){
+      rows=rows||[];
+      var items=rows.map(function(r){return {brand:r.brand||"",type:r.type||"",
+        name:r.name||"",shade:r.shade||"",note:r.note||"",photo:"",
+        img:imgKey(r.product_key||""),cloudPhotoPath:r.custom_photo_path||""};});
+      var person=prof?{name:prof.display_name||"Friend",
+        username:prof.username||"",bio:prof.bio||"",photo:"",
+        decor:normalizeCardDecor({theme:prof.card_theme,ribbon:prof.card_ribbon,
+          frame:prof.card_frame,accent:prof.card_accent})}
+        :{name:"Friend",username:"",bio:"",photo:"",decor:defaultCardDecor()};
+      var shareOff=prof&&!prof.share_box;
+      var signJobs=items.map(function(it){
+        if(it.cloudPhotoPath&&!imgKey(it.img))
+          return cloudSignedUrl(it.cloudPhotoPath).then(function(url){
+            it.photo=url;}).catch(function(){});
+        return Promise.resolve();});
+      return Promise.all(signJobs).then(function(){
+      openSheet(profileCardHTML(person,items,{})+
+        '<h3>Their cosmetic box ('+items.length+')</h3>'+
+        (items.length?items.map(function(it){
+          return '<div class="prodrow" style="cursor:default">'+
+          (it.photo?'<img class="thumb" src="'+esc(it.photo)+'" alt="" loading="lazy">':
+           imgKey(it.img)?photoImgTag(it.img,"thumb",""):
+            '<span class="dot" style="background:'+(TYPE_COLORS[it.type]||"#c9a0b4")+'">'+
+            esc((it.type||"?").slice(0,2).toUpperCase())+'</span>')+
+          '<span><span class="pt">'+esc(it.name||it.type)+'</span><div class="ps">'+
+          esc([it.brand,it.type,it.shade].filter(Boolean).join(" · "))+'</div></span></div>';}).join("")
+        :'<div class="empty">'+(shareOff?
+          "Their box is private right now. Ask them to turn on “Share my box” in Profile.":
+          "Their box is empty.")+'</div>'));
+      });
+    })
+    .catch(function(e){openSheet('<h3>Friend</h3><p class="smallprint">'+esc(e.message)+'</p>');});
+}
+/* ----- cloud feed ----- */
+function cloudLoadFeed(){
+  if(!cloudSignedIn()||cloud.feedLoading)return;
+  cloud.feedLoading=true;cloud.feedError="";
+  sbFetch("/rest/v1/feed_posts?select=*&order=created_at.desc&limit=50")
+    .then(function(posts){
+      posts=posts||[];
+      if(!posts.length){cloud.feed=[];cloud.feedLoading=false;
+        if(ui.tab==="feed")render();return;}
+      var postIds=posts.map(function(p){return p.id;});
+      var authorIds={};posts.forEach(function(p){authorIds[p.user_id]=1;});
+      return Promise.all([
+        sbFetch("/rest/v1/profiles?id=in.("+Object.keys(authorIds).join(",")+")"+
+          "&select=id,username,display_name,avatar_path").catch(function(){return [];}),
+        sbFetch("/rest/v1/feed_post_products?post_id=in.("+postIds.join(",")+")"+
+          "&select=*&order=sort_order.asc").catch(function(){return [];}),
+        sbFetch("/rest/v1/post_likes?post_id=in.("+postIds.join(",")+")&select=*")
+          .catch(function(){return [];})
+      ]).then(function(parts){
+        var profiles={},products={},likes={};
+        (parts[0]||[]).forEach(function(p){profiles[p.id]=p;});
+        (parts[1]||[]).forEach(function(r){
+          (products[r.post_id]=products[r.post_id]||[]).push(r);});
+        (parts[2]||[]).forEach(function(l){
+          var e=likes[l.post_id]=likes[l.post_id]||{count:0,mine:false};
+          e.count++;if(l.user_id===cloudUid())e.mine=true;});
+        var jobs=posts.map(function(p){
+          var author=profiles[p.user_id];
+          p._author=author?(author.display_name||"PrettyPort user"):
+            (p.user_id===cloudUid()?
+              ((state.profile&&state.profile.name)||"You"):"PrettyPort user");
+          p._username=author?author.username:"";
+          p._rows=(products[p.id]||[]).map(function(r){
+            return {label:r.row_label,brand:r.brand||"",
+              text:[r.name,r.shade].filter(Boolean).join(", ")};});
+          var like=likes[p.id]||{count:0,mine:false};
+          p._likeCount=like.count;p._liked=like.mine;
+          p._photoUrl="";
+          if(p.photo_path)
+            return cloudSignedUrl(p.photo_path).then(function(url){
+              p._photoUrl=url;}).catch(function(){});
+          return Promise.resolve();});
+        return Promise.all(jobs).then(function(){
+          cloud.feed=posts;cloud.feedLoading=false;
+          if(ui.tab==="feed")render();});
+      });
+    })
+    .catch(function(e){
+      cloud.feedLoading=false;
+      cloud.feedError="Cloud feed could not load: "+e.message;
+      if(ui.tab==="feed")render();});
+}
+function cloudRetryFeed(){cloud.feedError="";cloud.feed=null;render();}
+function cloudPostHTML(p){
+  var rows=p._rows||[];
+  var mine=p.user_id===cloudUid();
+  return '<article class="post"><div class="posthead"><span class="avatar">'+
+  esc((p._author||"?").slice(0,1).toUpperCase())+'</span>'+
+  '<div><span class="who">'+esc(p._author)+'</span>'+
+  (p._username?' <span class="sub">@'+esc(p._username)+'</span>':"")+
+  '<div class="when">'+(mine?"Your post":"Friend / public post")+" · "+
+  esc(p.visibility)+'</div></div></div>'+
+  (p._photoUrl?'<img class="postphoto" src="'+esc(p._photoUrl)+'" alt="Makeup look photo">':"")+
+  (p.caption?'<p class="cap">'+esc(p.caption)+'</p>':"")+
+  (rows.length?'<div class="usedrows"><b>Makeup used:</b>'+rows.map(function(r){
+     return '<div><b>'+esc(r.label)+':</b> '+
+     esc([r.brand,r.text].filter(Boolean).join(" — "))+'</div>';}).join("")+'</div>':"")+
+  '<div class="rowflex" style="margin-top:10px">'+
+  '<button class="btn '+(p._liked?"pink":"ghost")+' small" onclick="PPapp.cloudToggleLike(\''+p.id+'\')">'+
+  (p._liked?"♥ Liked":"♡ Like")+(p._likeCount?" · "+p._likeCount:"")+'</button>'+
+  (rows.length?'<button class="btn small" onclick="PPapp.cloudSharePost(\''+p.id+'\')">Share brands used</button>':"")+
+  (mine?'<button class="btn ghost small" onclick="PPapp.cloudDeletePost(\''+p.id+'\')">Delete post</button>':"")+
+  '</div></article>';}
+function cloudToggleLike(postId){
+  var p=(cloud.feed||[]).filter(function(x){return x.id===postId;})[0];
+  if(!p)return;
+  var job=p._liked?
+    sbFetch("/rest/v1/post_likes?post_id=eq."+postId+"&user_id=eq."+cloudUid(),
+      {method:"DELETE"})
+    :sbFetch("/rest/v1/post_likes",{method:"POST",
+      body:{post_id:postId,user_id:cloudUid()}});
+  job.then(function(){
+    p._liked=!p._liked;p._likeCount+=p._liked?1:-1;render();
+  }).catch(function(e){toast(e.message);});
+}
+function cloudSharePost(postId){
+  var p=(cloud.feed||[]).filter(function(x){return x.id===postId;})[0];
+  if(!p)return;
+  var text=buildShareText({caption:p.caption,rows:p._rows||[]});
+  if(navigator.share){navigator.share({title:"Makeup I used today",text:text}).catch(function(){});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      toast("Brands list copied — paste it anywhere to share.");},
+      function(){showShareText(text);});}
+  else showShareText(text);}
+function cloudDeletePost(postId){
+  var p=(cloud.feed||[]).filter(function(x){return x.id===postId;})[0];
+  if(!confirm("Delete this post?"))return;
+  sbFetch("/rest/v1/feed_posts?id=eq."+postId,{method:"DELETE"})
+    .then(function(){
+      cloud.feed=(cloud.feed||[]).filter(function(x){return x.id!==postId;});
+      if(p&&p.photo_path)return cloudDeletePhoto(p.photo_path);
+    })
+    .then(function(){toast("Post deleted.");render();})
+    .catch(function(e){toast(e.message);});
+}
+function cloudSavePost(rows,caption,photoDataUrl,visibility){
+  var postId=null;
+  return sbFetch("/rest/v1/feed_posts",{method:"POST",
+    headers:{"Prefer":"return=representation"},
+    body:{user_id:cloudUid(),caption:caption.slice(0,500),
+      visibility:visibility||"friends"}})
+  .then(function(created){
+    postId=created[0].id;
+    var productRows=filledRows({rows:rows}).map(function(r,i){
+      return {post_id:postId,user_id:cloudUid(),row_label:r.label,
+        brand:(r.brand||"").slice(0,120),name:(r.text||"").slice(0,200),
+        shade:"",sort_order:i};});
+    var jobs=[];
+    if(productRows.length)
+      jobs.push(sbFetch("/rest/v1/feed_post_products",
+        {method:"POST",body:productRows}));
+    if(photoDataUrl){
+      var path=cloudUid()+"/feed/"+postId+".jpg";
+      jobs.push(cloudUploadPhoto(photoDataUrl,path).then(function(){
+        return sbFetch("/rest/v1/feed_posts?id=eq."+postId,
+          {method:"PATCH",body:{photo_path:path}});})
+        .catch(function(e){
+          toast("Post saved, but the photo did not upload: "+e.message);}));
+    }
+    return Promise.all(jobs);
+  }).then(function(){
+    cloud.feed=null;cloudLoadFeed();
+  });
+}
+/* ----- account / friends UI ----- */
+function shareToggleHTML(which,label,desc,on){
+  return '<div class="rowflex" style="justify-content:space-between;margin-top:12px">'+
+  '<div style="flex:1;min-width:200px"><b>'+label+'</b>'+
+  '<div class="smallprint">'+desc+'</div></div>'+
+  '<div class="seg" role="group" aria-label="'+label+'" style="flex:none">'+
+  '<button class="'+(!on?"on":"")+'" aria-pressed="'+(!on)+
+  '" onclick="PPapp.cloudSetShare(\''+which+'\',false)">Off</button>'+
+  '<button class="'+(on?"on":"")+'" aria-pressed="'+!!on+
+  '" onclick="PPapp.cloudSetShare(\''+which+'\',true)">On</button>'+
+  '</div></div>';}
+function accountHTML(){
+  if(!cloudSignedIn()){
+    var p=state.profile||{};
+    return '<div class="card"><h3 style="margin-top:0">PrettyPort account</h3>'+
+    '<p class="smallprint">Optional. An account syncs your box and card across phones, '+
+    'lets friends find you by username, and opens the shared feed. '+
+    'No account? Everything still works on this phone, and QR sharing is unchanged. '+
+    'Only your name is required.</p>'+
+    (cloud.msg?'<p class="smallprint" style="color:var(--pink);font-weight:650">'+esc(cloud.msg)+'</p>':"")+
+    '<label class="f" for="authName">Name</label>'+
+    '<input type="text" id="authName" placeholder="e.g. Mei" value="'+esc(p.name||"")+'" autocomplete="name">'+
+    '<label class="f" for="authUser">Username <span class="opt">(optional, so friends can find you)</span></label>'+
+    '<input type="text" id="authUser" placeholder="e.g. mei.makeup" value="'+esc(p.username||"")+'" autocomplete="username">'+
+    '<label class="f" for="authEmail">Email</label>'+
+    '<input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email">'+
+    '<label class="f" for="authPass">Password</label>'+
+    '<input type="password" id="authPass" placeholder="At least 6 characters" autocomplete="current-password">'+
+    '<div class="rowflex" style="margin-top:16px">'+
+    '<button class="btn pink" style="flex:1" '+(cloud.busy?"disabled":"")+
+    ' onclick="PPapp.cloudSignUp()">Create account</button>'+
+    '<button class="btn" style="flex:1" '+(cloud.busy?"disabled":"")+
+    ' onclick="PPapp.cloudLogIn()">Log in</button></div>'+
+    '<button class="removerow" style="margin-top:10px" onclick="PPapp.cloudForgot()">Forgot password?</button>'+
+    '<p class="smallprint" style="margin-top:8px">New accounts confirm by email — tap the link we send and you land back here, logged in.</p>'+
+    '<button class="removerow" onclick="PPapp.openPrivacy()">Privacy &amp; terms</button></div>';
+  }
+  var used=(cloud.profile&&cloud.profile.storage_used_bytes)||state.cloud.storageUsed||0;
+  var pct=quotaPct(used,cloud.quota);
+  var localCount=state.items.filter(function(i){return !i.example;}).length;
+  var needsMerge=state.cloud.mergedFor!==cloudUid()&&!cloud.mergeSnoozed&&
+    (localCount>0||!!state.profile);
+  return '<div class="card"><h3 style="margin-top:0">Your account</h3>'+
+  '<p class="smallprint">Logged in as <b>'+esc(cloudEmail())+'</b>'+
+  (cloud.profile&&cloud.profile.username?
+    ' · @'+esc(cloud.profile.username):"")+
+  '. Your box and card sync to this account; the copy on this phone stays too.</p>'+
+  (cloud.msg?'<p class="smallprint" style="color:var(--pink);font-weight:650">'+esc(cloud.msg)+'</p>':"")+
+  (needsMerge?
+    '<div class="card" style="margin:12px 0"><b>Upload what is on this phone?</b>'+
+    '<p class="smallprint">Your profile and '+localCount+' box item(s) on this phone '+
+    'can be added to your account. Nothing on this phone is deleted or replaced — '+
+    'duplicates are matched, not copied twice.</p>'+
+    '<div class="rowflex"><button class="btn pink" style="flex:1" '+
+    (cloud.busy?"disabled":"")+' onclick="PPapp.cloudPushAll()">Upload to my account</button>'+
+    '<button class="btn ghost" style="flex:1" onclick="PPapp.cloudMergeLater()">Not now</button></div></div>':"")+
+  shareToggleHTML("profile","Share my profile card",
+    "Friends can find you by username and see your card. Off = private, nobody can find you.",
+    state.cloud.shareProfile)+
+  shareToggleHTML("box","Share my box",
+    "Friends (and anyone with your card link) can see the products in your box. Off = only you.",
+    state.cloud.shareBox)+
+  '<div style="margin-top:16px"><b>Photo space</b>'+
+  '<div class="smallprint">'+formatBytes(used)+" of "+formatBytes(cloud.quota)+
+  ' used for your uploaded photos (avatar, feed, own product photos). '+
+  'Catalogue product photos are shared by everyone and do not use your space.</div>'+
+  '<div class="meter" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Photo space used">'+
+  '<div class="meterbar" style="width:'+pct+'%"></div></div></div>'+
+  '<div class="rowflex" style="margin-top:14px">'+
+  '<button class="btn ghost" style="flex:1" '+(cloud.busy?"disabled":"")+
+  ' onclick="PPapp.cloudSyncNow()">Sync now</button>'+
+  '<button class="btn ghost" style="flex:1" onclick="PPapp.cloudLogOut()">Log out</button></div>'+
+  '<label class="f" for="newPass">Change password <span class="opt">(optional)</span></label>'+
+  '<div class="rowflex"><input type="password" id="newPass" placeholder="New password, at least 6 characters" style="flex:1" autocomplete="new-password">'+
+  '<button class="btn ghost" '+(cloud.busy?"disabled":"")+
+  ' onclick="PPapp.cloudChangePassword()">Change</button></div>'+
+  '<div class="rowflex" style="margin-top:10px">'+
+  '<button class="removerow" onclick="PPapp.openPrivacy()">Privacy &amp; terms</button>'+
+  '<button class="removerow" style="color:#c0392b" onclick="PPapp.cloudDeleteAccount()">Delete account</button>'+
+  '</div></div>'+cloudFriendsHTML();
+}
+function cloudFriendsHTML(){
+  function nameOf(e){
+    return e.profile?(e.profile.display_name||"PrettyPort user"):"PrettyPort user";}
+  function userOf(e){
+    return e.profile&&e.profile.username?"@"+e.profile.username:"";}
+  var html='<h3>Friends in the app</h3>'+
+  '<p class="smallprint">Find a friend by their exact username. They need “Share my profile card” on to be findable. '+
+  'QR-code friends below still work without accounts.</p>'+
+  '<label class="f" for="friendSearch">Friend’s username</label>'+
+  '<div class="rowflex"><input type="text" id="friendSearch" placeholder="e.g. mei.makeup" style="flex:1">'+
+  '<button class="btn" '+(cloud.busy?"disabled":"")+
+  ' onclick="PPapp.cloudSearchFriend()">Find</button></div>';
+  if(cloud.searchMsg)
+    html+='<p class="smallprint" style="margin-top:8px">'+esc(cloud.searchMsg)+'</p>';
+  if(cloud.searchResult){
+    var r=cloud.searchResult;
+    html+='<div class="rowflex" style="margin-top:10px"><span class="avatar">'+
+    esc((r.display_name||"?").slice(0,1).toUpperCase())+'</span>'+
+    '<div style="flex:1"><b>'+esc(r.display_name||"PrettyPort user")+'</b>'+
+    '<div class="sub">@'+esc(r.username||"")+'</div></div>'+
+    '<button class="btn pink small" onclick="PPapp.cloudSendRequest(\''+r.id+'\')">Add friend</button></div>';
+  }
+  if(cloud.requests.length){
+    html+='<h3>Friend requests ('+cloud.requests.length+')</h3>'+
+    cloud.requests.map(function(e){
+      return '<div class="rowflex" style="margin-top:8px"><span class="avatar">'+
+      esc(nameOf(e).slice(0,1).toUpperCase())+'</span>'+
+      '<div style="flex:1"><b>'+esc(nameOf(e))+'</b>'+
+      (userOf(e)?'<div class="sub">'+esc(userOf(e))+'</div>':"")+
+      '<div class="sub">wants to be your friend</div></div>'+
+      '<button class="btn pink small" onclick="PPapp.cloudFriendAction(\''+e.row.id+'\',\'accept\')">Accept</button>'+
+      '<button class="btn ghost small" onclick="PPapp.cloudFriendAction(\''+e.row.id+'\',\'decline\')">Decline</button>'+
+      '<button class="removerow" onclick="PPapp.cloudFriendAction(\''+e.row.id+'\',\'block\')">Block</button></div>';
+    }).join("");
+  }
+  if(cloud.sent.length){
+    html+='<p class="smallprint" style="margin-top:10px">Waiting for: '+
+    cloud.sent.map(function(e){return esc(nameOf(e));}).join(", ")+'</p>';
+  }
+  if(cloud.friends.length){
+    html+='<h3>My friends ('+cloud.friends.length+')</h3>'+
+    cloud.friends.map(function(e){
+      return '<div class="rowflex" style="border-bottom:1px solid var(--line)">'+
+      '<button class="friendrow" style="flex:1;border:0" onclick="PPapp.cloudViewFriend(\''+e.otherId+'\')">'+
+      '<span class="avatar">'+esc(nameOf(e).slice(0,1).toUpperCase())+'</span>'+
+      '<span><b>'+esc(nameOf(e))+'</b>'+
+      (userOf(e)?'<div class="sub">'+esc(userOf(e))+'</div>':"")+
+      '<div class="sub">Tap to see their card and box</div></span></button>'+
+      '<button class="removerow" onclick="PPapp.cloudFriendAction(\''+e.row.id+'\',\'remove\')">Remove</button>'+
+      '<button class="removerow" onclick="PPapp.cloudFriendAction(\''+e.row.id+'\',\'block\')">Block</button></div>';
+    }).join("");
+  }
+  return html;
+}
+function openPrivacy(){
+  openSheet('<h3>Privacy &amp; terms</h3>'+
+  '<p class="smallprint"><b>On this phone.</b> Without an account, your profile, box, '+
+  'posts and QR friends live only in this app on this phone. Export a backup before changing phone.</p>'+
+  '<p class="smallprint"><b>With an account.</b> Your email, profile card, box items, friends '+
+  'and feed posts are stored in PrettyPort’s Supabase database (Singapore) so they sync across phones. '+
+  'Your password is handled by Supabase Auth — PrettyPort never sees or stores it.</p>'+
+  '<p class="smallprint"><b>Sharing is off by default.</b> Nobody can find you by username or see '+
+  'your box until you turn sharing on in Profile. Feed posts follow the visibility you pick '+
+  '(friends, public, or private). Blocking someone hides your card and box from them.</p>'+
+  '<p class="smallprint"><b>Photos.</b> Photos you upload are compressed on your phone first and '+
+  'count toward your 30 MB photo space. Catalogue product photos belong to their brands and are '+
+  'shown only so you can recognise products.</p>'+
+  '<p class="smallprint"><b>Your data, your call.</b> Log out any time (the on-phone copy stays), '+
+  'export a backup any time, or delete your account in Profile — that removes your cloud profile, '+
+  'box, friends, posts and photos for good.</p>'+
+  '<p class="smallprint"><b>Terms.</b> PrettyPort is a personal organiser, not medical or skincare advice. '+
+  'Shade and product information is a guide — check the real product. Be kind in the feed; '+
+  'accounts posting abuse or other people’s photos may be removed.</p>');
+}
+
+function cloudUploadAvatar(){
+  if(!cloudSignedIn()||!state.profile||!state.profile.photo||
+     state.profile.photo.indexOf("data:")!==0)return Promise.resolve();
+  var path=cloudUid()+"/avatar.jpg";
+  return cloudUploadPhoto(state.profile.photo,path).then(function(){
+    return sbFetch("/rest/v1/profiles?id=eq."+cloudUid(),
+      {method:"PATCH",body:{avatar_path:path}});
+  }).then(function(){
+    if(cloud.profile)cloud.profile.avatar_path=path;
+  }).catch(function(e){toast("Avatar sync: "+e.message);});
+}
+
 /* ---- settings / appearance (v1.9) ---- */
 var appearance=defaultAppearance();
 try{var _savedApp=localStorage.getItem("prettyport-appearance");
@@ -1914,7 +2875,9 @@ function settingsSheetHTML(){
     return '<button class="decoropt'+(appearance.bg===b.id?" on":"")+'" aria-pressed="'+(appearance.bg===b.id)+
     '" onclick="PPapp.setAppearanceBg(\''+b.id+'\')"><span class="sw" style="background:linear-gradient(135deg,'+b.light+' 50%,'+b.dark+' 50%)"></span>'+b.name+'</button>';}).join("")+'</div>'+
   updateHTML()+backupHTML()+
-  '<p class="smallprint" style="margin-top:16px">'+PP_VERSION+' · Account and data live on this phone only. Cloud accounts and sync across phones are phase two.</p>';}
+  '<p class="smallprint" style="margin-top:16px">'+PP_VERSION+' · '+
+  (cloudSignedIn()?'Logged in as '+esc(cloudEmail())+' — profile and box sync to your account.'
+                  :'No account: data lives on this phone only. Accounts and sync are in Profile.')+'</p>';}
 function openSettings(){openSheet(settingsSheetHTML());}
 function refreshSettings(){var top=sheet.scrollTop;
   sheet.innerHTML='<button class="x" aria-label="Close" onclick="PPapp.closeSheet()">✕</button>'+settingsSheetHTML();
@@ -1929,8 +2892,17 @@ window.PPapp={go:go,closeSheet:closeSheet,addItemForm:addItemForm,manualAddForm:
  editProfile:editProfile,saveProfile:saveProfile,copyCode:copyCode,startScan:startScan,pasteScan:pasteScan,
  saveFriend:saveFriend,viewFriend:viewFriend,openSettings:openSettings,setAppearanceMode:setAppearanceMode,setAppearanceBg:setAppearanceBg,openDecorate:openDecorate,setDecor:setDecor,doneDecorate:doneDecorate,downloadCard:downloadCard,shareCard:shareCard,deleteFriend:deleteFriend,exportBackup:exportBackup,importClick:importClick,checkUpdates:checkUpdates,
  pickSuggestion:pickSuggestion,
- findPhotoForm:findPhotoForm,startFresh:startFresh};
-applyAppearance(false);renderTabs();render();
+ findPhotoForm:findPhotoForm,startFresh:startFresh,
+ cloudSignUp:cloudSignUp,cloudLogIn:cloudLogIn,cloudLogOut:cloudLogOut,
+ cloudForgot:cloudForgot,cloudDeleteAccount:cloudDeleteAccount,
+ cloudSetShare:cloudSetShare,cloudPushAll:cloudPushAll,cloudMergeLater:cloudMergeLater,
+ cloudSyncNow:cloudSyncNow,cloudSearchFriend:cloudSearchFriend,
+ cloudSendRequest:cloudSendRequest,cloudFriendAction:cloudFriendAction,
+ cloudViewFriend:cloudViewFriend,cloudToggleLike:cloudToggleLike,
+ cloudSharePost:cloudSharePost,cloudDeletePost:cloudDeletePost,
+ cloudRetryFeed:cloudRetryFeed,cloudChangePassword:cloudChangePassword,
+ openPrivacy:openPrivacy};
+applyAppearance(false);renderTabs();render();cloudInit();
 if("serviceWorker" in navigator){
   var hadController=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange",function(){

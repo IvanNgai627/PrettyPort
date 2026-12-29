@@ -1,4 +1,4 @@
-# PrettyPort PP v1.9
+# PrettyPort PP v2.0
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -58,6 +58,28 @@ Colours · Profile
   readable, and the QR code stays on white so it always scans. The choice
   persists on the phone (and in backups); default is light. Settings also
   houses Check for updates and export/import.
+
+**v2.0** — cloud accounts (Supabase project PrettyPort, Singapore; separate
+  from Certport). Optional email/password account with email confirmation
+  (only name required, username optional-but-unique), session persisted,
+  forgot/change password, delete account. First login offers one-tap
+  upload of the on-phone profile + box (merge, dedupe, never wipes local
+  data); profile incl. card decoration and box add/edit-photo/delete sync
+  after that, and deletions on another phone propagate. Sharing is private
+  by default: "Share my profile card" (findable by username) and "Share my
+  box" toggles in Profile. Friends by exact username: request / accept /
+  decline / block / remove, view friend card + box when shared. Feed:
+  signed-in posts go to the cloud (photo compressed on-phone to
+  <=1200px/~200KB, caption, Foundation/Eyeliner/Lips/Others rows,
+  friends/public/private visibility), friends+public feed loads with
+  likes; signed-out feed stays on-phone and is labelled as such. Uploaded
+  photos use a private bucket with signed URLs and a 30 MB/user quota
+  meter in Profile; catalogue cutouts stay in the GitHub photo packs,
+  stored once for everyone. Privacy & terms sheet in Profile. Local-only
+  mode, examples and QR phone-to-phone sharing are unchanged. App talks to
+  Supabase over REST with the publishable key only (row-level security
+  protects data; no secret key in the app). Upload set: index.html,
+  sw.js, README.md (root files only; catalogue/photos unchanged).
 
 **v1.9** — profile card + settings/dark mode. The profile is now a
   shareable card in the Certport QR-card spirit: avatar/initial, name,
