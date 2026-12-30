@@ -1,4 +1,4 @@
-/* PrettyPort PP v1.9 product database — 89 brands, 2649 real products.
+/* PrettyPort PP v2.4 product database — 91 brands, 2723 real products.
    Text + brand logos only, so the app opens fast. Product cutout photos
    (transparent, white background removed) live in per-brand chunks
    photos/<brand-slug>.js, loaded lazily when a brand is viewed and then
@@ -2194,6 +2194,233 @@ var BRANDS = [
    }
   ],
   "depth": "expanded"
+ },
+ {
+  "name": "AZTK",
+  "slug": "aztk",
+  "logo": "l:aztk",
+  "country": "China",
+  "flag": "🇨🇳",
+  "knownFor": "Trendy Chinese makeup known for jelly lip and cheek colour — Jello liquid blush and MeltyKiss lip jello.",
+  "mono": "A",
+  "color": "#e58bb1",
+  "depth": "expanded",
+  "products": [
+   {
+    "name": "Jello Color Liquid Blush",
+    "type": "Blush",
+    "img": "p:aztk-jello-color-liquid-blush",
+    "desc": "A playful jelly/cream blush for a soft, natural flush.",
+    "shades": [
+     "JC07# Orange Ice Cream"
+    ]
+   },
+   {
+    "name": "Soft Glam Primer Foam Essence",
+    "type": "Primer",
+    "img": "p:aztk-soft-glam-primer-foam-essence",
+    "desc": "A foam-essence primer that preps and brightens skin before makeup.",
+    "shades": [
+     "Bloom Pink"
+    ]
+   },
+   {
+    "name": "Soft Wavy Eyebrow Gel",
+    "type": "Brow",
+    "img": "p:aztk-soft-wavy-eyebrow-gel",
+    "desc": "A tinted brow gel for soft, wavy, natural-looking brows.",
+    "shades": [
+     "NB01# Wheat Gold 4.5g"
+    ]
+   },
+   {
+    "name": "High Fit Color Corrector Pen",
+    "type": "Colour Corrector",
+    "img": "p:aztk-high-fit-color-corrector-pen",
+    "desc": "A click-pen colour corrector for covering and neutralising small areas.",
+    "shades": [
+     "03# Orange Concealer"
+    ]
+   },
+   {
+    "name": "MeltyKiss Jelly Gloss Lipstick",
+    "type": "Lipstick",
+    "img": "p:aztk-meltykiss-jelly-gloss-lipstick",
+    "desc": "A jelly/mud lipstick with rich colour and a comfortable finish.",
+    "shades": [
+     "#MJ06 LowTemperature Rose"
+    ]
+   },
+   {
+    "name": "Candy Floss Dual-Ended Touch Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:aztk-candy-floss-dual-ended-touch-lip-gloss",
+    "desc": "A glossy jelly lip colour for a juicy, dewy finish.",
+    "shades": [
+     "02# Tender Pink (1.7g \\u0026 1.7ml)"
+    ]
+   },
+   {
+    "name": "Luminous Lip Jello",
+    "type": "Lip Gloss / Tint",
+    "img": "p:aztk-luminous-lip-jello",
+    "desc": "A glossy jelly lip colour for a juicy, dewy finish.",
+    "shades": [
+     "WM01# Guava Dream"
+    ]
+   },
+   {
+    "name": "Carry-Me Duo Color Claymelt Multi-Balm",
+    "type": "Blush",
+    "img": "p:aztk-carry-me-duo-color-claymelt-multi-balm",
+    "desc": "A playful jelly/cream blush for a soft, natural flush.",
+    "shades": [
+     "CM01# Crimson Willow (2.5ml x 2)"
+    ]
+   },
+   {
+    "name": "Cloudtouch Mud Lipstick",
+    "type": "Lipstick",
+    "img": "p:aztk-cloudtouch-mud-lipstick",
+    "desc": "A jelly/mud lipstick with rich colour and a comfortable finish.",
+    "shades": [
+     "MS01# Pomelo Red"
+    ]
+   },
+   {
+    "name": "Dynamic Spectrum DIY Comprehensive Palette Refill",
+    "type": "Eyeshadow",
+    "img": "p:aztk-dynamic-spectrum-diy-comprehensive-palette-refill",
+    "desc": "A magnetic DIY palette refill pan — build your own face palette.",
+    "shades": [
+     "ML01#"
+    ]
+   },
+   {
+    "name": "Dual Color Water Pout Lip Jelly",
+    "type": "Lip Gloss / Tint",
+    "img": "p:aztk-dual-color-water-pout-lip-jelly",
+    "desc": "A glossy jelly lip colour for a juicy, dewy finish.",
+    "shades": [
+     "CJ01# Peach Stream (2.5g x 2)"
+    ]
+   },
+   {
+    "name": "Lustrons Cleansing Balm",
+    "type": "Remover / Cleansing Oil",
+    "img": "p:aztk-lustrons-cleansing-balm",
+    "desc": "A cleansing balm that melts away makeup.",
+    "shades": [
+     "30ml"
+    ]
+   },
+   {
+    "name": "Soft Veli Lip Cream",
+    "type": "Lip Gloss / Tint",
+    "img": "p:aztk-soft-veli-lip-cream",
+    "desc": "A glossy jelly lip colour for a juicy, dewy finish.",
+    "shades": [
+     "SC01# Apricot Tea"
+    ]
+   },
+   {
+    "name": "Dual-Ended Perfect Pout Lip Liner",
+    "type": "Lip Liner",
+    "img": "p:aztk-dual-ended-perfect-pout-lip-liner",
+    "desc": "A dual-ended lip liner for defining and filling the lips.",
+    "shades": [
+     "N01# Creamy Apricot Pink"
+    ]
+   },
+   {
+    "name": "Sherbet Lip Mud",
+    "type": "Lipstick",
+    "img": "p:aztk-sherbet-lip-mud",
+    "desc": "A jelly/mud lipstick with rich colour and a comfortable finish.",
+    "shades": [
+     "S01# Milky Orange"
+    ]
+   },
+   {
+    "name": "MeltyKiss Jelly Glossy Lipstick",
+    "type": "Lipstick",
+    "img": "p:aztk-meltykiss-jelly-glossy-lipstick",
+    "desc": "A jelly/mud lipstick with rich colour and a comfortable finish.",
+    "shades": [
+     "MJ101# Pomelo Crystal"
+    ]
+   },
+   {
+    "name": "Soft Pointing Cream Blush",
+    "type": "Blush",
+    "img": "p:aztk-soft-pointing-cream-blush",
+    "desc": "A playful jelly/cream blush for a soft, natural flush.",
+    "shades": [
+     "C07# Smoked Peach"
+    ]
+   },
+   {
+    "name": "Jelly Glow Cheek Balm",
+    "type": "Blush",
+    "img": "p:aztk-jelly-glow-cheek-balm",
+    "desc": "A playful jelly/cream blush for a soft, natural flush.",
+    "shades": [
+     "GC01# Pink Purple"
+    ]
+   },
+   {
+    "name": "Smart Makeup Pencil Duo",
+    "type": "Eyeliner",
+    "img": "p:aztk-smart-makeup-pencil-duo",
+    "desc": "A dual-ended makeup pencil for precise eye and detail work.",
+    "shades": [
+     "W01# Natural Apricot (600mg x 2)"
+    ]
+   },
+   {
+    "name": "Skin-Fit Essence Tinted Cream",
+    "type": "BB / CC Cream",
+    "img": "p:aztk-skin-fit-essence-tinted-cream",
+    "desc": "A skin-fit tinted essence cream for a light, even base.",
+    "shades": [
+     "NA01# Tan"
+    ]
+   },
+   {
+    "name": "Weightless Highlighting Lip Gloss",
+    "type": "Lip Gloss / Tint",
+    "img": "p:aztk-weightless-highlighting-lip-gloss",
+    "desc": "A glossy jelly lip colour for a juicy, dewy finish.",
+    "shades": [
+     "G05# Firework Rose Red"
+    ]
+   },
+   {
+    "name": "Brownish Glow-Lasting Melting Lip Jello",
+    "type": "Lip Gloss / Tint",
+    "img": "p:aztk-brownish-glow-lasting-melting-lip-jello",
+    "desc": "A glossy jelly lip colour for a juicy, dewy finish.",
+    "shades": [
+     "W08# Apricot Pink"
+    ]
+   },
+   {
+    "name": "High Fit Air Cushion Foundation",
+    "type": "Foundation",
+    "img": "p:aztk-high-fit-air-cushion-foundation",
+    "desc": "A high-fit air cushion foundation for a smooth, even base.",
+    "shades": [
+     "OC01# Ivory (with refill)"
+    ]
+   },
+   {
+    "name": "Lip & Cheek Glowy Jelly Pot",
+    "type": "Blush",
+    "img": "p:aztk-lip-cheek-glowy-jelly-pot",
+    "desc": "A playful jelly/cream blush for a soft, natural flush.",
+    "shades": []
+   }
+  ]
  },
  {
   "name": "Banila Co",
@@ -11410,6 +11637,626 @@ var BRANDS = [
      "N20 Radiant Ivory",
      "N25",
      "N30"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Flower Knows",
+  "slug": "flower-knows",
+  "logo": "l:flower-knows",
+  "country": "China",
+  "flag": "🇨🇳",
+  "knownFor": "Chinese fairytale makeup famous for ornate, collectible packaging — embossed blushes, palettes and lip creams.",
+  "mono": "F",
+  "color": "#c96f9b",
+  "depth": "expanded",
+  "products": [
+   {
+    "name": "Chocolate Wonder-Shop Eight-Color Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:flower-knows-chocolate-wonder-shop-eight-color-eyeshadow-palette",
+    "desc": "A fairytale-themed eyeshadow palette in collectible embossed packaging, with soft matte and shimmer shades.",
+    "shades": [
+     "01 The Nutcracker"
+    ]
+   },
+   {
+    "name": "Butterfly Cloud Collar Rouge Box Highlighting & Blush Duo Powder",
+    "type": "Blush",
+    "img": "p:flower-knows-butterfly-cloud-collar-rouge-box-highlighting-blush-duo-powder",
+    "desc": "A soft, buildable blush in ornate fairytale packaging for a doll-like flush.",
+    "shades": [
+     "05 Pearwood"
+    ]
+   },
+   {
+    "name": "Anniversary Makeup Palette Single",
+    "type": "Eyeshadow",
+    "img": "p:flower-knows-anniversary-makeup-palette-single",
+    "desc": "A fairytale-themed eyeshadow palette in collectible embossed packaging, with soft matte and shimmer shades.",
+    "shades": [
+     "G01",
+     "G04",
+     "G05",
+     "G06",
+     "G07",
+     "G08",
+     "S01",
+     "S02",
+     "S03",
+     "S04",
+     "S05",
+     "S06",
+     "S07",
+     "S08"
+    ]
+   },
+   {
+    "name": "Snow Ballet Luminous Highlighter & Charm",
+    "type": "Highlighter",
+    "img": "p:flower-knows-snow-ballet-luminous-highlighter-charm",
+    "desc": "A luminous highlighter for a soft, glowing finish.",
+    "shades": [
+     "01 White Snow",
+     "02 Pink Snow"
+    ]
+   },
+   {
+    "name": "Snow Ballet Dewy Glow Illuminator",
+    "type": "Highlighter",
+    "img": "p:flower-knows-snow-ballet-dewy-glow-illuminator",
+    "desc": "A luminous highlighter for a soft, glowing finish.",
+    "shades": [
+     "SW01 Swan White",
+     "BM02 Blue Moonlight",
+     "PK03 Pearl Pink",
+     "CW04 Cream White"
+    ]
+   },
+   {
+    "name": "Snow Ballet Liquid Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:flower-knows-snow-ballet-liquid-eyeliner",
+    "desc": "A fine-tip eyeliner for clean, defined lines.",
+    "shades": [
+     "01 Deep Black",
+     "02 Tea Brown"
+    ]
+   },
+   {
+    "name": "Snow Ballet Serum-Infused Pressed Powder",
+    "type": "Powder",
+    "img": "p:flower-knows-snow-ballet-serum-infused-pressed-powder",
+    "desc": "A finely milled setting powder for a soft-focus, shine-free finish.",
+    "shades": [
+     "01 Snowy Blue / 01 Edelweiss",
+     "01 Snowy Blue / 02 Sakura",
+     "02 Snowy Pink / 01 Edelweiss",
+     "02 Snowy Pink / 02 Sakura"
+    ]
+   },
+   {
+    "name": "Snow Ballet Six-Color Satin Makeup Palette",
+    "type": "Eyeshadow",
+    "img": "p:flower-knows-snow-ballet-six-color-satin-makeup-palette",
+    "desc": "A fairytale-themed eyeshadow palette in collectible embossed packaging, with soft matte and shimmer shades.",
+    "shades": [
+     "01 Music Box",
+     "02 Romantic Waltz",
+     "03 Crystal Ball"
+    ]
+   },
+   {
+    "name": "Snow Ballet Air Blush",
+    "type": "Blush",
+    "img": "p:flower-knows-snow-ballet-air-blush",
+    "desc": "A soft, buildable blush in ornate fairytale packaging for a doll-like flush.",
+    "shades": [
+     "01 Snowy Strawberry",
+     "S02 Snow Muse",
+     "03 Chiffon Ballet",
+     "04 Snow Dancer",
+     "S05 Winter Hush"
+    ]
+   },
+   {
+    "name": "Snow Ballet Lip Duo",
+    "type": "Lip Gloss / Tint",
+    "img": "p:flower-knows-snow-ballet-lip-duo",
+    "desc": "A glossy, hydrating lip colour in collectible fairytale packaging.",
+    "shades": [
+     "D01 Marshmallow",
+     "D02 Gelato",
+     "D03 Swan Plume",
+     "D04 Frosted Berry",
+     "D05 Shaved Ice",
+     "D06 Snow Ode"
+    ]
+   },
+   {
+    "name": "Knight Unicorn Eyeshadow Palette & Charm",
+    "type": "Eyeshadow",
+    "img": "p:flower-knows-knight-unicorn-eyeshadow-palette-charm",
+    "desc": "A fairytale-themed eyeshadow palette in collectible embossed packaging, with soft matte and shimmer shades.",
+    "shades": [
+     "01 Gilt Pink",
+     "02 Dreamy Lilac"
+    ]
+   },
+   {
+    "name": "Knight Unicorn Lip Liner",
+    "type": "Lip Liner",
+    "img": "p:flower-knows-knight-unicorn-lip-liner",
+    "desc": "A precise lip liner for defining and shaping the lips.",
+    "shades": [
+     "01 Apricot Nude",
+     "02 Soft Strawberry",
+     "03 Latte Beige",
+     "S04 Rosy Mauve",
+     "S05 Taupe Brown"
+    ]
+   },
+   {
+    "name": "Knight Unicorn Cloud Loose Setting Powder",
+    "type": "Powder",
+    "img": "p:flower-knows-knight-unicorn-cloud-loose-setting-powder",
+    "desc": "A finely milled setting powder for a soft-focus, shine-free finish.",
+    "shades": [
+     "01 Cloud White / 01 Translucent Fair",
+     "01 Cloud White / 02 Milky Pink",
+     "01 Cloud White / 03 Violet Crystal",
+     "02 Starlight Pink / 01 Translucent Fair",
+     "02 Starlight Pink / 02 Milky Pink",
+     "02 Starlight Pink / 03 Violet Crystal",
+     "03 Moonlight Violet / 01 Translucent Fair",
+     "03 Moonlight Violet / 02 Milky Pink",
+     "03 Moonlight Violet / 03 Violet Crystal",
+     "Bunny Garden 02 Iris Purple / 01 Translucent Fair",
+     "Bunny Garden 02 Iris Purple / 02 Milky Pink",
+     "Bunny Garden 02 Iris Purple / 03 Violet Crystal",
+     "Bunny Garden 03 Ribbon Pink / 01 Translucent Fair",
+     "Bunny Garden 03 Ribbon Pink / 02 Milky Pink"
+    ]
+   },
+   {
+    "name": "Knight Unicorn 6-Color Satin Makeup Palette",
+    "type": "Eyeshadow",
+    "img": "p:flower-knows-knight-unicorn-6-color-satin-makeup-palette",
+    "desc": "A fairytale-themed eyeshadow palette in collectible embossed packaging, with soft matte and shimmer shades.",
+    "shades": [
+     "01 Aurora Reverie",
+     "02 Moon Sprite",
+     "S03 Stellar Unicorn"
+    ]
+   },
+   {
+    "name": "Knight Unicorn Satin Blush",
+    "type": "Blush",
+    "img": "p:flower-knows-knight-unicorn-satin-blush",
+    "desc": "A soft, buildable blush in ornate fairytale packaging for a doll-like flush.",
+    "shades": [
+     "01 Carousel Waltz",
+     "02 Maiden Knight",
+     "03 Wisteria Whisper",
+     "04 Laurel Crown",
+     "05 Classic Reverie"
+    ]
+   },
+   {
+    "name": "Knight Unicorn Glazed Lipstick",
+    "type": "Lipstick",
+    "img": "p:flower-knows-knight-unicorn-glazed-lipstick",
+    "desc": "A smooth, shiny lipstick in ornate fairytale packaging.",
+    "shades": [
+     "U01 Stellar Wish",
+     "U02 Coronation",
+     "U03 Ivory Knight",
+     "U04 Dreamland",
+     "U05 Spring Violet",
+     "U06 Strawberry Frost",
+     "U07 Lucky Clover",
+     "U08 Crimson Agate",
+     "U09 Waltz"
+    ]
+   },
+   {
+    "name": "Swan Ballet Six-Color Makeup Palette",
+    "type": "Eyeshadow",
+    "img": "p:flower-knows-swan-ballet-six-color-makeup-palette",
+    "desc": "A fairytale-themed eyeshadow palette in collectible embossed packaging, with soft matte and shimmer shades.",
+    "shades": [
+     "01 White Swan",
+     "02 Black Swan",
+     "03 Pink Swan"
+    ]
+   },
+   {
+    "name": "Shell's Jewel Highlighter Balm",
+    "type": "Highlighter",
+    "img": "p:flower-knows-shell-s-jewel-highlighter-balm",
+    "desc": "A luminous highlighter for a soft, glowing finish.",
+    "shades": [
+     "Blue Tears",
+     "Moonlight Stone"
+    ]
+   },
+   {
+    "name": "Shell's Jewel 6-Color Makeup Palette",
+    "type": "Eyeshadow",
+    "img": "p:flower-knows-shell-s-jewel-6-color-makeup-palette",
+    "desc": "A fairytale-themed eyeshadow palette in collectible embossed packaging, with soft matte and shimmer shades.",
+    "shades": [
+     "01 Moonlight Pearl",
+     "S02 Mermaids Tears",
+     "03 Deep Sea"
+    ]
+   },
+   {
+    "name": "Violet Strawberry Rococo Embossed Blush",
+    "type": "Blush",
+    "img": "p:flower-knows-violet-strawberry-rococo-embossed-blush",
+    "desc": "A soft, buildable blush in ornate fairytale packaging for a doll-like flush.",
+    "shades": [
+     "G01 Romantic Blossom",
+     "G02 Little Cranberry"
+    ]
+   },
+   {
+    "name": "Strawberry Rococo Embossed Blush",
+    "type": "Blush",
+    "img": "p:flower-knows-strawberry-rococo-embossed-blush",
+    "desc": "A soft, buildable blush in ornate fairytale packaging for a doll-like flush.",
+    "shades": [
+     "01 Angel Chanson",
+     "05 Berry Mary"
+    ]
+   },
+   {
+    "name": "Midsummer Fairytales Velvet Embossed Blush",
+    "type": "Blush",
+    "img": "p:flower-knows-midsummer-fairytales-velvet-embossed-blush",
+    "desc": "A soft, buildable blush in ornate fairytale packaging for a doll-like flush.",
+    "shades": [
+     "01 Blooming Days",
+     "02 Dreaming Butterfly",
+     "03 Ballet Fairy",
+     "04 Summer Blossom",
+     "05 Valley Lily"
+    ]
+   },
+   {
+    "name": "Bunny Garden Lip Balm",
+    "type": "Lip Gloss / Tint",
+    "img": "p:flower-knows-bunny-garden-lip-balm",
+    "desc": "A glossy, hydrating lip colour in collectible fairytale packaging.",
+    "shades": [
+     "01 Creamy Blue",
+     "02 Creamy White"
+    ]
+   },
+   {
+    "name": "Bunny Garden Gel Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:flower-knows-bunny-garden-gel-eyeliner",
+    "desc": "A fine-tip eyeliner for clean, defined lines.",
+    "shades": [
+     "01 Natural Black",
+     "02 Khaki Brown",
+     "03 Strawberry Pink"
+    ]
+   },
+   {
+    "name": "Bunny Garden Cushion Cream Foundation",
+    "type": "Foundation",
+    "img": "p:flower-knows-bunny-garden-cushion-cream-foundation",
+    "desc": "A cushion cream foundation for a fresh, even, dewy base.",
+    "shades": [
+     "01 Shell Blue / C01 Cool Alabaster",
+     "01 Shell Blue / N02 Neutral Ivory",
+     "01 Shell Blue / W03 Warm Ecru",
+     "01 Shell Blue / W04 Fair Nude",
+     "01 Shell Blue / W05 Beige Nude",
+     "01 Shell Blue / W06 Warm Cashew",
+     "01 Shell Blue / W07 Neutral Almond",
+     "01 Shell Blue / W08 Warm Chestnut",
+     "01 Shell Blue / N09 Neutral Espresso",
+     "02 Iris Purple / C01 Cool Alabaster",
+     "02 Iris Purple / N02 Neutral Ivory",
+     "02 Iris Purple / W03 Warm Ecru",
+     "02 Iris Purple / W04 Fair Nude",
+     "02 Iris Purple / W05 Beige Nude"
+    ]
+   },
+   {
+    "name": "Bunny Garden 6-Color Makeup Palette",
+    "type": "Eyeshadow",
+    "img": "p:flower-knows-bunny-garden-6-color-makeup-palette",
+    "desc": "A fairytale-themed eyeshadow palette in collectible embossed packaging, with soft matte and shimmer shades.",
+    "shades": [
+     "01 White Bunny",
+     "02 Moon Serenade",
+     "03 Ruby Berry"
+    ]
+   },
+   {
+    "name": "Bunny Garden Embossed Blush",
+    "type": "Blush",
+    "img": "p:flower-knows-bunny-garden-embossed-blush",
+    "desc": "A soft, buildable blush in ornate fairytale packaging for a doll-like flush.",
+    "shades": [
+     "S01 Pink Doll",
+     "S02 Berry Bunny",
+     "03 Ballet Tutu",
+     "04 Iris Garden",
+     "05 Fairyland Reverie"
+    ]
+   },
+   {
+    "name": "Bunny Garden Cloud Lip Cream",
+    "type": "Lip Gloss / Tint",
+    "img": "p:flower-knows-bunny-garden-cloud-lip-cream",
+    "desc": "A glossy, hydrating lip colour in collectible fairytale packaging.",
+    "shades": [
+     "B01 Grey Bunny",
+     "B02 Panini",
+     "B03 Mocha Aura",
+     "B04 Chiffon Petal",
+     "B05 Ballet Bunny",
+     "B06 Dollie",
+     "B07 Earl Bunny",
+     "B08 Caramel Amber",
+     "B09 Cupid Red"
+    ]
+   },
+   {
+    "name": "The Sweetie Bear Dual-Ended Brow Gel & Pencil",
+    "type": "Brow",
+    "img": "p:flower-knows-the-sweetie-bear-dual-ended-brow-gel-pencil",
+    "desc": "A dual-ended brow pencil and gel for shaped, natural brows.",
+    "shades": [
+     "01 Taupe Brown",
+     "02 Natural Brown",
+     "03 Beige Brown"
+    ]
+   },
+   {
+    "name": "The Sweetie Bear 4-Color Concealer Palette",
+    "type": "Concealer",
+    "img": "p:flower-knows-the-sweetie-bear-4-color-concealer-palette",
+    "desc": "A multi-shade concealer palette for covering and colour-correcting.",
+    "shades": [
+     "01 Strawberry Chocolate"
+    ]
+   },
+   {
+    "name": "The Sweetie Bear 6-Color Makeup Palette",
+    "type": "Eyeshadow",
+    "img": "p:flower-knows-the-sweetie-bear-6-color-makeup-palette",
+    "desc": "A fairytale-themed eyeshadow palette in collectible embossed packaging, with soft matte and shimmer shades.",
+    "shades": [
+     "01 Buttery Croissant",
+     "02 Strawberry Milk",
+     "03 Mint Chocolate"
+    ]
+   },
+   {
+    "name": "The Sweetie Bear Silk Satin Blush",
+    "type": "Blush",
+    "img": "p:flower-knows-the-sweetie-bear-silk-satin-blush",
+    "desc": "A soft, buildable blush in ornate fairytale packaging for a doll-like flush.",
+    "shades": [
+     "S01 Shimmer Souffle",
+     "02 Garden Picnic",
+     "03 Rose Chanson",
+     "04 Berry Parfait",
+     "05 Bear Biscuit"
+    ]
+   },
+   {
+    "name": "The Sweetie Bear Coating Lip Jelly",
+    "type": "Lip Gloss / Tint",
+    "img": "p:flower-knows-the-sweetie-bear-coating-lip-jelly",
+    "desc": "A glossy, hydrating lip colour in collectible fairytale packaging.",
+    "shades": [
+     "JE01 Fluffy Toast",
+     "JE02 Puff Bear",
+     "JE03 Peach Tea",
+     "JE04 Ribbon Pink",
+     "JE05 Tiered Dress",
+     "JE06 Strawpop",
+     "JE07 Canele",
+     "JE08 Croissant",
+     "JE09 Toffee"
+    ]
+   },
+   {
+    "name": "Shell's Jewel Dual-Ended Highlighting Stick",
+    "type": "Highlighter",
+    "img": "p:flower-knows-shell-s-jewel-dual-ended-highlighting-stick",
+    "desc": "A luminous highlighter for a soft, glowing finish.",
+    "shades": [
+     "01 Vanilla White",
+     "02 Peachy Pink"
+    ]
+   },
+   {
+    "name": "Shell's Jewel Baked Powder",
+    "type": "Powder",
+    "img": "p:flower-knows-shell-s-jewel-baked-powder",
+    "desc": "A finely milled setting powder for a soft-focus, shine-free finish.",
+    "shades": [
+     "01 Cloudy Blue",
+     "02 Dreamy Pink"
+    ]
+   },
+   {
+    "name": "Shell's Jewel Silk Satin Blush",
+    "type": "Blush",
+    "img": "p:flower-knows-shell-s-jewel-silk-satin-blush",
+    "desc": "A soft, buildable blush in ornate fairytale packaging for a doll-like flush.",
+    "shades": [
+     "S01 Sunkissed Coral",
+     "S02 Luna Pearl",
+     "03 Coral Seashell",
+     "05 Strawberry Bubble"
+    ]
+   },
+   {
+    "name": "Shell's Jewel Nourishing Lip Glaze",
+    "type": "Lip Gloss / Tint",
+    "img": "p:flower-knows-shell-s-jewel-nourishing-lip-glaze",
+    "desc": "A glossy, hydrating lip colour in collectible fairytale packaging.",
+    "shades": [
+     "P01 Champagne Pearl",
+     "P02 Stellar Nacre",
+     "P03 Candy Slush",
+     "P04 Seafoam Glow",
+     "P05 Shell Heart",
+     "P06 Lunar Jelly",
+     "P07 Salty Lychee",
+     "P08 Coconut Latte",
+     "P09 Coral Conch"
+    ]
+   },
+   {
+    "name": "Strawberry Cupid Pressed Powder",
+    "type": "Powder",
+    "img": "p:flower-knows-strawberry-cupid-pressed-powder",
+    "desc": "A finely milled setting powder for a soft-focus, shine-free finish.",
+    "shades": [
+     "01 Soft Lavender",
+     "02 Ivory Beige"
+    ]
+   },
+   {
+    "name": "Strawberry Cupid All Day Glow Liquid Blush",
+    "type": "Blush",
+    "img": "p:flower-knows-strawberry-cupid-all-day-glow-liquid-blush",
+    "desc": "A soft, buildable blush in ornate fairytale packaging for a doll-like flush.",
+    "shades": [
+     "01 Frosty Strawberry",
+     "02 Coastal Rose",
+     "04 Apple Glow"
+    ]
+   },
+   {
+    "name": "Strawberry Cupid Makeup Palette",
+    "type": "Eyeshadow",
+    "img": "p:flower-knows-strawberry-cupid-makeup-palette",
+    "desc": "A fairytale-themed eyeshadow palette in collectible embossed packaging, with soft matte and shimmer shades.",
+    "shades": [
+     "01 Honey Canele",
+     "S02 Cupids Mischief"
+    ]
+   },
+   {
+    "name": "Strawberry Cupid Cake Lip Cream",
+    "type": "Lip Gloss / Tint",
+    "img": "p:flower-knows-strawberry-cupid-cake-lip-cream",
+    "desc": "A glossy, hydrating lip colour in collectible fairytale packaging.",
+    "shades": [
+     "V01 Vanitea",
+     "V02 Souffle",
+     "V03 Croissant",
+     "V04 Meredith",
+     "V05 Pineberry",
+     "V06 Tulip",
+     "V07 Fig",
+     "V08 Cranberry",
+     "V09 Velvet"
+    ]
+   },
+   {
+    "name": "Midsummer Fairytales Makeup Cleansing Balm",
+    "type": "Remover / Cleansing Oil",
+    "img": "p:flower-knows-midsummer-fairytales-makeup-cleansing-balm",
+    "desc": "A cleansing balm that melts away makeup gently.",
+    "shades": []
+   },
+   {
+    "name": "Butterfly Cloud Collar Glossy Lipstick",
+    "type": "Lipstick",
+    "img": "p:flower-knows-butterfly-cloud-collar-glossy-lipstick",
+    "desc": "A smooth, shiny lipstick in ornate fairytale packaging.",
+    "shades": [
+     "C01 Birchleaf Pear",
+     "C06 Cardamom"
+    ]
+   },
+   {
+    "name": "Butterfly Cloud Collar Liquid Eyeliner",
+    "type": "Eyeliner",
+    "img": "p:flower-knows-butterfly-cloud-collar-liquid-eyeliner",
+    "desc": "A fine-tip eyeliner for clean, defined lines.",
+    "shades": [
+     "Ink Black",
+     "Tea Brown"
+    ]
+   },
+   {
+    "name": "Butterfly Cloud Collar Embossed Highlight & Contour Palette",
+    "type": "Contour",
+    "img": "p:flower-knows-butterfly-cloud-collar-embossed-highlight-contour-palette",
+    "desc": "A highlight and contour palette for sculpting with soft light and shadow.",
+    "shades": [
+     "02 Tawny Tea"
+    ]
+   },
+   {
+    "name": "Midsummer Fairytales Liquid Highlighter (Multichrome)",
+    "type": "Highlighter",
+    "img": "p:flower-knows-midsummer-fairytales-liquid-highlighter-multichrome",
+    "desc": "A luminous highlighter for a soft, glowing finish.",
+    "shades": [
+     "01 Moonlight Swing",
+     "02 Sunset Forest",
+     "03 Pixie Dream",
+     "04 Fairy Whisper"
+    ]
+   },
+   {
+    "name": "Violet Strawberry Rococo Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:flower-knows-violet-strawberry-rococo-eyeshadow-palette",
+    "desc": "A fairytale-themed eyeshadow palette in collectible embossed packaging, with soft matte and shimmer shades.",
+    "shades": [
+     "G01 Starmoon Strawberry"
+    ]
+   },
+   {
+    "name": "Little Angel Embossed Highlighter",
+    "type": "Highlighter",
+    "img": "p:flower-knows-little-angel-embossed-highlighter",
+    "desc": "A luminous highlighter for a soft, glowing finish.",
+    "shades": [
+     "Cupid",
+     "Aria",
+     "L02 Paradise Lost",
+     "L04 Moon River"
+    ]
+   },
+   {
+    "name": "Little Angel Cream Blush",
+    "type": "Blush",
+    "img": "p:flower-knows-little-angel-cream-blush",
+    "desc": "A soft, buildable blush in ornate fairytale packaging for a doll-like flush.",
+    "shades": [
+     "01 Flaming Heart",
+     "02 Floral Praise",
+     "03 Paradise Poet",
+     "04 Rose Ashes",
+     "05 Fingertip Stellar"
+    ]
+   },
+   {
+    "name": "Little Angel 9-Color Eyeshadow Palette",
+    "type": "Eyeshadow",
+    "img": "p:flower-knows-little-angel-9-color-eyeshadow-palette",
+    "desc": "A fairytale-themed eyeshadow palette in collectible embossed packaging, with soft matte and shimmer shades.",
+    "shades": [
+     "01 Edens Angel",
+     "02 Weeping Angel"
     ]
    }
   ]

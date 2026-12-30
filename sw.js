@@ -1,11 +1,11 @@
-/* PrettyPort PP v2.3 service worker.
+/* PrettyPort PP v2.4 service worker.
    Architecture: catalogue.js is text + logos only (small, network-first so
    new versions/products show up on next open). Product cutout photos live in
    per-brand chunks photos/<brand-slug>.js, loaded lazily by the app only
    when that brand is viewed, then runtime-cached here cache-first so visited
    brands work offline. The whole database can grow to thousands of products
    without the first download growing. */
-var CACHE = "prettyport-v2.3";
+var CACHE = "prettyport-v2.4";
 var SHELL = [
   "./",
   "index.html",

@@ -1,4 +1,4 @@
-# PrettyPort PP v2.3
+# PrettyPort PP v2.4
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -26,9 +26,9 @@ Colours · Profile
   the closest database match, labelled honestly (no strip lashes yet).
 - **Feed** — Instagram-like posts of everyday makeup looks. Default optional
   rows (Foundation / Eyeliner / Lips / Others), unlimited extra Others rows,
-  brand picker per row (all 89 brands), and a "Share post link" button: sharing a cloud post sends a link (?post=<id>) that opens PrettyPort straight to that post in the other person's app, following the post visibility (public / friends / private). On-phone-only posts share as text with a note that there is no link yet.
-- **Brands** — 89 brands from 12 countries (United States 17, Japan 14,
-  South Korea 13, France 12, China 12, Italy 4, United Kingdom 4,
+  brand picker per row (all 91 brands), and a "Share post link" button: sharing a cloud post sends a link (?post=<id>) that opens PrettyPort straight to that post in the other person's app, following the post visibility (public / friends / private). On-phone-only posts share as text with a note that there is no link yet.
+- **Brands** — 91 brands from 12 countries (United States 17, Japan 14,
+  South Korea 13, France 12, China 14, Italy 4, United Kingdom 4,
   Taiwan 3, Thailand 3, Germany 3, Australia 2, Canada 2), search +
   country filter chips, real logo + country flag on each tile, and a
   database-depth label per brand: "Full range" (Canmake 83 — complete
@@ -36,7 +36,7 @@ Colours · Profile
   complete La Beauté makeup line; Glossier 32 and Rhode 18 — complete
   current makeup + hero skincare lines), "Expanded range" (every other
   brand except Uhue), or "Popular products" (Uhue 5 only — brand ceased
-  operations in 2025). 2,649 products total. Brand → products → detail with the
+  operations in 2025). 2,723 products total. Brand → products → detail with the
   cutout product photo on the left and description on the right, plus
   shade names where known.
 - **Colours** — colour board with numbers: foundation undertones
@@ -395,3 +395,11 @@ Upload set for GitHub: `index.html`, `catalogue.js`, `sw.js`, `README.md`
 (plus the unchanged manifest and PP icons already in the repo). All paths
 are relative, so it works from a GitHub Pages project subpath
 (e.g. `/PrettyPort/`).
+
+## v2.4 — Flower Knows + AZTK
+Added Flower Knows (50 products, every current makeup single on the official
+flowerknows.co store; sets/accessories/fragrance/refills excluded) and AZTK
+(24 products, every single on YesStyle plus Kiokii jelly pot; bundles excluded,
+no accessible official global store). All with transparent cutout photos in
+photos/flower-knows.js and photos/aztk.js. Sources:
+catalogue-src/expand-v24-flowerknows-aztk.json. 91 brands, 2,723 products.
