@@ -336,9 +336,123 @@ html[data-theme="dark"] .pcard{box-shadow:0 16px 36px rgba(0,0,0,.55)}
 .meterbar{height:100%;background:var(--pink);border-radius:999px;transition:width .3s}
 button[disabled]{opacity:.55}
 footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 8px}
+
+/* v2.1: opening splash (Certport-style, 1-1.5s). Shown only on the
+   first load of a session by the inline script right after the splash
+   markup. It never delays data loading (the app renders and syncs
+   underneath) and cross-fades only once the app underneath has
+   painted, so there is no blank/blink frame. A hard cap removes it
+   if boot is slow, so it can never block the app. Background follows
+   the chosen appearance (white in light, deep tint in dark). */
+html.splash-lock,html.splash-lock body{overflow:hidden}
+#prettyport-splash{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;
+ align-items:center;justify-content:center;gap:1.15rem;text-align:center;padding:2rem;cursor:pointer;
+ -webkit-tap-highlight-color:transparent;color:var(--ink);
+ background:radial-gradient(560px 380px at 85% -10%,rgba(231,84,128,.16),transparent 60%),
+ radial-gradient(480px 340px at -10% 110%,rgba(231,84,128,.10),transparent 55%),
+ var(--bg);
+ will-change:opacity,transform}
+#prettyport-splash.splash-on{display:flex}
+#prettyport-splash.splash-leaving{opacity:0;transform:scale(1.035);pointer-events:none;
+ transition:opacity .35s ease,transform .35s ease}
+#prettyport-splash.splash-skip{opacity:0;pointer-events:none;transition:opacity .14s ease}
+.pp-splash-mark{width:7.5rem;height:7.5rem;filter:drop-shadow(0 14px 28px rgba(120,40,75,.22))}
+.pp-splash-arc{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round;
+ stroke-dasharray:200;stroke-dashoffset:200;
+ animation:pp-splash-draw .65s cubic-bezier(.65,0,.35,1) .05s both}
+@keyframes pp-splash-draw{to{stroke-dashoffset:0}}
+.pp-splash-spark{fill:var(--pink);transform-box:fill-box;transform-origin:center;opacity:0;
+ animation:pp-splash-pop .38s cubic-bezier(.34,1.56,.64,1) .48s both}
+@keyframes pp-splash-pop{0%{opacity:0;transform:scale(.3) rotate(-20deg)}60%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.pp-splash-text{animation:pp-splash-rise .5s cubic-bezier(.22,1,.36,1) .55s both}
+@keyframes pp-splash-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pp-splash-word{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.pp-splash-word i{color:var(--pink);font-style:normal}
+.pp-splash-tag{margin-top:.45rem;color:var(--muted);font-size:1rem}
+.switchrow{display:flex;align-items:center;gap:.75rem;margin-top:14px;padding-top:14px;
+ border-top:1px solid var(--line);cursor:pointer}
+.switchrow .grow{flex:1;min-width:0}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:3.1rem;height:1.8rem;min-height:0;margin:0;
+ border-radius:999px;background:var(--soft);border:1px solid var(--chipborder);position:relative;
+ cursor:pointer;transition:background-color .2s ease}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:1.35rem;height:1.35rem;border-radius:999px;
+ background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .2s ease}
+.switch:checked{background:var(--pink);border-color:var(--pink)}
+.switch:checked::after{transform:translateX(1.3rem)}
+.switch:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+ #prettyport-splash.splash-leaving{transform:none;transition:opacity .25s ease}
+ .pp-splash-arc{animation:none;stroke-dashoffset:0}
+ .pp-splash-spark{animation:none;opacity:1}
+ .pp-splash-text{animation:none}
+ .switch,.switch::after{transition:none}}
 </style>
 </head>
 <body>
+<div id="prettyport-splash" aria-hidden="true">
+  <svg class="pp-splash-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <path class="pp-splash-arc" d="M88.3 26.3 A44 44 0 1 0 88.3 93.7"/>
+    <path class="pp-splash-spark" d="M60 36 L66.5 53.5 L84 60 L66.5 66.5 L60 84 L53.5 66.5 L36 60 L53.5 53.5 Z"/>
+  </svg>
+  <div class="pp-splash-text">
+    <div class="pp-splash-word">Pretty<i>Port</i></div>
+    <div class="pp-splash-tag">Your makeup, understood</div>
+  </div>
+</div>
+<script>
+/* v2.1 opening splash: decide before the app scripts load, so a cold
+   open paints the splash immediately while data loading carries on
+   underneath. First load of the session only — tab switches and
+   in-app navigation never re-show it, and email-confirmation / auth
+   landings skip it entirely. Tap, click or any key skips. The fade
+   starts only when BOTH the minimum show time has passed AND the app
+   has signalled its first paint (window.__prettyportSplashReady), so
+   the splash always cross-fades into a rendered app — never a blank
+   frame, never a blink. A hard cap removes it anyway if boot is very
+   slow. Preference key must match OPENING_KEY in Settings below. */
+(function(){
+  var s=document.getElementById("prettyport-splash");
+  if(!s)return;
+  function kill(){
+    if(s.parentNode)s.parentNode.removeChild(s);
+    document.documentElement.classList.remove("splash-lock");
+  }
+  try{
+    var route=String(window.location.hash||"")+" "+String(window.location.search||"");
+    var deepLink=/[#?&](access_token|refresh_token|token_hash|code)=/.test(route)
+      ||/[#?&]type=(recovery|signup|magiclink|invite)/.test(route);
+    var seen=false,pref=null;
+    try{seen=window.sessionStorage.getItem("prettyport-splash-shown")==="1";}catch(e){}
+    try{pref=window.localStorage.getItem("prettyport-opening-animation");}catch(e){}
+    if(deepLink||seen||pref==="off"){kill();return;}
+    try{window.sessionStorage.setItem("prettyport-splash-shown","1");}catch(e){}
+  }catch(e){kill();return;}
+  document.documentElement.classList.add("splash-lock");
+  s.classList.add("splash-on");
+  var reduced=false;
+  try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+  var minShow=reduced?450:1150;   /* fade starts here at the earliest */
+  var fadeMs=reduced?250:350;     /* gone by ~1.5s on a normal open */
+  var hardCap=reduced?1200:2800;  /* slow-boot safety net only */
+  var started=Date.now(),appReady=false,leaving=false;
+  function leave(skip){
+    if(leaving)return;leaving=true;
+    document.removeEventListener("keydown",onKey);
+    s.classList.add(skip?"splash-skip":"splash-leaving");
+    setTimeout(kill,(skip?140:fadeMs)+60);
+  }
+  function maybeLeave(){
+    if(appReady&&Date.now()-started>=minShow)leave(false);
+  }
+  window.__prettyportSplashReady=function(){appReady=true;maybeLeave();};
+  function onKey(){leave(true);}
+  s.addEventListener("pointerdown",function(){leave(true);});
+  s.addEventListener("click",function(){leave(true);});
+  document.addEventListener("keydown",onKey);
+  setTimeout(maybeLeave,minShow);
+  setTimeout(function(){leave(false);},hardCap);
+})();
+</script>
 <header class="top"><div class="wrap">
   <div class="logo" aria-hidden="true">P<i>P</i></div>
   <div><h1>PrettyPort PP</h1><div class="sub" id="headsub">Everything you own, on show</div></div>
@@ -351,9 +465,9 @@ footer.ver{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 
 <script src="catalogue.js"></script>
 <script>
 "use strict";
-/* ============ PrettyPort PP v2.0 — data + pure helpers (testable in Node) ============ */
-var PP_VERSION = "PrettyPort PP v2.0";
-var PP_CHUNK_VERSION = "2.0"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
+/* ============ PrettyPort PP v2.1 — data + pure helpers (testable in Node) ============ */
+var PP_VERSION = "PrettyPort PP v2.1";
+var PP_CHUNK_VERSION = "2.1"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
 var DICT = [
 {n:"Moisturiser",c:"Skincare",step:3,what:"A cream or gel that adds water and seals it into the skin.",use:"Stops skin feeling dry, tight or flaky, and helps makeup sit smoothly instead of clinging to dry patches.",how:"After cleansing (and serum), smooth a pea-to-coin amount over the whole face, morning and night.",result:"Skin feels soft and comfortable; foundation goes on more evenly."},
 {n:"Serum",c:"Skincare",step:2,what:"A thin, concentrated liquid with active ingredients (for example vitamin C or hyaluronic acid). It is the one sometimes mis-heard as “syrup”.",use:"Targets one concern — dullness, dryness, dark spots — with a stronger dose than a cream.",how:"A few drops pressed into clean skin before moisturiser. A little goes a long way.",result:"Over weeks, skin can look brighter or more hydrated, depending on the type."},
@@ -2860,6 +2974,14 @@ if(window.matchMedia){
   var _mqFn=function(){if(appearance.mode==="system")applyAppearance(false);};
   if(_mq.addEventListener)_mq.addEventListener("change",_mqFn);
   else if(_mq.addListener)_mq.addListener(_mqFn);}
+var OPENING_KEY="prettyport-opening-animation";
+function openingAnimationOn(){
+  try{return localStorage.getItem(OPENING_KEY)!=="off";}catch(e){return true;}}
+function setOpeningAnimation(on){
+  try{if(on)localStorage.removeItem(OPENING_KEY);
+      else localStorage.setItem(OPENING_KEY,"off");}catch(e){}
+  toast(on?"Opening animation on — it plays next time you open the app."
+          :"Opening animation off.");}
 function settingsSheetHTML(){
   var modes=[["light","Light"],["dark","Dark"],["system","System"]];
   return '<h3>Settings</h3>'+
@@ -2874,6 +2996,10 @@ function settingsSheetHTML(){
   APP_BACKGROUNDS.map(function(b){
     return '<button class="decoropt'+(appearance.bg===b.id?" on":"")+'" aria-pressed="'+(appearance.bg===b.id)+
     '" onclick="PPapp.setAppearanceBg(\''+b.id+'\')"><span class="sw" style="background:linear-gradient(135deg,'+b.light+' 50%,'+b.dark+' 50%)"></span>'+b.name+'</button>';}).join("")+'</div>'+
+  '<label class="switchrow"><span class="grow"><b>Opening animation</b>'+
+  '<span class="smallprint" style="display:block">The PrettyPort welcome when the app opens. Tap it to skip.</span></span>'+
+  '<input type="checkbox" class="switch" '+(openingAnimationOn()?"checked ":"")+
+  'onchange="PPapp.setOpeningAnimation(this.checked)" aria-label="Opening animation"></label>'+
   updateHTML()+backupHTML()+
   '<p class="smallprint" style="margin-top:16px">'+PP_VERSION+' · '+
   (cloudSignedIn()?'Logged in as '+esc(cloudEmail())+' — profile and box sync to your account.'
@@ -2890,7 +3016,7 @@ window.PPapp={go:go,closeSheet:closeSheet,addItemForm:addItemForm,manualAddForm:
  colourDetail:colourDetail,composeForm:composeForm,addOthersRow:addOthersRow,savePost:savePost,
  deletePost:deletePost,sharePost:sharePost,copyShare:copyShare,createProfile:createProfile,
  editProfile:editProfile,saveProfile:saveProfile,copyCode:copyCode,startScan:startScan,pasteScan:pasteScan,
- saveFriend:saveFriend,viewFriend:viewFriend,openSettings:openSettings,setAppearanceMode:setAppearanceMode,setAppearanceBg:setAppearanceBg,openDecorate:openDecorate,setDecor:setDecor,doneDecorate:doneDecorate,downloadCard:downloadCard,shareCard:shareCard,deleteFriend:deleteFriend,exportBackup:exportBackup,importClick:importClick,checkUpdates:checkUpdates,
+ saveFriend:saveFriend,viewFriend:viewFriend,openSettings:openSettings,setAppearanceMode:setAppearanceMode,setAppearanceBg:setAppearanceBg,setOpeningAnimation:setOpeningAnimation,openDecorate:openDecorate,setDecor:setDecor,doneDecorate:doneDecorate,downloadCard:downloadCard,shareCard:shareCard,deleteFriend:deleteFriend,exportBackup:exportBackup,importClick:importClick,checkUpdates:checkUpdates,
  pickSuggestion:pickSuggestion,
  findPhotoForm:findPhotoForm,startFresh:startFresh,
  cloudSignUp:cloudSignUp,cloudLogIn:cloudLogIn,cloudLogOut:cloudLogOut,
@@ -2903,6 +3029,13 @@ window.PPapp={go:go,closeSheet:closeSheet,addItemForm:addItemForm,manualAddForm:
  cloudRetryFeed:cloudRetryFeed,cloudChangePassword:cloudChangePassword,
  openPrivacy:openPrivacy};
 applyAppearance(false);renderTabs();render();cloudInit();
+/* v2.1: tell the opening splash the first paint is ready, so it can
+   cross-fade into the rendered app (never a blank/blink frame). */
+if(window.__prettyportSplashReady){
+  if(window.requestAnimationFrame)
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      window.__prettyportSplashReady();});});
+  else window.__prettyportSplashReady();}
 if("serviceWorker" in navigator){
   var hadController=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange",function(){

@@ -1,4 +1,4 @@
-# PrettyPort PP v2.0
+# PrettyPort PP v2.1
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -57,7 +57,21 @@ Colours · Profile
   no white boxes, brand logos sit on soft light chips so dark lettering stays
   readable, and the QR code stays on white so it always scans. The choice
   persists on the phone (and in backups); default is light. Settings also
-  houses Check for updates and export/import.
+  houses the Opening animation toggle, Check for updates and
+  export/import.
+
+**v2.1** — Certport-style opening animation. A full-screen splash
+  paints immediately on cold open: the PP ring arc draws (0.65s), a
+  pink sparkle pops, then "PrettyPort — Your makeup, understood"
+  rises; total about 1–1.5s, cross-fade/scale out into the rendered
+  app (no blank/blink frame). Once per session only, tap/click/key
+  to skip, respects prefers-reduced-motion, hard cap removes it if
+  boot is slow, and it never delays data loading (app renders and
+  syncs underneath). Email-confirmation/auth landings skip it.
+  Background follows appearance (white in light, deep tint in dark).
+  Settings (gear) has an Opening animation toggle, on by default.
+  Accounts, box, feed and dark mode unchanged. Upload set:
+  index.html, sw.js, README.md (root files only).
 
 **v2.0** — cloud accounts (Supabase project PrettyPort, Singapore; separate
   from Certport). Optional email/password account with email confirmation
