@@ -1,4 +1,4 @@
-# PrettyPort PP v2.2
+# PrettyPort PP v2.3
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -19,8 +19,11 @@ Colours · Profile
   Shade → shelf. "Can't find it? Add manually" is a small fallback with
   optional own photo. Existing items without a photo get the same
   database picker from their detail page.
-- **Dictionary** — 24 makeup types in plain words: what it is, what it's for,
-  how to use it, and the result. Search + category filter.
+- **Dictionary** — 24 makeup types in plain words, each with a real example
+  product cutout photo beside it (e.g. Moisturiser → SK-II SKINPOWER Advanced
+  Cream; tap the example to open that product): what it is, what it's for,
+  how to use it, and the result. Search + category filter. False Lashes shows
+  the closest database match, labelled honestly (no strip lashes yet).
 - **Feed** — Instagram-like posts of everyday makeup looks. Default optional
   rows (Foundation / Eyeliner / Lips / Others), unlimited extra Others rows,
   brand picker per row (all 89 brands), and a "Share post link" button: sharing a cloud post sends a link (?post=<id>) that opens PrettyPort straight to that post in the other person's app, following the post visibility (public / friends / private). On-phone-only posts share as text with a note that there is no link yet.
@@ -59,6 +62,19 @@ Colours · Profile
   persists on the phone (and in backups); default is light. Settings also
   houses the Opening animation toggle, Check for updates and
   export/import.
+
+**v2.3** — Dictionary example photos: every one of the 24 types shows a real
+recognisable hero product cutout beside the words (photo left, text right,
+caption "Example: brand + product", tap opens that product; brand packs
+lazy-load as entries near the screen, fixed size so no layout jump).
+Profile-card decorations expanded to 24 options — bow, ribbon banner, lace,
+sparkle, lipstick, kiss mark, Y2K stars, heart, pearl, flower, butterfly,
+cherry, crown, gem, cloud, moon, cat ears, paw, perfume, mirror, plus 4 real
+product cutout stickers (MAC lipstick, Rom&nd tint, MUFE foundation, Rare
+Beauty blush) — pick up to 4 at once (x/4 counter, 5th blocked with a toast,
+auto-arranged in card corners, live preview). Stored as a comma list in the
+existing card_ribbon field, so local/cloud/QR/friend view/downloaded card
+image all carry them and old single values keep working.
 
 **v2.2** — Certport-style quick tutorial (9 steps: box, add Brand>Type>Product>Shade, dictionary, brands+flags, colours, feed, friends/QR, decorate + private-by-default sharing; progress dots, Back/Next/Skip, replay in Settings gear; shows once per account on first login — including first login after this update — or once on a brand-new install, never nags returning signed-out users) and feed share links: cloud posts share a ?post=<id> deep link (navigator.share with url, copy-link fallback) that boots to Feed, skips the splash, and opens the single post respecting RLS visibility; signed-out visitors are prompted to log in and returned to the post (pending id preserved); invalid/deleted/friends-only/private posts get an honest message.
 

@@ -129,7 +129,13 @@ html[data-theme="dark"] .tut-chips span{background:rgba(255,255,255,.14);color:#
 @media(prefers-reduced-motion:reduce){.tut-icon{animation:none}}
 .post.linked{border:2px solid var(--pink);border-radius:18px;padding:14px;margin:12px 0;background:var(--pinksoft)}
 /* dictionary */
-.dictitem{border-bottom:1px solid var(--line);padding:14px 2px}
+.dictitem{border-bottom:1px solid var(--line);padding:14px 2px;display:flex;gap:14px;align-items:flex-start}
+.dictex{flex:0 0 96px;width:96px;background:radial-gradient(ellipse 90% 80% at 50% 42%,var(--pinksoft),transparent 72%);border:0;color:var(--ink);padding:6px 2px 2px;text-align:center;cursor:pointer}
+.dictex img{width:92px;height:104px;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 8px 6px rgba(55,45,60,.32))}
+.dictex .excap{display:block;font-size:10.5px;line-height:1.35;color:var(--muted);margin-top:5px;font-weight:650}
+.dictex .excap b{color:var(--pink);display:block;font-size:10px;letter-spacing:.6px;text-transform:uppercase}
+.dictbody{flex:1;min-width:0}
+@media(max-width:380px){.dictex{flex-basis:80px;width:80px}.dictex img{width:76px;height:92px}}
 .dictitem h3{margin:0 0 2px;font-size:16.5px}
 .dictitem .meta{color:var(--muted);font-size:12px;margin-bottom:6px}
 .dictitem dl{margin:6px 0 0;font-size:14px;line-height:1.55}
@@ -248,6 +254,20 @@ a.btn{text-decoration:none}
  color:#fff;font-size:11px;font-weight:800;letter-spacing:1.6px;padding:7px 56px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
 .pc-bow{position:absolute;top:12px;right:14px;width:64px;height:44px;z-index:5;filter:drop-shadow(0 4px 5px rgba(70,40,60,.30))}
 .pc-spark{position:absolute;z-index:1;color:var(--pc-accent);pointer-events:none;line-height:1}
+.pc-sticker{position:absolute;z-index:5;width:50px;height:50px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(70,40,60,.30))}
+.pc-sticker svg{width:100%;height:100%;display:block}
+.pc-sticker img{width:100%;height:100%;object-fit:contain;display:block}
+.pc-slot0{right:12px;top:54px;transform:rotate(8deg)}
+.pc-slot1{left:10px;top:54px;transform:rotate(-8deg)}
+.pc-slot2{right:12px;bottom:42px;transform:rotate(-6deg)}
+.pc-slot3{left:12px;bottom:42px;transform:rotate(6deg)}
+.decorgrid.stickers{grid-template-columns:repeat(4,1fr)}
+.decoropt{position:relative}
+.decoropt .stk{display:flex;align-items:center;justify-content:center;height:40px;margin-bottom:4px}
+.decoropt .stk svg{width:38px;height:38px}
+.decoropt .stk img{max-width:44px;max-height:40px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(55,45,60,.3))}
+.decoropt .tick{position:absolute;top:5px;right:5px;width:18px;height:18px;border-radius:50%;background:var(--pink);color:#fff;font-size:11px;line-height:18px;font-weight:800;display:none}
+.decoropt.on .tick{display:block}
 .pc-top{position:relative;z-index:3;display:flex;align-items:center;gap:9px}
 .pc-logo{width:34px;height:34px;border:2px solid currentColor;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;letter-spacing:-.5px;flex:none;background:rgba(255,255,255,.35)}
 .pc-logo i{color:var(--pc-accent);font-style:normal}
@@ -483,9 +503,9 @@ html.splash-lock,html.splash-lock body{overflow:hidden}
 <script src="catalogue.js"></script>
 <script>
 "use strict";
-/* ============ PrettyPort PP v2.2 — data + pure helpers (testable in Node) ============ */
-var PP_VERSION = "PrettyPort PP v2.2";
-var PP_CHUNK_VERSION = "2.2"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
+/* ============ PrettyPort PP v2.3 — data + pure helpers (testable in Node) ============ */
+var PP_VERSION = "PrettyPort PP v2.3";
+var PP_CHUNK_VERSION = "2.3"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
 var DICT = [
 {n:"Moisturiser",c:"Skincare",step:3,what:"A cream or gel that adds water and seals it into the skin.",use:"Stops skin feeling dry, tight or flaky, and helps makeup sit smoothly instead of clinging to dry patches.",how:"After cleansing (and serum), smooth a pea-to-coin amount over the whole face, morning and night.",result:"Skin feels soft and comfortable; foundation goes on more evenly."},
 {n:"Serum",c:"Skincare",step:2,what:"A thin, concentrated liquid with active ingredients (for example vitamin C or hyaluronic acid). It is the one sometimes mis-heard as “syrup”.",use:"Targets one concern — dullness, dryness, dark spots — with a stronger dose than a cream.",how:"A few drops pressed into clean skin before moisturiser. A little goes a long way.",result:"Over weeks, skin can look brighter or more hydrated, depending on the type."},
@@ -512,6 +532,49 @@ var DICT = [
 {n:"Lip Liner",c:"Lips",step:16,what:"A pencil for drawing the outline of the lips.",use:"Stops lipstick bleeding into fine lines and can slightly reshape or overline the lips.",how:"Outline the lip edge first, then fill in with lipstick or gloss.",result:"A cleaner lip edge and lipstick that stays in place longer."},
 {n:"Makeup Remover / Cleansing Oil",c:"Remove",step:17,what:"An oil, balm or micellar water that dissolves makeup. Cleansing oil is massaged on dry skin, then rinsed.",use:"Removes foundation, waterproof mascara and sunscreen properly at night — water alone cannot.",how:"Massage over dry face, add water to emulsify (it turns milky), rinse, then wash with a normal cleanser.",result:"Clean skin with no makeup left in the pores; fewer breakouts."}
 ];
+/* Dictionary example photos (v2.3, Ivan: "put a picture example next to
+   the thing, like a photo eg SK-II moisture — Moisturiser: blablabla").
+   One recognisable hero product per type, referenced by brand + exact
+   catalogue product name and resolved against BRANDS at runtime, so the
+   photo key always exists in the database and its brand pack lazy-loads
+   like everywhere else. False Lashes has no strip-lash product in the
+   database yet, so its closest match is labelled honestly. */
+var DICT_EXAMPLES={
+ "Moisturiser":["SK-II","SKINPOWER Advanced Cream"],
+ "Serum":["Estée Lauder","Advanced Night Repair Serum"],
+ "Toner":["SK-II","Facial Treatment Essence"],
+ "Sunscreen / SPF":["Shiseido","Perfect Sun Protector Lotion SPF 50+"],
+ "Primer":["Benefit","The POREfessional Pore Minimizing Primer"],
+ "Colour Corrector":["e.l.f.","Camo Color Corrector"],
+ "Foundation":["Make Up For Ever","HD Skin Foundation"],
+ "BB / CC Cream":["Maybelline","Dream Fresh BB Cream"],
+ "Concealer":["NARS","Radiant Creamy Concealer"],
+ "Powder":["Givenchy","Prisme Libre Loose Powder"],
+ "Setting Spray":["Urban Decay","All Nighter Long-Lasting Makeup Setting Spray"],
+ "Blush":["Rare Beauty","Soft Pinch Liquid Blush"],
+ "Bronzer":["Benefit","Hoola Matte Bronzer"],
+ "Highlighter":["Dior","Forever Glow Maximizer Liquid Highlighter"],
+ "Contour":["Canmake","Shading Powder"],
+ "Eyeshadow":["Urban Decay","Naked3 Eyeshadow Palette"],
+ "Eyeliner":["Heroine Make","Smooth Liquid Eyeliner Super Keep"],
+ "Mascara":["Heroine Make","Long & Curl Mascara Advanced Film"],
+ "Brow Pencil / Gel":["Benefit","Precisely My Brow Pencil"],
+ "False Lashes":["Catrice","Glam & Doll False Lashes Mascara","Closest in our database — a false-lash-effect mascara. No strip lashes in the database yet."],
+ "Lipstick":["MAC","MACximal Silky Matte Lipstick"],
+ "Lip Gloss / Tint":["Rom&nd","Juicy Lasting Tint"],
+ "Lip Liner":["Charlotte Tilbury","Lip Cheat Lip Liner in Pillow Talk"],
+ "Makeup Remover / Cleansing Oil":["Shu Uemura","Ultime8 Sublime Beauty Cleansing Oil"]};
+function catalogueProduct(brandName,productName){
+  if(typeof BRANDS==="undefined")return null;
+  for(var i=0;i<BRANDS.length;i++){var b=BRANDS[i];if(b.name!==brandName)continue;
+    for(var j=0;j<b.products.length;j++)
+      if(b.products[j].name===productName)return {brand:b,product:b.products[j]};}
+  return null;}
+function dictExampleFor(type){
+  var e=DICT_EXAMPLES[type];if(!e)return null;
+  var hit=catalogueProduct(e[0],e[1]);if(!hit)return null;
+  return {brand:hit.brand.name,slug:hit.brand.slug,name:hit.product.name,
+    type:hit.product.type,img:hit.product.img,note:e[2]||""};}
 /* BRANDS catalogue (text + logos) loads from catalogue.js; product cutout
    photos live in per-brand chunks photos/<brand-slug>.js, loaded lazily. */
 /* Shade sets by product type — typical shade naming, not a verified shade range */
@@ -935,7 +998,7 @@ var TUTORIAL_STEPS=[
  {icon:"friends",title:"Friends and your QR card",chips:["Username","QR scan","Profile card"],
   body:"Add friends by username, or let them scan the QR code on your profile card to see your box. Your card is in Profile."},
  {icon:"heart",title:"Make it yours — privately",chips:["Decorate","Sharing off by default"],
-  body:"Decorate your profile card with colours, ribbons and frames. Sharing is private by default: your card and box are only visible when you turn sharing on in Profile. You are ready — enjoy!"}];
+  body:"Decorate your profile card with colours, frames and up to 4 decorations at once — bows, hearts, lipstick and more. Sharing is private by default: your card and box are only visible when you turn sharing on in Profile. You are ready — enjoy!"}];
 function tutorialShouldShow(seenMap,key,opts){
   opts=opts||{};
   if(opts.replay)return true;
@@ -961,9 +1024,41 @@ var CARD_THEMES=[
  {id:"sunset",name:"Sunset",bg:"linear-gradient(150deg,#ffe9d6,#ffb3c2 52%,#c9a7eb)",stops:["#ffe9d6","#ffb3c2","#c9a7eb"],ink:"#3a2033",muted:"#7d5a74",soft:"rgba(255,255,255,.55)",accent:"rose"},
  {id:"rosewood",name:"Rosewood",bg:"linear-gradient(150deg,#5a2e3e,#7d4055 58%,#4a2434)",stops:["#5a2e3e","#7d4055","#4a2434"],ink:"#fff5f8",muted:"#e3bcc9",soft:"rgba(255,255,255,.14)",accent:"pink"},
  {id:"noir",name:"Black luxe",bg:"linear-gradient(150deg,#2b2b30,#141416 58%,#23201c)",stops:["#2b2b30","#141416","#23201c"],ink:"#faf7f0",muted:"#b8b0a2",soft:"rgba(255,255,255,.10)",accent:"gold"}];
-var CARD_RIBBONS=[
- {id:"none",name:"None"},{id:"bow",name:"Bow"},{id:"banner",name:"Ribbon banner"},
- {id:"lace",name:"Lace edge"},{id:"sparkle",name:"Sparkle"}];
+/* Decorations (v2.3): pick up to 4 at once. Stored as a comma list in
+   the existing ribbon field (local profile, cloud card_ribbon text —
+   no length limit in the schema — and QR payload d[1]), so old single
+   values ("bow") and "none" keep working unchanged. Product stickers
+   reuse real catalogue cutouts, resolved by brand + product name. */
+var CARD_DECOR_MAX=4;
+var CARD_DECORATIONS=[
+ {id:"bow",name:"Bow"},{id:"banner",name:"Ribbon banner"},
+ {id:"lace",name:"Lace edge"},{id:"sparkle",name:"Sparkle"},
+ {id:"lipstick",name:"Lipstick"},{id:"kiss",name:"Kiss mark"},
+ {id:"stars",name:"Y2K stars"},{id:"heart",name:"Heart"},
+ {id:"pearl",name:"Pearl"},{id:"flower",name:"Flower"},
+ {id:"butterfly",name:"Butterfly"},{id:"cherry",name:"Cherry"},
+ {id:"crown",name:"Crown"},{id:"gem",name:"Gem"},
+ {id:"cloud",name:"Cloud"},{id:"moon",name:"Moon"},
+ {id:"catears",name:"Cat ears"},{id:"paw",name:"Paw"},
+ {id:"perfume",name:"Perfume"},{id:"mirror",name:"Mirror"},
+ {id:"prod-lipstick",name:"MAC lipstick",brand:"MAC",product:"MACximal Silky Matte Lipstick"},
+ {id:"prod-tint",name:"Rom&nd tint",brand:"Rom&nd",product:"Juicy Lasting Tint"},
+ {id:"prod-foundation",name:"MUFE foundation",brand:"Make Up For Ever",product:"HD Skin Foundation"},
+ {id:"prod-blush",name:"Rare blush",brand:"Rare Beauty",product:"Soft Pinch Liquid Blush"}];
+var CARD_RIBBONS=CARD_DECORATIONS; /* old name kept for compatibility */
+function parseCardDecorations(v){
+  var list=Array.isArray(v)?v:String(v==null?"":v).split(",");
+  var out=[];
+  list.forEach(function(id){id=String(id||"").trim();
+    if(id&&id!=="none"&&out.indexOf(id)<0&&
+       CARD_DECORATIONS.some(function(r){return r.id===id;}))out.push(id);});
+  return out.slice(0,CARD_DECOR_MAX);}
+function toggleCardDecoration(current,id){
+  var list=parseCardDecorations(current);
+  var i=list.indexOf(id);
+  if(i>=0){list.splice(i,1);return {list:list,added:false,full:false};}
+  if(list.length>=CARD_DECOR_MAX)return {list:list,added:false,full:true};
+  list.push(id);return {list:list,added:true,full:false};}
 var CARD_FRAMES=[
  {id:"none",name:"No frame"},{id:"thin",name:"Fine line"},{id:"double",name:"Double line"},
  {id:"dashed",name:"Stitched"},{id:"gold",name:"Gold"}];
@@ -980,7 +1075,10 @@ function normalizeCardDecor(d){
   if(Array.isArray(d))d={theme:d[0],ribbon:d[1],frame:d[2],accent:d[3]};
   if(!d||typeof d!=="object")return out;
   if(CARD_THEMES.some(function(t){return t.id===d.theme;}))out.theme=d.theme;
-  if(CARD_RIBBONS.some(function(r){return r.id===d.ribbon;}))out.ribbon=d.ribbon;
+  /* ribbon: comma list of up to 4 decoration ids. Missing = default bow;
+     explicit ""/"none" = user chose no decorations. */
+  if(d.ribbon!==undefined&&d.ribbon!==null)
+    out.ribbon=parseCardDecorations(d.ribbon).join(",");
   if(CARD_FRAMES.some(function(f){return f.id===d.frame;}))out.frame=d.frame;
   out.accent=cardAccent(d.accent)?d.accent:"";
   return out;}
@@ -1114,7 +1212,7 @@ function normalizeCloudState(c){
   out.mergedFor=typeof c.mergedFor==="string"?c.mergedFor:"";
   if(c.sizes&&typeof c.sizes==="object")out.sizes=c.sizes;
   return out;}
-globalThis.PP={PP_VERSION:PP_VERSION,PP_SUPABASE_URL:PP_SUPABASE_URL,normalizeUsername:normalizeUsername,validUsername:validUsername,itemDedupeKey:itemDedupeKey,formatBytes:formatBytes,quotaPct:quotaPct,normalizeCloudState:normalizeCloudState,DICT:DICT,BRANDS:BRANDS,normalizeState:normalizeState,shelfGroupFor:shelfGroupFor,SHELF_GROUPS:SHELF_GROUPS,COLOUR_GROUPS:COLOUR_GROUPS,seedState:seedState,clearExamples:clearExamples,
+globalThis.PP={PP_VERSION:PP_VERSION,PP_SUPABASE_URL:PP_SUPABASE_URL,normalizeUsername:normalizeUsername,validUsername:validUsername,itemDedupeKey:itemDedupeKey,formatBytes:formatBytes,quotaPct:quotaPct,normalizeCloudState:normalizeCloudState,DICT:DICT,DICT_EXAMPLES:DICT_EXAMPLES,dictExampleFor:dictExampleFor,catalogueProduct:catalogueProduct,BRANDS:BRANDS,normalizeState:normalizeState,shelfGroupFor:shelfGroupFor,SHELF_GROUPS:SHELF_GROUPS,COLOUR_GROUPS:COLOUR_GROUPS,seedState:seedState,clearExamples:clearExamples,
  hasExamples:hasExamples,registerBrand:registerBrand,registerType:registerType,allBrandNames:allBrandNames,
  allTypeNames:allTypeNames,filterDict:filterDict,filledRows:filledRows,buildShareText:buildShareText,buildPostShareUrl:buildPostShareUrl,parsePostDeepLink:parsePostDeepLink,validPostId:validPostId,TUTORIAL_STEPS:TUTORIAL_STEPS,tutorialShouldShow:tutorialShouldShow,
  encodeProfileCode:encodeProfileCode,decodeProfileCode:decodeProfileCode,serializeBackup:serializeBackup,
@@ -1123,7 +1221,7 @@ globalThis.PP={PP_VERSION:PP_VERSION,PP_SUPABASE_URL:PP_SUPABASE_URL,normalizeUs
  OFFICIAL_SITES:OFFICIAL_SITES,officialSiteFor:officialSiteFor,photoSearchUrls:photoSearchUrls,suggestProducts:suggestProducts,
  validPhotoUrl:validPhotoUrl,obfSearchUrl:obfSearchUrl,parseObfResults:parseObfResults,applyFoundPhoto:applyFoundPhoto,
  itemPhotoSrc:itemPhotoSrc,makeDraft:makeDraft,
- CARD_THEMES:CARD_THEMES,CARD_RIBBONS:CARD_RIBBONS,CARD_FRAMES:CARD_FRAMES,CARD_ACCENTS:CARD_ACCENTS,
+ CARD_THEMES:CARD_THEMES,CARD_RIBBONS:CARD_RIBBONS,CARD_DECORATIONS:CARD_DECORATIONS,CARD_DECOR_MAX:CARD_DECOR_MAX,parseCardDecorations:parseCardDecorations,toggleCardDecoration:toggleCardDecoration,CARD_FRAMES:CARD_FRAMES,CARD_ACCENTS:CARD_ACCENTS,
  defaultCardDecor:defaultCardDecor,normalizeCardDecor:normalizeCardDecor,cardDecorColors:cardDecorColors,
  profileStats:profileStats,cardShelfItems:cardShelfItems,memberSinceLabel:memberSinceLabel,
  APP_BACKGROUNDS:APP_BACKGROUNDS,defaultAppearance:defaultAppearance,
@@ -1448,23 +1546,54 @@ function deleteItem(id){
   closeSheet();render();toast("Item deleted.");}
 function clearEx(){clearExamples(state);save();render();toast("Examples cleared. The box is yours now.");}
 /* ---------- Dictionary ---------- */
+/* Example photo left, words right (v2.3). The cutout is fixed-size so
+   nothing jumps while its brand pack lazy-loads; packs load only when
+   the entry nears the screen (IntersectionObserver), then the existing
+   patchLoadedImages swaps the silhouette for the real cutout. */
+function dictExampleHTML(d){
+  var ex=dictExampleFor(d.n);if(!ex)return "";
+  var loaded=(typeof PP_IMAGES!=="undefined"&&PP_IMAGES[ex.img])?PP_IMAGES[ex.img]:"";
+  return '<button class="dictex" onclick="PPapp.openDictExample(\''+esc(d.n).replace(/'/g,"\\'")+'\')" '+
+   'aria-label="Example '+esc(d.n)+': '+esc(ex.brand+" "+ex.name)+'. Tap to see this product.">'+
+   '<img class="'+(loaded?"":"phload")+'" data-imgkey="'+esc(ex.img)+'" data-dictex="1" src="'+
+   esc(loaded||PP_PIXEL)+'" alt="Photo of '+esc(ex.brand+" "+ex.name)+'" loading="lazy">'+
+   '<span class="excap"><b>Example</b>'+esc(ex.brand+" "+ex.name)+
+   (ex.note?'<br>'+esc(ex.note):"")+'</span></button>';}
+var dictObserver=null;
+function observeDictExamples(){
+  var imgs=document.querySelectorAll("img[data-dictex]");
+  if(typeof IntersectionObserver==="undefined"){
+    imgs.forEach(function(im){ensurePhotoKey(im.getAttribute("data-imgkey"));});return;}
+  if(dictObserver)dictObserver.disconnect();
+  dictObserver=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){
+      ensurePhotoKey(en.target.getAttribute("data-imgkey"));
+      dictObserver.unobserve(en.target);}});},{rootMargin:"420px"});
+  imgs.forEach(function(im){dictObserver.observe(im);});}
+function openDictExample(type){
+  var ex=dictExampleFor(type);if(!ex)return;
+  ui.tab="brands";ui.brand=ex.brand;ui.product=ex.name;ui.shade=null;
+  renderTabs();render();window.scrollTo(0,0);}
 function dictListHTML(){var list=filterDict(ui.dictQ,ui.dictCat);
   if(!list.length)return '<div class="empty">No makeup type matches that search.</div>';
-  return list.map(function(d){return '<article class="dictitem"><h3>'+esc(d.n)+'</h3>'+
+  return list.map(function(d){return '<article class="dictitem">'+dictExampleHTML(d)+
+   '<div class="dictbody"><h3>'+esc(d.n)+'</h3>'+
    '<div class="meta">'+esc(d.c)+' · routine step '+d.step+' (lower number = earlier)</div><dl>'+
    '<div class="ln"><dt>What it is: </dt><dd>'+esc(d.what)+'</dd></div>'+
    '<div class="ln"><dt>What it is for: </dt><dd>'+esc(d.use)+'</dd></div>'+
    '<div class="ln"><dt>How to use: </dt><dd>'+esc(d.how)+'</dd></div>'+
-   '<div class="ln"><dt>The result: </dt><dd>'+esc(d.result)+'</dd></div></dl></article>';}).join("");}
+   '<div class="ln"><dt>The result: </dt><dd>'+esc(d.result)+'</dd></div></dl></div></article>';}).join("");}
 function renderDict(){var cats=["All"];DICT.forEach(function(d){if(cats.indexOf(d.c)<0)cats.push(d.c);});
-  view.innerHTML='<h2>Makeup dictionary</h2><p class="lead">'+DICT.length+' types of makeup, in plain words: what it is, what it is for, how to use it, and what the result looks like.</p>'+
+  view.innerHTML='<h2>Makeup dictionary</h2><p class="lead">'+DICT.length+' types of makeup, in plain words, each with a real example product photo: what it is, what it is for, how to use it, and what the result looks like. Tap an example to see that product.</p>'+
   '<label class="f" for="dictSearch" style="margin-top:0">Search</label>'+
   '<input type="search" id="dictSearch" placeholder="Try: foundation, serum, wing…" value="'+esc(ui.dictQ)+'">'+
   '<div class="chips" id="dictCats">'+cats.map(function(c){
     return '<button class="chip '+(ui.dictCat===c?"on":"")+'" onclick="PPapp.dictCat(\''+c+'\')">'+c+'</button>';}).join("")+'</div>'+
   '<div id="dictList">'+dictListHTML()+'</div>';
+  observeDictExamples();
   document.getElementById("dictSearch").addEventListener("input",function(e){
-    ui.dictQ=e.target.value;document.getElementById("dictList").innerHTML=dictListHTML();});}
+    ui.dictQ=e.target.value;document.getElementById("dictList").innerHTML=dictListHTML();
+    observeDictExamples();});}
 function dictCat(c){ui.dictCat=c;renderDict();
   var s=document.getElementById("dictSearch");if(s)s.value=ui.dictQ;}
 /* ---------- Brands & products ---------- */
@@ -1732,14 +1861,52 @@ function bowSVG(accent){
   '<path d="M35 25 L42 42 L35 38 L31 43 L30 26 Z" fill="'+accent+'" opacity=".82"/>'+
   '<circle cx="32" cy="22" r="6.5" fill="'+accent+'"/>'+
   '<circle cx="32" cy="22" r="6.5" fill="rgba(255,255,255,.28)"/></svg>';}
+/* One sticker drawing per decoration id (v2.3). Accent-coloured where
+   it makes sense; product stickers are real catalogue cutouts. */
+function decorStickerSVG(id,accent){
+  var a=accent||"#e75480";
+  var art={
+   lipstick:'<rect x="21" y="26" width="18" height="26" rx="3" fill="#1c1c1e"/><rect x="21" y="34" width="18" height="5" fill="#c9a227"/><path d="M24 26 V12 q6-7 12 0 V26 Z" fill="'+a+'"/>',
+   kiss:'<path d="M30 22 C24 12 8 14 6 24 C14 20 20 24 30 24 C40 24 46 20 54 24 C52 14 36 12 30 22 Z M8 27 C16 42 44 42 52 27 C42 33 18 33 8 27 Z" fill="'+a+'"/>',
+   stars:'<path d="M22 6 l3.4 10.6 L36 20 l-10.6 3.4 L22 34 l-3.4-10.6 L8 20 l10.6-3.4 Z" fill="'+a+'"/><path d="M44 30 l2.2 6.8 L53 39 l-6.8 2.2 L44 48 l-2.2-6.8 L35 39 l6.8-2.2 Z" fill="#c9a227"/><circle cx="48" cy="14" r="3" fill="'+a+'"/>',
+   heart:'<path d="M30 52 C10 38 6 24 14 15 C21 8 30 12 30 20 C30 12 39 8 46 15 C54 24 50 38 30 52 Z" fill="'+a+'"/><ellipse cx="21" cy="20" rx="5" ry="3.4" fill="rgba(255,255,255,.55)" transform="rotate(-24 21 20)"/>',
+   pearl:'<circle cx="30" cy="30" r="19" fill="#fdf6ec"/><circle cx="30" cy="30" r="19" fill="url(#ppg)"/><defs><radialGradient id="ppg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6e8da"/><stop offset="1" stop-color="#d9c3ae"/></radialGradient></defs><ellipse cx="22" cy="21" rx="6" ry="4" fill="rgba(255,255,255,.9)" transform="rotate(-24 22 21)"/><path d="M14 44 q16 10 32 0" stroke="'+a+'" stroke-width="3" fill="none" stroke-linecap="round"/>',
+   flower:'<g fill="'+a+'"><ellipse cx="30" cy="15" rx="8" ry="11"/><ellipse cx="44" cy="26" rx="11" ry="8"/><ellipse cx="39" cy="42" rx="9" ry="10"/><ellipse cx="21" cy="42" rx="9" ry="10"/><ellipse cx="16" cy="26" rx="11" ry="8"/></g><circle cx="30" cy="30" r="7.5" fill="#f6c453"/>',
+   butterfly:'<ellipse cx="18" cy="20" rx="13" ry="9" fill="'+a+'" transform="rotate(-28 18 20)"/><ellipse cx="42" cy="20" rx="13" ry="9" fill="'+a+'" transform="rotate(28 42 20)"/><ellipse cx="20" cy="40" rx="10" ry="8" fill="'+a+'" opacity=".72" transform="rotate(24 20 40)"/><ellipse cx="40" cy="40" rx="10" ry="8" fill="'+a+'" opacity=".72" transform="rotate(-24 40 40)"/><rect x="27.5" y="14" width="5" height="34" rx="2.5" fill="#3d2b33"/><path d="M28 14 q-6-8-11-8 M32 14 q6-8 11-8" stroke="#3d2b33" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+   cherry:'<path d="M38 8 q-2 14-12 24 M38 8 q8 10 6 24" stroke="#4a7c43" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 8 q10-6 16 1 q-8 7-16-1Z" fill="#6aa84f"/><circle cx="22" cy="42" r="12" fill="#c22a44"/><circle cx="45" cy="44" r="11" fill="#d93a56"/><ellipse cx="18" cy="37" rx="4" ry="2.6" fill="rgba(255,255,255,.65)" transform="rotate(-24 18 37)"/><ellipse cx="41" cy="39" rx="3.6" ry="2.4" fill="rgba(255,255,255,.65)" transform="rotate(-24 41 39)"/>',
+   crown:'<path d="M8 44 L12 18 L24 32 L30 12 L36 32 L48 18 L52 44 Z" fill="#e9b93c"/><rect x="8" y="44" width="44" height="7" rx="3" fill="#c9971f"/><circle cx="30" cy="38" r="4" fill="'+a+'"/><circle cx="17" cy="40" r="3" fill="#fff"/><circle cx="43" cy="40" r="3" fill="#fff"/>',
+   gem:'<path d="M18 10 h24 l10 14 L30 52 L8 24 Z" fill="#8fd8e8"/><path d="M8 24 h44 M18 10 l6 14 6-14 6 14 6-14 M24 24 l6 28 6-28" stroke="rgba(255,255,255,.85)" stroke-width="2.4" fill="none"/>',
+   cloud:'<path d="M18 46 a11 11 0 0 1-1-22 a15 15 0 0 1 28-4 a12 12 0 0 1 3 26 Z" fill="#ffffff"/><path d="M18 46 a11 11 0 0 1-1-22 a15 15 0 0 1 28-4 a12 12 0 0 1 3 26 Z" fill="none" stroke="rgba(120,140,160,.35)" stroke-width="2"/><circle cx="24" cy="36" r="2.2" fill="#3d2b33"/><circle cx="38" cy="36" r="2.2" fill="#3d2b33"/><path d="M27 41 q4 3 8 0" stroke="#3d2b33" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="19" cy="40" r="3" fill="'+a+'" opacity=".55"/><circle cx="43" cy="40" r="3" fill="'+a+'" opacity=".55"/>',
+   moon:'<path d="M42 6 A24 24 0 1 0 42 54 A19 19 0 1 1 42 6Z" fill="#f2c94c"/><path d="M46 14 l1.8 5.2 L53 21 l-5.2 1.8 L46 28 l-1.8-5.2 L39 21 l5.2-1.8Z" fill="'+a+'"/>',
+   catears:'<path d="M12 34 L14 10 L30 24 Z" fill="#3d2b33"/><path d="M48 34 L46 10 L30 24 Z" fill="#3d2b33"/><path d="M16 29 L17 16 L26 24 Z" fill="'+a+'"/><path d="M44 29 L43 16 L34 24 Z" fill="'+a+'"/><path d="M10 38 q20-12 40 0 l-3 9 q-17-9-34 0Z" fill="#3d2b33"/>',
+   paw:'<ellipse cx="30" cy="40" rx="13" ry="10" fill="'+a+'"/><ellipse cx="13" cy="28" rx="6" ry="8" fill="'+a+'" transform="rotate(-18 13 28)"/><ellipse cx="24" cy="19" rx="6" ry="8.4" fill="'+a+'"/><ellipse cx="37" cy="19" rx="6" ry="8.4" fill="'+a+'"/><ellipse cx="48" cy="28" rx="6" ry="8" fill="'+a+'" transform="rotate(18 48 28)"/>',
+   perfume:'<rect x="24" y="6" width="12" height="9" rx="2" fill="#c9a227"/><rect x="27" y="15" width="6" height="7" fill="#8a8a8a"/><rect x="15" y="22" width="30" height="32" rx="7" fill="'+a+'" opacity=".88"/><rect x="21" y="30" width="18" height="14" rx="3" fill="rgba(255,255,255,.88)"/><path d="M30 40 c-4-3-5-6-2.4-8 C29.4 30.6 30 32 30 33 c0-1 .6-2.4 2.4-1 C35 34 34 37 30 40Z" fill="'+a+'"/>',
+   mirror:'<circle cx="30" cy="24" r="17" fill="#dceef5"/><circle cx="30" cy="24" r="17" fill="none" stroke="#c9a227" stroke-width="4"/><path d="M20 32 L36 14 M26 36 L40 20" stroke="rgba(255,255,255,.9)" stroke-width="4" stroke-linecap="round"/><rect x="26" y="40" width="8" height="15" rx="4" fill="#c9a227"/>'
+  };
+  if(id==="bow")return bowSVG(a).replace('class="pc-bow"','');
+  if(!art[id])return "";
+  return '<svg viewBox="0 0 60 60" aria-hidden="true">'+art[id]+'</svg>';}
+function decorStickerHTML(id,accentHex,slot){
+  var def=CARD_DECORATIONS.filter(function(r){return r.id===id;})[0];
+  if(!def)return "";
+  var inner="";
+  if(def.brand&&def.product){
+    var hit=catalogueProduct(def.brand,def.product);
+    if(!hit)return "";
+    inner=photoImgTag(hit.product.img,"",""); /* lazy-loads that brand pack */
+  }else inner=decorStickerSVG(id,accentHex);
+  return '<span class="pc-sticker pc-slot'+slot+'" aria-hidden="true">'+inner+'</span>';}
 function cardDecorHTML(decor,accentHex){
-  if(decor.ribbon==="bow")return bowSVG(accentHex);
-  if(decor.ribbon==="banner")return '<div class="pc-banner" aria-hidden="true">PRETTYPORT</div>';
-  if(decor.ribbon==="lace")return '<div class="pc-lace top" aria-hidden="true"></div><div class="pc-lace bottom" aria-hidden="true"></div>';
-  if(decor.ribbon==="sparkle"){
-    var pts=[[8,16,17],[88,10,13],[76,30,20],[14,72,14],[92,66,17],[58,8,11],[34,88,13],[84,88,11]];
-    return pts.map(function(p){return '<span class="pc-spark" aria-hidden="true" style="left:'+p[0]+'%;top:'+p[1]+'%;font-size:'+p[2]+'px;opacity:.75">✦</span>';}).join("");}
-  return "";}
+  var ids=parseCardDecorations(decor&&decor.ribbon),out="",slot=0;
+  ids.forEach(function(id){
+    if(id==="banner"){out+='<div class="pc-banner" aria-hidden="true">PRETTYPORT</div>';return;}
+    if(id==="lace"){out+='<div class="pc-lace top" aria-hidden="true"></div><div class="pc-lace bottom" aria-hidden="true"></div>';return;}
+    if(id==="sparkle"){
+      var pts=[[8,16,17],[88,10,13],[76,30,20],[14,72,14],[92,66,17],[58,8,11],[34,88,13],[84,88,11]];
+      out+=pts.map(function(p){return '<span class="pc-spark" aria-hidden="true" style="left:'+p[0]+'%;top:'+p[1]+'%;font-size:'+p[2]+'px;opacity:.75">✦</span>';}).join("");
+      return;}
+    out+=decorStickerHTML(id,accentHex,slot++%4);});
+  return out;}
 function profileCardHTML(person,items,opts){
   opts=opts||{};person=person||{};
   var c=cardDecorColors(person.decor),d=c.decor,t=c.theme;
@@ -1785,10 +1952,19 @@ function decorateSheetHTML(){
   '<div id="decorPreview">'+profileCardHTML(p,items,{})+'</div>'+
   '<div class="decorlabel">Background</div><div class="decorgrid wide">'+
   CARD_THEMES.map(function(t){return opt("theme",t.id,t.name,'<span class="sw" style="background:'+t.bg+'"></span>');}).join("")+'</div>'+
-  '<div class="decorlabel">Ribbon</div><div class="decorgrid">'+
-  CARD_RIBBONS.map(function(r){return opt("ribbon",r.id,r.name,'<span class="sw" style="background:'+
-    (r.id==="none"?"#f2f2f2":r.id==="lace"?"repeating-radial-gradient(circle at 7px 0,#fff 6px,#f3c9d8 7px)":
-     r.id==="sparkle"?"#fff7e0":cardDecorColors(d).accentHex)+'"></span>');}).join("")+'</div>'+
+  '<div class="decorlabel">Decorations · '+parseCardDecorations(d.ribbon).length+'/'+CARD_DECOR_MAX+
+  ' <span style="font-weight:650;color:var(--muted)">(pick up to 4, tap again to remove)</span></div>'+
+  '<div class="decorgrid stickers">'+
+  CARD_DECORATIONS.map(function(r){
+    var on=parseCardDecorations(d.ribbon).indexOf(r.id)>=0,inner;
+    if(r.brand&&r.product){var hit=catalogueProduct(r.brand,r.product);
+      inner='<span class="stk">'+(hit?photoImgTag(hit.product.img,"",""):"")+'</span>';}
+    else if(r.id==="banner")inner='<span class="stk"><span style="background:'+cardDecorColors(d).accentHex+';color:#fff;font-size:8px;font-weight:800;letter-spacing:1px;padding:4px 7px;transform:rotate(-14deg);border-radius:3px">PRETTYPORT</span></span>';
+    else if(r.id==="lace")inner='<span class="stk"><span style="display:block;width:44px;height:26px;border-radius:6px;background:repeating-radial-gradient(circle at 7px 0,#fff 6px,#f3c9d8 7px)"></span></span>';
+    else if(r.id==="sparkle")inner='<span class="stk" style="color:'+cardDecorColors(d).accentHex+';font-size:30px">✦</span>';
+    else inner='<span class="stk">'+decorStickerSVG(r.id,cardDecorColors(d).accentHex)+'</span>';
+    return '<button class="decoropt'+(on?" on":"")+'" aria-pressed="'+on+
+      '" onclick="PPapp.toggleDecor(\''+r.id+'\')"><span class="tick">✓</span>'+inner+esc(r.name)+'</button>';}).join("")+'</div>'+
   '<div class="decorlabel">Frame</div><div class="decorgrid">'+
   CARD_FRAMES.map(function(f){return opt("frame",f.id,f.name,'<span class="sw" style="background:#fff;'+
     (f.id==="none"?"":f.id==="double"?"border:4px double "+cardDecorColors(d).accentHex:
@@ -1799,12 +1975,20 @@ function decorateSheetHTML(){
   CARD_ACCENTS.map(function(a){return opt("accent",a.id,a.name,'<span class="dot" style="background:'+a.hex+'"></span>');}).join("")+'</div>'+
   '<div style="margin-top:20px"><button class="btn pink block" onclick="PPapp.doneDecorate()">Done</button></div>';}
 function openDecorate(){if(!state.profile)return;openSheet(decorateSheetHTML());}
+function refreshDecorateSheet(){
+  var top=sheet.scrollTop;sheet.innerHTML='<button class="x" aria-label="Close" onclick="PPapp.closeSheet()">✕</button>'+decorateSheetHTML();
+  sheet.scrollTop=top;}
 function setDecor(group,value){
   if(!state.profile)return;
   var d=normalizeCardDecor(state.profile.decor);d[group]=value;
-  state.profile.decor=normalizeCardDecor(d);save();
-  var top=sheet.scrollTop;sheet.innerHTML='<button class="x" aria-label="Close" onclick="PPapp.closeSheet()">✕</button>'+decorateSheetHTML();
-  sheet.scrollTop=top;}
+  state.profile.decor=normalizeCardDecor(d);save();refreshDecorateSheet();}
+function toggleDecor(id){
+  if(!state.profile)return;
+  var d=normalizeCardDecor(state.profile.decor);
+  var res=toggleCardDecoration(d.ribbon,id);
+  if(res.full){toast("You can pick up to 4 decorations. Remove one first.");return;}
+  d.ribbon=res.list.join(",");
+  state.profile.decor=normalizeCardDecor(d);save();refreshDecorateSheet();}
 function doneDecorate(){closeSheet();render();cloudSyncProfile();toast("Card design saved.");}
 /* ---- download / share the card as an image (canvas) ---- */
 function loadCardImage(src){
@@ -1833,14 +2017,24 @@ function drawCardCanvas(){
   var c=cardDecorColors(p.decor),d=c.decor,t=c.theme,stats=profileStats(items);
   var shelf=cardShelfItems(items,5);
   shelf.forEach(function(i){var k=imgKey(i.img);if(k)ensurePhotoKey(k);});
+  var decorIds=parseCardDecorations(d.ribbon);
+  var decorProducts=decorIds.map(function(id){
+    var def=CARD_DECORATIONS.filter(function(r){return r.id===id;})[0];
+    if(!def||!def.brand)return null;
+    var hit=catalogueProduct(def.brand,def.product);
+    if(hit)ensurePhotoKey(hit.product.img);
+    return hit?hit.product.img:null;});
   var wait=new Promise(function(resolve){
     var tries=0;(function check(){
       var ready=shelf.every(function(i){var k=imgKey(i.img);
-        return i.photo||!k||(typeof PP_IMAGES!=="undefined"&&PP_IMAGES[k]);});
+        return i.photo||!k||(typeof PP_IMAGES!=="undefined"&&PP_IMAGES[k]);})&&
+        decorProducts.every(function(k){return !k||
+          (typeof PP_IMAGES!=="undefined"&&PP_IMAGES[k]);});
       if(ready||++tries>25)resolve();else setTimeout(check,120);})();});
   return wait.then(function(){
     var jobs=[loadCardImage(p.photo||"")].concat(shelf.map(function(i){
-      return loadCardImage(itemPhotoSrc(i));}));
+      return loadCardImage(itemPhotoSrc(i));})).concat(decorProducts.map(function(k){
+      return loadCardImage(k&&typeof PP_IMAGES!=="undefined"?PP_IMAGES[k]||"":"");}));
     return Promise.all(jobs);
   }).then(function(imgs){
     var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;
@@ -1851,27 +2045,43 @@ function drawCardCanvas(){
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     ctx.fillStyle=t.ink;ctx.strokeStyle=t.ink;
     var F='-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
-    /* decorations */
-    if(d.ribbon==="lace"){ctx.fillStyle="rgba(255,255,255,.95)";
-      for(var x=24;x<W;x+=44){ctx.beginPath();ctx.arc(x,0,21,0,Math.PI);ctx.fill();
-        ctx.beginPath();ctx.arc(x,H,21,Math.PI,2*Math.PI);ctx.fill();}}
-    if(d.ribbon==="sparkle"){ctx.fillStyle=c.accentHex;ctx.globalAlpha=.8;
-      [[90,210,44],[950,150,34],[830,400,50],[150,960,36],[990,900,44],[630,110,28],[370,1180,34],[910,1180,28]]
-      .forEach(function(pt){ctx.font=pt[2]+"px "+F;ctx.fillText("✦",pt[0],pt[1]);});
-      ctx.globalAlpha=1;}
-    if(d.ribbon==="banner"){ctx.save();ctx.translate(W-40,120);ctx.rotate(.66);
-      ctx.fillStyle=c.accentHex;ctx.fillRect(-260,-34,520,68);
-      ctx.fillStyle="#fff";ctx.font="800 30px "+F;ctx.textAlign="center";
-      ctx.fillText("P R E T T Y P O R T",0,11);ctx.restore();ctx.textAlign="left";}
-    if(d.ribbon==="bow"){ctx.save();ctx.translate(W-150,86);ctx.fillStyle=c.accentHex;
-      ctx.beginPath();ctx.ellipse(-62,0,66,40,-.5,0,2*Math.PI);ctx.fill();
-      ctx.beginPath();ctx.ellipse(62,0,66,40,.5,0,2*Math.PI);ctx.fill();
-      ctx.globalAlpha=.82;
-      ctx.beginPath();ctx.moveTo(-14,18);ctx.lineTo(-44,104);ctx.lineTo(-6,82);ctx.lineTo(8,108);ctx.lineTo(8,20);ctx.fill();
-      ctx.beginPath();ctx.moveTo(14,18);ctx.lineTo(44,104);ctx.lineTo(6,82);ctx.lineTo(-8,108);ctx.lineTo(-8,20);ctx.fill();
-      ctx.globalAlpha=1;ctx.beginPath();ctx.arc(0,0,27,0,2*Math.PI);ctx.fill();
-      ctx.fillStyle="rgba(255,255,255,.28)";ctx.beginPath();ctx.arc(0,0,27,0,2*Math.PI);ctx.fill();
-      ctx.restore();}
+    /* decorations (v2.3: up to 4, same slots as the on-screen card) */
+    var glyphs={lipstick:"💄",kiss:"💋",stars:"✨",heart:"♥",pearl:"○",
+      flower:"🌸",butterfly:"🦋",cherry:"🍒",crown:"👑",gem:"💎",
+      cloud:"☁",moon:"☾",catears:"🐱",paw:"🐾",perfume:"🧴",mirror:"🪞"};
+    var slots=[[W-118,214],[118,214],[W-118,H-176],[118,H-176]],slotI=0;
+    decorIds.forEach(function(id,di){
+      if(id==="lace"){ctx.fillStyle="rgba(255,255,255,.95)";
+        for(var x=24;x<W;x+=44){ctx.beginPath();ctx.arc(x,0,21,0,Math.PI);ctx.fill();
+          ctx.beginPath();ctx.arc(x,H,21,Math.PI,2*Math.PI);ctx.fill();}
+        return;}
+      if(id==="sparkle"){ctx.fillStyle=c.accentHex;ctx.globalAlpha=.8;
+        [[90,210,44],[950,150,34],[830,400,50],[150,960,36],[990,900,44],[630,110,28],[370,1180,34],[910,1180,28]]
+        .forEach(function(pt){ctx.font=pt[2]+"px "+F;ctx.fillText("✦",pt[0],pt[1]);});
+        ctx.globalAlpha=1;return;}
+      if(id==="banner"){ctx.save();ctx.translate(W-40,120);ctx.rotate(.66);
+        ctx.fillStyle=c.accentHex;ctx.fillRect(-260,-34,520,68);
+        ctx.fillStyle="#fff";ctx.font="800 30px "+F;ctx.textAlign="center";
+        ctx.fillText("P R E T T Y P O R T",0,11);ctx.restore();ctx.textAlign="left";return;}
+      var pos=slots[slotI++%4];
+      if(id==="bow"){ctx.save();ctx.translate(pos[0],pos[1]-40);ctx.scale(.72,.72);
+        ctx.fillStyle=c.accentHex;
+        ctx.beginPath();ctx.ellipse(-62,0,66,40,-.5,0,2*Math.PI);ctx.fill();
+        ctx.beginPath();ctx.ellipse(62,0,66,40,.5,0,2*Math.PI);ctx.fill();
+        ctx.globalAlpha=.82;
+        ctx.beginPath();ctx.moveTo(-14,18);ctx.lineTo(-44,104);ctx.lineTo(-6,82);ctx.lineTo(8,108);ctx.lineTo(8,20);ctx.fill();
+        ctx.beginPath();ctx.moveTo(14,18);ctx.lineTo(44,104);ctx.lineTo(6,82);ctx.lineTo(-8,108);ctx.lineTo(-8,20);ctx.fill();
+        ctx.globalAlpha=1;ctx.beginPath();ctx.arc(0,0,27,0,2*Math.PI);ctx.fill();
+        ctx.fillStyle="rgba(255,255,255,.28)";ctx.beginPath();ctx.arc(0,0,27,0,2*Math.PI);ctx.fill();
+        ctx.restore();return;}
+      var pimg=imgs[1+shelf.length+di];
+      if(pimg){var sc3=Math.min(150/pimg.width,190/pimg.height);
+        var w3=pimg.width*sc3,h3=pimg.height*sc3;
+        ctx.save();ctx.shadowColor="rgba(55,45,60,.4)";ctx.shadowBlur=14;ctx.shadowOffsetY=10;
+        ctx.drawImage(pimg,pos[0]-w3/2,pos[1]-h3/2,w3,h3);ctx.restore();return;}
+      if(glyphs[id]){ctx.save();ctx.font="118px "+F;ctx.textAlign="center";
+        ctx.fillStyle=c.accentHex;ctx.fillText(glyphs[id],pos[0],pos[1]+42);
+        ctx.restore();ctx.textAlign="left";}});
     /* header */
     ctx.lineWidth=5;rr(ctx,64,58,82,82,24);ctx.stroke();
     ctx.font="800 40px "+F;ctx.fillStyle=t.ink;ctx.fillText("P",86,114);
@@ -3220,12 +3430,12 @@ function refreshSettings(){var top=sheet.scrollTop;
 function setAppearanceMode(mode){appearance.mode=mode;applyAppearance();refreshSettings();}
 function setAppearanceBg(bg){appearance.bg=bg;applyAppearance();refreshSettings();}
 window.PPapp={go:go,closeSheet:closeSheet,addItemForm:addItemForm,manualAddForm:manualAddForm,pickBrandStep:pickBrandStep,pickBrand:pickBrand,pickTypeStep:pickTypeStep,pickType:pickType,pickProductStep:pickProductStep,pickProduct:pickProduct,pickShadeChoice:pickShadeChoice,confirmPick:confirmPick,saveItem:saveItem,
- itemDetail:itemDetail,deleteItem:deleteItem,clearEx:clearEx,pickerOther:pickerOther,dictCat:dictCat,brandCountry:brandCountry,
+ itemDetail:itemDetail,deleteItem:deleteItem,clearEx:clearEx,pickerOther:pickerOther,dictCat:dictCat,openDictExample:openDictExample,brandCountry:brandCountry,
  openBrand:openBrand,backBrands:backBrands,openProduct:openProduct,pickShade:pickShade,addThisToBox:addThisToBox,
  colourDetail:colourDetail,composeForm:composeForm,addOthersRow:addOthersRow,savePost:savePost,
  deletePost:deletePost,sharePost:sharePost,copyShare:copyShare,createProfile:createProfile,
  editProfile:editProfile,saveProfile:saveProfile,copyCode:copyCode,startScan:startScan,pasteScan:pasteScan,
- saveFriend:saveFriend,viewFriend:viewFriend,openSettings:openSettings,setAppearanceMode:setAppearanceMode,setAppearanceBg:setAppearanceBg,setOpeningAnimation:setOpeningAnimation,openDecorate:openDecorate,setDecor:setDecor,doneDecorate:doneDecorate,downloadCard:downloadCard,shareCard:shareCard,deleteFriend:deleteFriend,exportBackup:exportBackup,importClick:importClick,checkUpdates:checkUpdates,
+ saveFriend:saveFriend,viewFriend:viewFriend,openSettings:openSettings,setAppearanceMode:setAppearanceMode,setAppearanceBg:setAppearanceBg,setOpeningAnimation:setOpeningAnimation,openDecorate:openDecorate,setDecor:setDecor,toggleDecor:toggleDecor,doneDecorate:doneDecorate,downloadCard:downloadCard,shareCard:shareCard,deleteFriend:deleteFriend,exportBackup:exportBackup,importClick:importClick,checkUpdates:checkUpdates,
  pickSuggestion:pickSuggestion,
  findPhotoForm:findPhotoForm,startFresh:startFresh,
  cloudSignUp:cloudSignUp,cloudLogIn:cloudLogIn,cloudLogOut:cloudLogOut,
