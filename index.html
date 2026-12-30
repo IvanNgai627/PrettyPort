@@ -110,6 +110,24 @@ input[type=file].hidden{position:absolute;opacity:0;width:1px;height:1px;overflo
 .sheet{position:absolute;left:0;right:0;bottom:0;max-height:92dvh;overflow-y:auto;background:var(--surface);border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
 .sheet h3{margin-top:2px;font-size:18px}
 .sheet .x{float:right;border:0;background:var(--soft);width:40px;height:40px;border-radius:50%;font-size:17px}
+/* tutorial (v2.2, Certport-style) */
+.tut-visual{border-radius:18px;padding:22px 14px 16px;text-align:center;color:#3d1f2b;
+ background:radial-gradient(280px 160px at 85% -30%,rgba(255,255,255,.75),transparent 62%),linear-gradient(150deg,#fff2f6,#ffd9e6 58%,#ffc4d6)}
+html[data-theme="dark"] .tut-visual{color:#ffeef4;background:radial-gradient(280px 160px at 85% -30%,rgba(231,84,128,.35),transparent 62%),linear-gradient(150deg,#3a2230,#241820 60%,#1d151c)}
+.tut-icon{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:24px;background:var(--ink);color:#ffb3c9;box-shadow:0 16px 30px -14px rgba(60,20,40,.55);animation:tutpop .35s cubic-bezier(.22,1,.36,1) both}
+.tut-icon svg{width:38px;height:38px}
+.tut-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px}
+.tut-chips span{background:rgba(255,255,255,.85);color:#3d1f2b;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+html[data-theme="dark"] .tut-chips span{background:rgba(255,255,255,.14);color:#ffeef4}
+.tut-dots{display:flex;justify-content:center;gap:5px;margin:16px 0 2px}
+.tut-dots button{width:26px;height:26px;min-height:26px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center}
+.tut-dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--line);transition:all .2s ease}
+.tut-dots button[aria-current="step"]::before{width:22px;background:var(--pink)}
+.tut-nav{display:flex;gap:9px;margin-top:14px}.tut-nav .btn{flex:1}
+.tut-nav .btn[disabled]{opacity:.38;pointer-events:none}
+@keyframes tutpop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tut-icon{animation:none}}
+.post.linked{border:2px solid var(--pink);border-radius:18px;padding:14px;margin:12px 0;background:var(--pinksoft)}
 /* dictionary */
 .dictitem{border-bottom:1px solid var(--line);padding:14px 2px}
 .dictitem h3{margin:0 0 2px;font-size:16.5px}
@@ -419,7 +437,7 @@ html.splash-lock,html.splash-lock body{overflow:hidden}
   }
   try{
     var route=String(window.location.hash||"")+" "+String(window.location.search||"");
-    var deepLink=/[#?&](access_token|refresh_token|token_hash|code)=/.test(route)
+    var deepLink=/[#?&](access_token|refresh_token|token_hash|code|post)=/.test(route)
       ||/[#?&]type=(recovery|signup|magiclink|invite)/.test(route);
     var seen=false,pref=null;
     try{seen=window.sessionStorage.getItem("prettyport-splash-shown")==="1";}catch(e){}
@@ -465,9 +483,9 @@ html.splash-lock,html.splash-lock body{overflow:hidden}
 <script src="catalogue.js"></script>
 <script>
 "use strict";
-/* ============ PrettyPort PP v2.1 — data + pure helpers (testable in Node) ============ */
-var PP_VERSION = "PrettyPort PP v2.1";
-var PP_CHUNK_VERSION = "2.1"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
+/* ============ PrettyPort PP v2.2 — data + pure helpers (testable in Node) ============ */
+var PP_VERSION = "PrettyPort PP v2.2";
+var PP_CHUNK_VERSION = "2.2"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
 var DICT = [
 {n:"Moisturiser",c:"Skincare",step:3,what:"A cream or gel that adds water and seals it into the skin.",use:"Stops skin feeling dry, tight or flaky, and helps makeup sit smoothly instead of clinging to dry patches.",how:"After cleansing (and serum), smooth a pea-to-coin amount over the whole face, morning and night.",result:"Skin feels soft and comfortable; foundation goes on more evenly."},
 {n:"Serum",c:"Skincare",step:2,what:"A thin, concentrated liquid with active ingredients (for example vitamin C or hyaluronic acid). It is the one sometimes mis-heard as “syrup”.",use:"Targets one concern — dullness, dryness, dark spots — with a stronger dose than a cream.",how:"A few drops pressed into clean skin before moisturiser. A little goes a long way.",result:"Over weeks, skin can look brighter or more hydrated, depending on the type."},
@@ -890,6 +908,42 @@ function buildShareText(post){var rows=filledRows(post);
   rows.forEach(function(r){lines.push(r.label+": "+[r.brand,r.text].filter(function(x){return x&&x.trim();}).join(" — "));});
   return lines.join("\n");}
 
+/* ---- feed share links + tutorial (v2.2) ---- */
+function buildPostShareUrl(base,postId){
+  base=String(base||"").split("#")[0].split("?")[0];
+  return base+"?post="+encodeURIComponent(String(postId||""));}
+function parsePostDeepLink(search){
+  var m=/[?&]post=([^&#]+)/.exec(String(search||""));
+  if(!m)return "";
+  try{return decodeURIComponent(m[1]).trim();}catch(e){return m[1].trim();}}
+function validPostId(id){return /^[A-Za-z0-9-]{8,64}$/.test(String(id||""));}
+var TUTORIAL_STEPS=[
+ {icon:"sparkle",title:"Welcome to PrettyPort",chips:["Your box","Dictionary","Feed"],
+  body:"PrettyPort keeps your makeup in one place, explains every product in plain words, and lets you share your everyday look. This quick tour takes under a minute — skip any time."},
+ {icon:"box",title:"Your cosmetic box",chips:["Base & cheeks","Eyes","Lips","Skincare"],
+  body:"Everything you own stands on clear vanity shelves, like real life — no name underneath. Tap a product to see its name, brand and shade."},
+ {icon:"add",title:"Add in four taps",chips:["Brand","Type","Product","Shade"],
+  body:"Tap Add to box, then choose Brand, Type, Product and Shade from our database. The exact real product photo lands on your shelf — you never search the web yourself."},
+ {icon:"book",title:"Dictionary for guys",chips:["What it is","How to use","The result"],
+  body:"Foundation, serum, eyeliner… every type explained in plain words: what it is, what it is for, how to use it, and what result to expect. For anyone learning makeup."},
+ {icon:"bag",title:"Brands from 12 countries",chips:["Real logos","Country flags","Shades"],
+  body:"Browse 89 brands — Japan, Korea, China, France and more. The little flag shows where each brand is from. Tap a brand for its products and shades."},
+ {icon:"colour",title:"The colour board",chips:["Cold 1","Warm 2","Neutral","Olive"],
+  body:"Learn colour numbers: Cold, Warm, Neutral or Olive is the undertone, and the number is the depth. Handy when choosing a foundation shade."},
+ {icon:"feed",title:"Share your look",chips:["Foundation","Eyeliner","Lips","Others"],
+  body:"Post today's makeup in the Feed and list what you used — every row is optional, and you can add extra Others rows. Share sends friends a link that opens your post in their PrettyPort."},
+ {icon:"friends",title:"Friends and your QR card",chips:["Username","QR scan","Profile card"],
+  body:"Add friends by username, or let them scan the QR code on your profile card to see your box. Your card is in Profile."},
+ {icon:"heart",title:"Make it yours — privately",chips:["Decorate","Sharing off by default"],
+  body:"Decorate your profile card with colours, ribbons and frames. Sharing is private by default: your card and box are only visible when you turn sharing on in Profile. You are ready — enjoy!"}];
+function tutorialShouldShow(seenMap,key,opts){
+  opts=opts||{};
+  if(opts.replay)return true;
+  if(seenMap&&seenMap[key])return false;
+  if(opts.signedIn)return true;      /* first login (incl. first after v2.2) */
+  return !!opts.brandNewDevice;      /* brand-new install only; never nag */
+}
+
 /* ---- Profile card decoration (v1.9) ----
    The profile is a shareable card (Certport QR-card spirit, PrettyPort
    beauty style). Decoration is tiny ids only — theme / ribbon / frame /
@@ -1062,7 +1116,7 @@ function normalizeCloudState(c){
   return out;}
 globalThis.PP={PP_VERSION:PP_VERSION,PP_SUPABASE_URL:PP_SUPABASE_URL,normalizeUsername:normalizeUsername,validUsername:validUsername,itemDedupeKey:itemDedupeKey,formatBytes:formatBytes,quotaPct:quotaPct,normalizeCloudState:normalizeCloudState,DICT:DICT,BRANDS:BRANDS,normalizeState:normalizeState,shelfGroupFor:shelfGroupFor,SHELF_GROUPS:SHELF_GROUPS,COLOUR_GROUPS:COLOUR_GROUPS,seedState:seedState,clearExamples:clearExamples,
  hasExamples:hasExamples,registerBrand:registerBrand,registerType:registerType,allBrandNames:allBrandNames,
- allTypeNames:allTypeNames,filterDict:filterDict,filledRows:filledRows,buildShareText:buildShareText,
+ allTypeNames:allTypeNames,filterDict:filterDict,filledRows:filledRows,buildShareText:buildShareText,buildPostShareUrl:buildPostShareUrl,parsePostDeepLink:parsePostDeepLink,validPostId:validPostId,TUTORIAL_STEPS:TUTORIAL_STEPS,tutorialShouldShow:tutorialShouldShow,
  encodeProfileCode:encodeProfileCode,decodeProfileCode:decodeProfileCode,serializeBackup:serializeBackup,
  parseBackup:parseBackup,shadesFor:shadesFor,productCount:productCount,colourCount:colourCount,esc:esc,
  brandCountries:brandCountries,filterBrands:filterBrands,brandDepth:brandDepth,brandTypes:brandTypes,productsFor:productsFor,imgKey:imgKey,imgSrc:imgSrc,matchPhotoKey:matchPhotoKey,backfillItemPhoto:backfillItemPhoto,
@@ -1083,7 +1137,10 @@ catch(e){state=seedState();}
 function save(){try{localStorage.setItem(LSKEY,serializeBackup(state));}
   catch(e){toast("Storage is full — try removing a photo or post.");}}
 if(!hadSaved)save();
-var ui={tab:"box",dictQ:"",dictCat:"All",brandQ:"",brandCountry:"All",brand:null,product:null,shade:null,scanned:null,editing:false};
+var ui={tab:"box",tutorial:null,dictQ:"",dictCat:"All",brandQ:"",brandCountry:"All",brand:null,product:null,shade:null,scanned:null,editing:false};
+try{var _dl=parsePostDeepLink(location.search);
+  if(_dl&&validPostId(_dl)){ui.tab="feed";
+    try{localStorage.setItem("prettyport-pending-post",_dl);}catch(e){}}}catch(e){}
 var view=document.getElementById("view"),sheetbg=document.getElementById("sheetbg"),sheet=document.getElementById("sheet");
 var scanStream=null,scanTimer=null;
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.style.display="block";
@@ -1533,8 +1590,25 @@ function postHTML(p){var rows=filledRows(p);
   '<div class="rowflex" style="margin-top:10px">'+
   (rows.length?'<button class="btn small" onclick="PPapp.sharePost(\''+p.id+'\')">Share brands used</button>':"")+
   '<button class="btn ghost small" onclick="PPapp.deletePost(\''+p.id+'\')">Delete post</button></div></article>';}
+function linkedPostHTML(){
+  if(!cloud.linkedId)return "";
+  var head='<div class="rowflex" style="justify-content:space-between"><h3 style="margin:0">Shared post</h3>'+
+   '<button class="btn ghost small" onclick="PPapp.clearLinkedPost()">Close</button></div>';
+  if(cloud.linkedState==="loading")
+    return head+'<div class="empty">Opening the shared post…</div>';
+  if(cloud.linkedState==="ok"&&cloud.linkedPost)
+    return head+cloudPostHTML(cloud.linkedPost,true);
+  if(cloud.linkedState==="login")
+    return head+'<div class="empty"><b>Log in to see this post.</b><br>'+
+     'This link opens a PrettyPort post. It may be public, friends-only, or private — '+
+     'log in first, then we bring you straight back to it.'+
+     '<div style="margin-top:10px"><button class="btn pink" onclick="PPapp.go(\'profile\')">Log in / create account</button></div></div>';
+  return head+'<div class="empty"><b>This post is not available.</b><br>'+
+   'It may have been deleted, or it is friends-only / private and your account cannot see it. '+
+   'Ask the sender to check the post visibility, or add each other as friends first.</div>';}
 function renderFeed(){
   var signedIn=cloudSignedIn();
+  if(cloud.linkedId&&cloud.linkedState==="")cloudLoadLinkedPost(cloud.linkedId);
   if(signedIn&&cloud.feed===null&&!cloud.feedLoading&&!cloud.feedError)cloudLoadFeed();
   var cloudSection="";
   if(signedIn){
@@ -1549,6 +1623,7 @@ function renderFeed(){
   '<button class="btn pink block" onclick="PPapp.composeForm()">+ Post today’s makeup</button>'+
   (signedIn?'<p class="smallprint" style="margin-top:12px">You are logged in — new posts go to your account feed. Choose who sees each post when you write it.</p>'
            :'<p class="smallprint" style="margin-top:12px">You are not logged in, so posts stay <b>on this phone only</b>. Create a free account in Profile to share with friends.</p>')+
+  linkedPostHTML()+
   cloudSection+
   '<h3>'+(signedIn?"Saved on this phone":"On this phone only")+'</h3>'+
   (hasExamples(state)?'<p class="smallprint">Posts marked “Example” are samples with drawn illustrations, not real people. <button class="removerow" onclick="PPapp.clearEx()">Clear examples</button></p>':"")+
@@ -1617,7 +1692,7 @@ function savePost(){var rows=[];
 function deletePost(id){state.posts=state.posts.filter(function(p){return p.id!==id;});
   save();render();toast("Post deleted.");}
 function sharePost(id){var p=state.posts.filter(function(x){return x.id===id;})[0];if(!p)return;
-  var text=buildShareText(p);
+  var text=buildShareText(p)+"\n(This post is saved on my phone only, so there is no link yet — log in and post to your account feed to share a link.)";
   if(navigator.share){navigator.share({title:"Makeup I used today",text:text}).catch(function(){});}
   else if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(function(){toast("Brands list copied — paste it anywhere to share.");},
@@ -2081,7 +2156,7 @@ var SESSIONKEY="prettyport-session-v1";
 var PENDINGKEY="prettyport-pending-profile-v1";
 var cloud={session:null,profile:null,friends:[],requests:[],sent:[],
   feed:null,feedLoading:false,feedError:"",busy:false,msg:"",
-  searchResult:null,searchMsg:"",quota:31457280,avatarUrl:"",mergeSnoozed:false};
+  searchResult:null,searchMsg:"",quota:31457280,avatarUrl:"",mergeSnoozed:false,linkedId:"",linkedPost:null,linkedState:""};
 function cloudUid(){return cloud.session&&cloud.session.user?cloud.session.user.id:"";}
 function cloudEmail(){return cloud.session&&cloud.session.user?(cloud.session.user.email||""):"";}
 function cloudSignedIn(){return !!cloudUid();}
@@ -2364,7 +2439,12 @@ function cloudAfterLogin(announce){
         .then(function(q){if(q)cloud.quota=q;}).catch(function(){})]);
   }).then(function(){
     if(announce)toast("Logged in as "+cloudEmail()+".");
-    if(ui.tab==="profile"||ui.tab==="feed"||ui.tab==="box")render();
+    var pending="";
+    try{pending=localStorage.getItem("prettyport-pending-post")||"";}catch(e){}
+    if(pending&&validPostId(pending)&&cloud.linkedState!=="ok"){
+      ui.tab="feed";renderTabs();cloudLoadLinkedPost(pending);render();
+    }else if(ui.tab==="profile"||ui.tab==="feed"||ui.tab==="box")render();
+    maybeShowTutorial();
   });
 }
 /* ----- photos: compress, quota, signed URLs ----- */
@@ -2700,10 +2780,10 @@ function cloudLoadFeed(){
       if(ui.tab==="feed")render();});
 }
 function cloudRetryFeed(){cloud.feedError="";cloud.feed=null;render();}
-function cloudPostHTML(p){
+function cloudPostHTML(p,linked){
   var rows=p._rows||[];
   var mine=p.user_id===cloudUid();
-  return '<article class="post"><div class="posthead"><span class="avatar">'+
+  return '<article class="post'+(linked?" linked":"")+'"><div class="posthead"><span class="avatar">'+
   esc((p._author||"?").slice(0,1).toUpperCase())+'</span>'+
   '<div><span class="who">'+esc(p._author)+'</span>'+
   (p._username?' <span class="sub">@'+esc(p._username)+'</span>':"")+
@@ -2717,11 +2797,15 @@ function cloudPostHTML(p){
   '<div class="rowflex" style="margin-top:10px">'+
   '<button class="btn '+(p._liked?"pink":"ghost")+' small" onclick="PPapp.cloudToggleLike(\''+p.id+'\')">'+
   (p._liked?"♥ Liked":"♡ Like")+(p._likeCount?" · "+p._likeCount:"")+'</button>'+
-  (rows.length?'<button class="btn small" onclick="PPapp.cloudSharePost(\''+p.id+'\')">Share brands used</button>':"")+
+  '<button class="btn small" onclick="PPapp.cloudSharePost(\''+p.id+'\')">Share post link</button>'+
   (mine?'<button class="btn ghost small" onclick="PPapp.cloudDeletePost(\''+p.id+'\')">Delete post</button>':"")+
   '</div></article>';}
-function cloudToggleLike(postId){
+function cloudFindPost(postId){
   var p=(cloud.feed||[]).filter(function(x){return x.id===postId;})[0];
+  if(!p&&cloud.linkedPost&&cloud.linkedPost.id===postId)p=cloud.linkedPost;
+  return p;}
+function cloudToggleLike(postId){
+  var p=cloudFindPost(postId);
   if(!p)return;
   var job=p._liked?
     sbFetch("/rest/v1/post_likes?post_id=eq."+postId+"&user_id=eq."+cloudUid(),
@@ -2733,21 +2817,78 @@ function cloudToggleLike(postId){
   }).catch(function(e){toast(e.message);});
 }
 function cloudSharePost(postId){
-  var p=(cloud.feed||[]).filter(function(x){return x.id===postId;})[0];
+  var p=cloudFindPost(postId);
   if(!p)return;
-  var text=buildShareText({caption:p.caption,rows:p._rows||[]});
-  if(navigator.share){navigator.share({title:"Makeup I used today",text:text}).catch(function(){});}
-  else if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(function(){
-      toast("Brands list copied — paste it anywhere to share.");},
-      function(){showShareText(text);});}
-  else showShareText(text);}
+  var url=buildPostShareUrl(location.origin+location.pathname,p.id);
+  var text=buildShareText({caption:p.caption,rows:p._rows||[]})+
+    "\nOpen this post in PrettyPort:";
+  if(navigator.share){
+    navigator.share({title:"Makeup I used today — PrettyPort",text:text,url:url})
+      .catch(function(){});
+    return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text+" "+url).then(function(){
+      toast("Post link copied — send it to a friend; it opens this post in their PrettyPort.");},
+      function(){showShareLink(url,text);});
+    return;}
+  showShareLink(url,text);}
+function showShareLink(url,text){
+  openSheet('<h3>Share this post</h3>'+
+  '<p class="smallprint">Send this link to a friend — it opens PrettyPort straight to this post. '+
+  'Friends-only and private posts still follow their visibility rules.</p>'+
+  '<textarea class="code" id="shareText" readonly>'+esc(text+" "+url)+'</textarea>'+
+  '<div style="margin-top:12px"><button class="btn block" onclick="PPapp.copyShare()">Copy link</button></div>');}
+function clearLinkedPost(silent){
+  cloud.linkedId="";cloud.linkedPost=null;cloud.linkedState="";
+  try{localStorage.removeItem("prettyport-pending-post");}catch(e){}
+  try{history.replaceState(null,"",location.pathname);}catch(e){}
+  if(!silent)render();}
+function cloudLoadLinkedPost(postId){
+  if(!validPostId(postId)){cloud.linkedId=postId;cloud.linkedState="notfound";return;}
+  cloud.linkedId=postId;cloud.linkedState="loading";cloud.linkedPost=null;
+  sbFetch("/rest/v1/feed_posts?id=eq."+encodeURIComponent(postId)+"&select=*")
+  .then(function(posts){
+    var p=posts&&posts.length?posts[0]:null;
+    if(!p){
+      cloud.linkedState=cloudSignedIn()?"notfound":"login";
+      if(cloudSignedIn()){try{localStorage.removeItem("prettyport-pending-post");}catch(e){}}
+      if(ui.tab==="feed")render();return null;}
+    return Promise.all([
+      sbFetch("/rest/v1/profiles?id=eq."+p.user_id+
+        "&select=id,username,display_name,avatar_path").catch(function(){return [];}),
+      sbFetch("/rest/v1/feed_post_products?post_id=eq."+p.id+
+        "&select=*&order=sort_order.asc").catch(function(){return [];}),
+      sbFetch("/rest/v1/post_likes?post_id=eq."+p.id+"&select=*")
+        .catch(function(){return [];})
+    ]).then(function(parts){
+      var author=(parts[0]||[])[0];
+      p._author=author?(author.display_name||"PrettyPort user"):
+        (p.user_id===cloudUid()?((state.profile&&state.profile.name)||"You"):"PrettyPort user");
+      p._username=author?author.username:"";
+      p._rows=(parts[1]||[]).map(function(r){
+        return {label:r.row_label,brand:r.brand||"",
+          text:[r.name,r.shade].filter(Boolean).join(", ")};});
+      var likes=parts[2]||[];
+      p._likeCount=likes.length;
+      p._liked=likes.some(function(l){return l.user_id===cloudUid();});
+      p._photoUrl="";
+      var job=p.photo_path?cloudSignedUrl(p.photo_path).then(function(url){
+        p._photoUrl=url;}).catch(function(){}):Promise.resolve();
+      return job.then(function(){
+        cloud.linkedPost=p;cloud.linkedState="ok";
+        try{localStorage.removeItem("prettyport-pending-post");}catch(e){}
+        if(ui.tab==="feed")render();});
+    });})
+  .catch(function(e){
+    cloud.linkedState=cloudSignedIn()?"notfound":"login";
+    if(ui.tab==="feed")render();});}
 function cloudDeletePost(postId){
-  var p=(cloud.feed||[]).filter(function(x){return x.id===postId;})[0];
+  var p=cloudFindPost(postId);
   if(!confirm("Delete this post?"))return;
   sbFetch("/rest/v1/feed_posts?id=eq."+postId,{method:"DELETE"})
     .then(function(){
       cloud.feed=(cloud.feed||[]).filter(function(x){return x.id!==postId;});
+      if(cloud.linkedPost&&cloud.linkedPost.id===postId)clearLinkedPost(true);
       if(p&&p.photo_path)return cloudDeletePhoto(p.photo_path);
     })
     .then(function(){toast("Post deleted.");render();})
@@ -2974,6 +3115,71 @@ if(window.matchMedia){
   var _mqFn=function(){if(appearance.mode==="system")applyAppearance(false);};
   if(_mq.addEventListener)_mq.addEventListener("change",_mqFn);
   else if(_mq.addListener)_mq.addListener(_mqFn);}
+/* ----- tutorial (v2.2, Certport-style) ----- */
+var TUTORIAL_KEY="prettyport-tutorial-seen-v1";
+function tutorialSeenMap(){
+  try{var m=JSON.parse(localStorage.getItem(TUTORIAL_KEY)||"{}");
+    return (m&&typeof m==="object"&&!Array.isArray(m))?m:{};}catch(e){return {};}}
+function tutorialKey(){return cloudSignedIn()?("u:"+cloudUid()):"device";}
+function markTutorialSeen(){
+  var m=tutorialSeenMap();m[tutorialKey()]=true;
+  if(cloudSignedIn())m.device=true;
+  try{localStorage.setItem(TUTORIAL_KEY,JSON.stringify(m));}catch(e){}}
+function tutIcon(name){
+  var paths={sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+   box:'<path d="M3 9l9-5 9 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 9h18M9 20v-6h6v6"/>',
+   add:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+   book:'<path d="M4 4a2 2 0 0 1 2-2h13v17H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>',
+   bag:'<path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2M9 20a1 1 0 1 0 0 .01M18 20a1 1 0 1 0 0 .01"/>',
+   colour:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="currentColor"/><circle cx="15.5" cy="10" r="1.4" fill="currentColor"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/>',
+   feed:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/>',
+   friends:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.7 1.8 5.5 4.8"/>',
+   heart:'<path d="M12 20.5S3.5 15 3.5 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.5 3.3c0 5.7-8.5 11.2-8.5 11.2z"/>'};
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.sparkle)+'</svg>';}
+function tutorialSheetHTML(){
+  var step=Math.max(0,Math.min(TUTORIAL_STEPS.length-1,ui.tutorial?ui.tutorial.step:0));
+  var st=TUTORIAL_STEPS[step],last=step===TUTORIAL_STEPS.length-1;
+  return '<div class="rowflex" style="justify-content:space-between;align-items:center">'+
+   '<span class="smallprint"><b>Quick tour</b> · '+(step+1)+' of '+TUTORIAL_STEPS.length+'</span>'+
+   '<button class="btn ghost small" onclick="PPapp.tutorialSkip()">Skip tour</button></div>'+
+   '<div class="tut-visual" style="margin-top:12px" aria-hidden="true">'+
+   '<span class="tut-icon">'+tutIcon(st.icon)+'</span>'+
+   '<div class="tut-chips">'+st.chips.map(function(c){return '<span>'+esc(c)+'</span>';}).join("")+'</div></div>'+
+   '<h3 id="tutorial-title" style="margin:16px 0 0;font-size:21px">'+esc(st.title)+'</h3>'+
+   '<p class="smallprint" style="font-size:14.5px;line-height:1.6;margin-top:7px">'+esc(st.body)+'</p>'+
+   '<div class="tut-dots" role="group" aria-label="Tutorial progress">'+
+   TUTORIAL_STEPS.map(function(_,i){
+     return '<button aria-label="Step '+(i+1)+'" '+(i===step?'aria-current="step" ':"")+
+      'onclick="PPapp.tutorialGoto('+i+')"></button>';}).join("")+'</div>'+
+   '<div class="tut-nav">'+
+   '<button class="btn ghost" '+(step===0?"disabled ":"")+'onclick="PPapp.tutorialBack()">Back</button>'+
+   (last?'<button class="btn pink" onclick="PPapp.tutorialDone()">Done — let\'s go</button>'
+        :'<button class="btn pink" onclick="PPapp.tutorialNext()">Next</button>')+
+   '</div>';}
+function openTutorial(replay){
+  ui.tutorial={step:0,replay:!!replay};
+  openSheet(tutorialSheetHTML());}
+function refreshTutorial(){sheet.innerHTML='<button class="x" aria-label="Close" onclick="PPapp.tutorialSkip()">✕</button>'+tutorialSheetHTML();sheet.scrollTop=0;}
+function tutorialNext(){if(!ui.tutorial)return;
+  ui.tutorial.step=Math.min(TUTORIAL_STEPS.length-1,ui.tutorial.step+1);refreshTutorial();}
+function tutorialBack(){if(!ui.tutorial)return;
+  ui.tutorial.step=Math.max(0,ui.tutorial.step-1);refreshTutorial();}
+function tutorialGoto(i){if(!ui.tutorial)return;ui.tutorial.step=i;refreshTutorial();}
+function tutorialSkip(){markTutorialSeen();ui.tutorial=null;closeSheet();}
+function tutorialDone(){
+  var replay=ui.tutorial&&ui.tutorial.replay;
+  markTutorialSeen();ui.tutorial=null;closeSheet();
+  if(!replay)go("box");else render();}
+function maybeShowTutorial(){
+  if(ui.tutorial||sheetbg.classList.contains("open"))return false;
+  if(cloud.linkedId&&cloud.linkedState!=="ok")return false; /* shared post first */
+  var show=tutorialShouldShow(tutorialSeenMap(),tutorialKey(),
+    {signedIn:cloudSignedIn(),brandNewDevice:!hadSaved});
+  if(!show)return false;
+  setTimeout(function(){
+    if(!ui.tutorial&&!sheetbg.classList.contains("open"))openTutorial(false);
+  },cloudSignedIn()?700:1700); /* let splash / login settle first */
+  return true;}
 var OPENING_KEY="prettyport-opening-animation";
 function openingAnimationOn(){
   try{return localStorage.getItem(OPENING_KEY)!=="off";}catch(e){return true;}}
@@ -3000,6 +3206,9 @@ function settingsSheetHTML(){
   '<span class="smallprint" style="display:block">The PrettyPort welcome when the app opens. Tap it to skip.</span></span>'+
   '<input type="checkbox" class="switch" '+(openingAnimationOn()?"checked ":"")+
   'onchange="PPapp.setOpeningAnimation(this.checked)" aria-label="Opening animation"></label>'+
+  '<div class="decorlabel">Tutorial</div>'+
+  '<p class="smallprint">The quick tour of your box, dictionary, feed, friends and profile card.</p>'+
+  '<button class="btn ghost block" onclick="PPapp.openTutorial(true)">Replay tutorial</button>'+
   updateHTML()+backupHTML()+
   '<p class="smallprint" style="margin-top:16px">'+PP_VERSION+' · '+
   (cloudSignedIn()?'Logged in as '+esc(cloudEmail())+' — profile and box sync to your account.'
@@ -3027,8 +3236,11 @@ window.PPapp={go:go,closeSheet:closeSheet,addItemForm:addItemForm,manualAddForm:
  cloudViewFriend:cloudViewFriend,cloudToggleLike:cloudToggleLike,
  cloudSharePost:cloudSharePost,cloudDeletePost:cloudDeletePost,
  cloudRetryFeed:cloudRetryFeed,cloudChangePassword:cloudChangePassword,
- openPrivacy:openPrivacy};
-applyAppearance(false);renderTabs();render();cloudInit();
+ openPrivacy:openPrivacy,openTutorial:openTutorial,tutorialNext:tutorialNext,tutorialBack:tutorialBack,tutorialGoto:tutorialGoto,tutorialSkip:tutorialSkip,tutorialDone:tutorialDone,clearLinkedPost:clearLinkedPost};
+applyAppearance(false);renderTabs();render();
+try{var _pp=localStorage.getItem("prettyport-pending-post")||"";
+  if(_pp&&validPostId(_pp)&&ui.tab==="feed")cloudLoadLinkedPost(_pp);}catch(e){}
+cloudInit();maybeShowTutorial();
 /* v2.1: tell the opening splash the first paint is ready, so it can
    cross-fade into the rendered app (never a blank/blink frame). */
 if(window.__prettyportSplashReady){

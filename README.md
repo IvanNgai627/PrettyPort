@@ -1,4 +1,4 @@
-# PrettyPort PP v2.1
+# PrettyPort PP v2.2
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -23,7 +23,7 @@ Colours · Profile
   how to use it, and the result. Search + category filter.
 - **Feed** — Instagram-like posts of everyday makeup looks. Default optional
   rows (Foundation / Eyeliner / Lips / Others), unlimited extra Others rows,
-  brand picker per row (all 89 brands), and a "Share brands used" button.
+  brand picker per row (all 89 brands), and a "Share post link" button: sharing a cloud post sends a link (?post=<id>) that opens PrettyPort straight to that post in the other person's app, following the post visibility (public / friends / private). On-phone-only posts share as text with a note that there is no link yet.
 - **Brands** — 89 brands from 12 countries (United States 17, Japan 14,
   South Korea 13, France 12, China 12, Italy 4, United Kingdom 4,
   Taiwan 3, Thailand 3, Germany 3, Australia 2, Canada 2), search +
@@ -59,6 +59,8 @@ Colours · Profile
   persists on the phone (and in backups); default is light. Settings also
   houses the Opening animation toggle, Check for updates and
   export/import.
+
+**v2.2** — Certport-style quick tutorial (9 steps: box, add Brand>Type>Product>Shade, dictionary, brands+flags, colours, feed, friends/QR, decorate + private-by-default sharing; progress dots, Back/Next/Skip, replay in Settings gear; shows once per account on first login — including first login after this update — or once on a brand-new install, never nags returning signed-out users) and feed share links: cloud posts share a ?post=<id> deep link (navigator.share with url, copy-link fallback) that boots to Feed, skips the splash, and opens the single post respecting RLS visibility; signed-out visitors are prompted to log in and returned to the post (pending id preserved); invalid/deleted/friends-only/private posts get an honest message.
 
 **v2.1** — Certport-style opening animation. A full-screen splash
   paints immediately on cold open: the PP ring arc draws (0.65s), a
