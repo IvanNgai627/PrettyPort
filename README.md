@@ -1,4 +1,4 @@
-# PrettyPort PP v2.5
+# PrettyPort PP v2.6
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -413,3 +413,17 @@ catalogue-src/expand-v24-flowerknows-aztk.json. 91 brands, 2,723 products.
   release past threshold; saves tab, checks service-worker update, reloads,
   restores tab with "Updated" toast. Excluded in sheets/tutorial/splash/inputs.
 - Double-tap zoom cancelled (viewport maximum-scale + touch-action manipulation).
+
+## v2.6 — Sync bug fix (row-first)
+- Box sync is row-first: the box_items row is created/updated before any
+  own-photo upload, so a photo failure can never block the item itself
+  (the Certport file-first pattern). Failed photos set photoPending and
+  retry on Sync now / merge.
+- Merge and Sync now count real results and report honestly
+  ("N uploaded, M couldn't sync — tap Sync now to retry"); the merge
+  offer stays until everything succeeds. Avatar upload retries on sync.
+- Switching an item to a catalogue/linked photo clears the stale cloud
+  photo path; applying a database photo syncs immediately.
+- Feed: if makeup rows or photo fail after the post row is created, the
+  post stays in the account with an honest partial message — no local
+  duplicate is saved.

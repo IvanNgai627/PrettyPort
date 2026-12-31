@@ -516,9 +516,9 @@ html.splash-lock,html.splash-lock body{overflow:hidden}
 <script src="catalogue.js"></script>
 <script>
 "use strict";
-/* ============ PrettyPort PP v2.5 — data + pure helpers (testable in Node) ============ */
-var PP_VERSION = "PrettyPort PP v2.5";
-var PP_CHUNK_VERSION = "2.5"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
+/* ============ PrettyPort PP v2.6 — data + pure helpers (testable in Node) ============ */
+var PP_VERSION = "PrettyPort PP v2.6";
+var PP_CHUNK_VERSION = "2.6"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
 var DICT = [
 {n:"Moisturiser",c:"Skincare",step:3,what:"A cream or gel that adds water and seals it into the skin.",use:"Stops skin feeling dry, tight or flaky, and helps makeup sit smoothly instead of clinging to dry patches.",how:"After cleansing (and serum), smooth a pea-to-coin amount over the whole face, morning and night.",result:"Skin feels soft and comfortable; foundation goes on more evenly."},
 {n:"Serum",c:"Skincare",step:2,what:"A thin, concentrated liquid with active ingredients (for example vitamin C or hyaluronic acid). It is the one sometimes mis-heard as “syrup”.",use:"Targets one concern — dullness, dryness, dark spots — with a stronger dose than a cream.",how:"A few drops pressed into clean skin before moisturiser. A little goes a long way.",result:"Over weeks, skin can look brighter or more hydrated, depending on the type."},
@@ -896,9 +896,13 @@ function parseObfResults(data){
   return out.slice(0,8);}
 function applyFoundPhoto(item,found){
   if(!item||!found)return item;
-  if(found.img){item.img=imgKey(found.img);item.photo="";}
-  else if(found.photoUrl&&validPhotoUrl(found.photoUrl)){item.photo=validPhotoUrl(found.photoUrl);item.img="";}
-  else if(found.photo){item.photo=found.photo;item.img="";}
+  if(found.img){item.img=imgKey(found.img);item.photo="";
+    item.cloudPhotoPath="";item.cloudPhotoSize=0;item.photoPending=false;}
+  else if(found.photoUrl&&validPhotoUrl(found.photoUrl)){item.photo=validPhotoUrl(found.photoUrl);item.img="";
+    item.cloudPhotoPath="";item.cloudPhotoSize=0;item.photoPending=false;}
+  else if(found.photo){item.photo=found.photo;item.img="";
+    item.cloudPhotoPath="";item.cloudPhotoSize=0;
+    item.photoPending=String(found.photo).indexOf("data:")===0;}
   if(found.brand)item.brand=found.brand;
   if(found.name)item.name=found.name;
   if(found.type)item.type=found.type;
@@ -1468,7 +1472,7 @@ function pickProduct(name){var b=pick.brand;if(!b)return;
   if(!pick.product)return;
   if(pick.applyItemId){var i=state.items.filter(function(x){return x.id===pick.applyItemId;})[0];
     if(i){applyFoundPhoto(i,{brand:b.name,name:pick.product.name,type:pick.product.type,img:pick.product.img});
-      save();closeSheet();render();toast("Photo added — it now stands on your shelf.");}
+      save();cloudSyncItem(i);closeSheet();render();toast("Photo added — it now stands on your shelf.");}
     pick.applyItemId="";return;}
   pick.shade=(pick.product.shades&&pick.product.shades[0])||"";pickShadeStep();}
 function pickShadeStep(){var b=pick.brand,pr=pick.product;if(!b||!pr)return pickBrandStep();
@@ -1823,8 +1827,12 @@ function savePost(){var rows=[];
     var visibility=visEl?visEl.value:"friends";
     var photo=pendingPostPhoto;
     closeSheet();toast("Posting to your account…");
-    cloudSavePost(rows,caption,photo,visibility).then(function(){
-      toast("Posted to your feed.");render();
+    cloudSavePost(rows,caption,photo,visibility).then(function(result){
+      if(result&&result.partial&&result.partial.length)
+        toast("Posted to your feed, but "+result.partial.join(" and ")+
+          " couldn't save. The post itself is in your account — no duplicate was saved on this phone.");
+      else toast("Posted to your feed.");
+      render();
     }).catch(function(e){
       state.posts.unshift({id:uid(),author:(state.profile&&state.profile.name)||"You",
         caption:caption,photo:photo,art:1,example:false,rows:rows});
@@ -2529,8 +2537,9 @@ function cloudApplyProfile(row){
       cloud.avatarUrl=url;
       if(ui.tab==="profile")render();}).catch(function(){});}
 }
-function cloudSyncProfile(){
-  if(!cloudSignedIn()||!state.profile)return Promise.resolve();
+function cloudSyncProfile(opts){
+  opts=opts||{};
+  if(!cloudSignedIn()||!state.profile)return Promise.resolve({ok:true,skipped:true});
   if(state.profile.username&&!validUsername(state.profile.username))
     toast("Username needs 3–24 letters, numbers, dots or underscores for friends to find you.");
   var payload=cloudProfilePayload();
@@ -2548,7 +2557,10 @@ function cloudSyncProfile(){
       headers:{"Prefer":"return=representation"},body:payload});
   }).then(function(rows){
     if(rows&&rows.length)cloud.profile=rows[0];
-  }).catch(function(e){toast("Cloud sync: "+e.message);});
+    return {ok:true};
+  }).catch(function(e){
+    if(!opts.quiet)toast("Cloud sync: "+e.message);
+    return {ok:false,error:e};});
 }
 function cloudItemPayload(i,sortOrder){
   return {user_id:cloudUid(),
@@ -2559,22 +2571,59 @@ function cloudItemPayload(i,sortOrder){
     custom_photo_path:i.cloudPhotoPath||null,
     sort_order:sortOrder||0,updated_at:new Date().toISOString()};}
 function cloudUploadItemPhoto(i){
-  if(!i.photo||i.photo.indexOf("data:")!==0||i.cloudPhotoPath)return Promise.resolve();
-  var path=cloudUid()+"/box/"+(i.cloudId||i.id)+".jpg";
+  /* v2.6: called only AFTER the box_items row exists (row-first sync), so
+     the storage path always uses the real cloudId. A photo failure sets
+     photoPending and is retried on the next sync; it can never block
+     the row itself (the Certport file-first bug). */
+  if(!i.photo||i.photo.indexOf("data:")!==0){
+    i.photoPending=false;return Promise.resolve(false);}
+  if(i.cloudPhotoPath&&!i.photoPending)return Promise.resolve(false);
+  var patchPath=function(path){
+    return sbFetch("/rest/v1/box_items?id=eq."+i.cloudId,
+      {method:"PATCH",body:{custom_photo_path:path}});};
+  if(i.cloudPhotoPath&&i.photoPending){
+    /* File already uploaded; only the row patch failed last time. */
+    return patchPath(i.cloudPhotoPath).then(function(){
+      i.photoPending=false;save();return true;});
+  }
+  var path=cloudUid()+"/box/"+i.cloudId+".jpg";
   return cloudUploadPhoto(i.photo,path).then(function(size){
-    i.cloudPhotoPath=path;i.cloudPhotoSize=size;save();});}
-function cloudSyncItem(i){
-  if(!cloudSignedIn()||!i||i.example)return Promise.resolve();
+    i.cloudPhotoPath=path;i.cloudPhotoSize=size;save();
+    return patchPath(path);
+  }).then(function(){
+    i.photoPending=false;save();return true;});
+}
+function cloudSyncItem(i,opts){
+  opts=opts||{};
+  if(!cloudSignedIn()||!i||i.example)
+    return Promise.resolve({ok:true,skipped:true});
   var sortOrder=state.items.filter(function(x){return !x.example;}).indexOf(i);
-  return cloudUploadItemPhoto(i).then(function(){
-    if(i.cloudId){
-      return sbFetch("/rest/v1/box_items?id=eq."+i.cloudId,{method:"PATCH",
-        body:cloudItemPayload(i,sortOrder)});
-    }
-    return sbFetch("/rest/v1/box_items",{method:"POST",
+  var wasNew=!i.cloudId;
+  var rowJob;
+  if(i.cloudId){
+    rowJob=sbFetch("/rest/v1/box_items?id=eq."+i.cloudId,{method:"PATCH",
+      body:cloudItemPayload(i,sortOrder)});
+  }else{
+    rowJob=sbFetch("/rest/v1/box_items",{method:"POST",
       headers:{"Prefer":"return=representation"},body:cloudItemPayload(i,sortOrder)})
-      .then(function(rows){if(rows&&rows.length){i.cloudId=rows[0].id;save();}});
-  }).catch(function(e){toast("Box sync: "+e.message);});
+      .then(function(rows){
+        if(!rows||!rows.length)throw new Error("Item row was not created.");
+        i.cloudId=rows[0].id;save();});
+  }
+  return rowJob.then(function(){
+    return cloudUploadItemPhoto(i).then(function(){
+      save();
+      return {ok:true,rowSaved:true,wasNew:wasNew,photoPending:!!i.photoPending};
+    }).catch(function(e){
+      i.photoPending=true;save();
+      if(!opts.quiet)toast("Item saved to your account — its photo couldn't upload yet ("+
+        e.message+"). Tap Sync now to retry.");
+      return {ok:false,rowSaved:true,wasNew:wasNew,photoPending:true,error:e};
+    });
+  }).catch(function(e){
+    if(!opts.quiet)toast("Box sync: "+e.message);
+    return {ok:false,rowSaved:false,wasNew:wasNew,error:e};
+  });
 }
 function cloudDeleteItemRow(cloudId,photoPath,photoSize){
   if(!cloudSignedIn()||!cloudId)return;
@@ -2619,43 +2668,100 @@ function cloudPullBox(){
     return Promise.all(jobs);
   });}
 function cloudPushAll(){
-  if(!cloudSignedIn())return Promise.resolve();
+  if(!cloudSignedIn())return Promise.resolve({ok:true,skipped:true});
   cloud.busy=true;render();
-  return cloudSyncProfile()
-    .then(function(){return cloudPullBox();})
+  var profileResult={ok:true},avatarResult={ok:true};
+  return cloudSyncProfile({quiet:true})
+    .then(function(r){profileResult=r||{ok:true};return cloudPullBox();})
     .then(function(){
       var items=state.items.filter(function(i){return !i.example;});
-      var chain=Promise.resolve(),added=0;
+      var chain=Promise.resolve(),added=0,synced=0,failed=0;
       items.forEach(function(i){
         chain=chain.then(function(){
           var wasNew=!i.cloudId;
-          return cloudSyncItem(i).then(function(){if(wasNew&&i.cloudId)added++;});});
+          return cloudSyncItem(i,{quiet:true}).then(function(r){
+            if(r&&r.rowSaved){synced++;if(wasNew)added++;}
+            if(!r||!r.ok)failed++;});});
       });
-      return chain.then(function(){return added;});
+      return chain.then(function(){
+        return {added:added,synced:synced,failed:failed};});
     })
-    .then(function(added){
-      state.cloud.mergedFor=cloudUid();save();
+    .then(function(counts){
+      return cloudUploadAvatar({quiet:true}).then(function(r){
+        avatarResult=r||{ok:true};return counts;});
+    })
+    .then(function(counts){
       cloud.busy=false;
-      toast("Your box is in your account now ("+added+" item(s) uploaded). It stays on this phone too.");
+      var extra=[];
+      if(profileResult&&!profileResult.ok)extra.push("profile");
+      if(avatarResult&&!avatarResult.ok)extra.push("avatar photo");
+      if(counts.failed===0&&extra.length===0){
+        state.cloud.mergedFor=cloudUid();save();
+        toast("Your box is in your account now ("+counts.added+
+          " item(s) uploaded). It stays on this phone too.");
+      }else{
+        /* Keep the merge offer: mergedFor is only set on full success. */
+        toast(counts.added+" uploaded, "+counts.failed+
+          " couldn't sync — tap Sync now to retry."+
+          (extra.length?" The "+extra.join(" and ")+
+            " also couldn't sync.":""));
+      }
       render();
+      return {ok:counts.failed===0&&extra.length===0,
+        added:counts.added,synced:counts.synced,failed:counts.failed,
+        profileOk:!(profileResult&&!profileResult.ok),
+        avatarOk:!(avatarResult&&!avatarResult.ok)};
     })
-    .catch(function(e){cloud.busy=false;toast("Upload: "+e.message);render();});
+    .catch(function(e){cloud.busy=false;toast("Upload: "+e.message);render();
+      return {ok:false,error:e};});
 }
 function cloudSyncNow(){
-  if(!cloudSignedIn())return;
+  if(!cloudSignedIn())return Promise.resolve({ok:true,skipped:true});
   cloud.busy=true;render();
-  cloudEnsureProfile()
-    .then(function(row){cloudApplyProfile(row);return cloudSyncProfile();})
-    .then(function(){return cloudPullBox();})
+  var profileResult={ok:true},avatarResult={ok:true};
+  return cloudEnsureProfile()
+    .then(function(row){cloudApplyProfile(row);
+      return cloudSyncProfile({quiet:true});})
+    .then(function(r){profileResult=r||{ok:true};return cloudPullBox();})
     .then(function(){
       var items=state.items.filter(function(i){return !i.example;});
-      var chain=Promise.resolve();
-      items.forEach(function(i){chain=chain.then(function(){return cloudSyncItem(i);});});
-      return chain;})
-    .then(function(){return cloudLoadFriends();})
-    .then(function(){
-      cloud.busy=false;toast("Synced with your account.");render();})
-    .catch(function(e){cloud.busy=false;toast("Sync: "+e.message);render();});
+      var chain=Promise.resolve(),synced=0,failed=0;
+      items.forEach(function(i){
+        chain=chain.then(function(){
+          return cloudSyncItem(i,{quiet:true}).then(function(r){
+            if(r&&r.rowSaved)synced++;
+            if(!r||!r.ok)failed++;});});
+      });
+      return chain.then(function(){return {synced:synced,failed:failed};});})
+    .then(function(counts){
+      return cloudUploadAvatar({quiet:true}).then(function(r){
+        avatarResult=r||{ok:true};return counts;});
+    })
+    .then(function(counts){
+      return cloudLoadFriends().then(function(){return counts;},
+        function(){return counts;});
+    })
+    .then(function(counts){
+      cloud.busy=false;
+      var extra=[];
+      if(profileResult&&!profileResult.ok)extra.push("profile");
+      if(avatarResult&&!avatarResult.ok)extra.push("avatar photo");
+      if(counts.failed===0&&extra.length===0){
+        toast("Synced with your account.");
+      }else{
+        toast(counts.synced+" uploaded, "+counts.failed+
+          " couldn't sync — tap Sync now to retry."+
+          (extra.length?" The "+extra.join(" and ")+
+            " also couldn't sync.":""));
+      }
+      render();
+      return {ok:counts.failed===0&&extra.length===0,
+        synced:counts.synced,failed:counts.failed,
+        profileOk:!(profileResult&&!profileResult.ok),
+        avatarOk:!(avatarResult&&!avatarResult.ok)};
+    })
+    .catch(function(e){cloud.busy=false;toast("Sync: "+e.message);render();
+      return {ok:false,error:e};});
 }
 function cloudAfterLogin(announce){
   return cloudEnsureProfile().then(function(row){
@@ -3122,7 +3228,7 @@ function cloudDeletePost(postId){
     .catch(function(e){toast(e.message);});
 }
 function cloudSavePost(rows,caption,photoDataUrl,visibility){
-  var postId=null;
+  var postId=null,partial=[];
   return sbFetch("/rest/v1/feed_posts",{method:"POST",
     headers:{"Prefer":"return=representation"},
     body:{user_id:cloudUid(),caption:caption.slice(0,500),
@@ -3136,18 +3242,20 @@ function cloudSavePost(rows,caption,photoDataUrl,visibility){
     var jobs=[];
     if(productRows.length)
       jobs.push(sbFetch("/rest/v1/feed_post_products",
-        {method:"POST",body:productRows}));
+        {method:"POST",body:productRows})
+        .catch(function(e){partial.push("the makeup rows ("+e.message+")");}));
     if(photoDataUrl){
       var path=cloudUid()+"/feed/"+postId+".jpg";
       jobs.push(cloudUploadPhoto(photoDataUrl,path).then(function(){
         return sbFetch("/rest/v1/feed_posts?id=eq."+postId,
           {method:"PATCH",body:{photo_path:path}});})
         .catch(function(e){
-          toast("Post saved, but the photo did not upload: "+e.message);}));
+          partial.push("the photo ("+e.message+")");}));
     }
     return Promise.all(jobs);
   }).then(function(){
     cloud.feed=null;cloudLoadFeed();
+    return {ok:partial.length===0,postId:postId,partial:partial};
   });
 }
 /* ----- account / friends UI ----- */
@@ -3306,16 +3414,21 @@ function openPrivacy(){
   'accounts posting abuse or other people’s photos may be removed.</p>');
 }
 
-function cloudUploadAvatar(){
+function cloudUploadAvatar(opts){
+  opts=opts||{};
   if(!cloudSignedIn()||!state.profile||!state.profile.photo||
-     state.profile.photo.indexOf("data:")!==0)return Promise.resolve();
+     state.profile.photo.indexOf("data:")!==0)
+    return Promise.resolve({ok:true,skipped:true});
   var path=cloudUid()+"/avatar.jpg";
   return cloudUploadPhoto(state.profile.photo,path).then(function(){
     return sbFetch("/rest/v1/profiles?id=eq."+cloudUid(),
       {method:"PATCH",body:{avatar_path:path}});
   }).then(function(){
     if(cloud.profile)cloud.profile.avatar_path=path;
-  }).catch(function(e){toast("Avatar sync: "+e.message);});
+    return {ok:true};
+  }).catch(function(e){
+    if(!opts.quiet)toast("Avatar sync: "+e.message);
+    return {ok:false,error:e};});
 }
 
 /* ---- settings / appearance (v1.9) ---- */
