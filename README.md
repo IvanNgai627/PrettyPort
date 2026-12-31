@@ -1,4 +1,4 @@
-# PrettyPort PP v2.4
+# PrettyPort PP v2.5
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
@@ -403,3 +403,13 @@ flowerknows.co store; sets/accessories/fragrance/refills excluded) and AZTK
 no accessible official global store). All with transparent cutout photos in
 photos/flower-knows.js and photos/aztk.js. Sources:
 catalogue-src/expand-v24-flowerknows-aztk.json. 91 brands, 2,723 products.
+
+## v2.5 — Canmake photo fixes, pull-to-refresh, no double-tap zoom
+- Re-cut 12 glitched Canmake photos (hair mist lifestyle rectangle, Glow Fleur
+  Cheeks scene, white halos on powders/perfume/top coat, blister/badge shots
+  tightened) with edge flood-fill + halo erosion; chunk version bump forces
+  fresh pack.
+- Pull-to-refresh like Houseport: pull down at top, hold 1.5s (bar fills) or
+  release past threshold; saves tab, checks service-worker update, reloads,
+  restores tab with "Updated" toast. Excluded in sheets/tutorial/splash/inputs.
+- Double-tap zoom cancelled (viewport maximum-scale + touch-action manipulation).
