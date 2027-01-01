@@ -1,9 +1,29 @@
-# PrettyPort PP v2.6
+# PrettyPort PP v2.7
 
 Your cosmetic box, a plain-words makeup dictionary, a big brand directory
 with real product photos, and a feed for everyday makeup looks. For girls
 and boys — anyone who uses makeup can download and use it. Temporary name;
 icon is a placeholder "PP" monogram. Full English.
+
+**v2.7** — profile-card decorations: up to 10 (was 4), each drag-movable
+anywhere on the card (positions saved as tiny text in the existing
+card_ribbon field / QR code; old designs migrate), with a **My makeup**
+sticker picker over all 2,723 catalogue product photos (search, all
+brands, from-your-box, popular). Long explanations hide behind
+**More details** buttons (short line first). Colour detail: tap the big
+swatch for a full-screen colour to compare with skin, tap again to return.
+Box also gains **Things I am interested in**: a dashed ghost shelf under
+the vanity for makeup not owned yet, photos semi-transparent (~55%).
+Add via Add interested (same Brand → Type → Product → Shade database
+picker, or manual) or the "I'm interested" button on a brand product;
+tap an item for "I bought it" (moves to the owned shelf at full colour),
+edit shade/note, or remove. Owned/interested counts are separate
+everywhere (Box, profile, QR/friend/cloud shared box, where interested
+items stay transparent and labelled). No Supabase schema change:
+box_items has no status column, so cloud sync encodes interested as a
+hidden marker prefix in the existing note column, stripped on pull and
+friend view (user note text preserved, marker never shown); row-first
+sync (v2.6) unchanged.
 
 **Pages** (bottom tab bar): Box · Dictionary · Feed (centre) · Brands ·
 Colours · Profile

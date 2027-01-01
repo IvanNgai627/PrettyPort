@@ -82,6 +82,12 @@ img[data-imgkey]{transition:opacity .25s}
 .glassplank{height:9px;border-radius:4px;margin:2px 0 0;
  background:linear-gradient(180deg,#ffffff,#cfe0e5 55%,#b9ced4);
  box-shadow:0 4px 7px rgba(90,120,130,.28),inset 0 1px 0 #fff}
+.item.interested img.ph,.item.interested .nophoto{opacity:.55;filter:grayscale(.25) drop-shadow(0 7px 5px rgba(55,75,85,.25))}
+.item.interested .nophoto{border-style:dashed}
+.interestedbox{border:2px dashed #d9b7c6;border-radius:22px;margin:14px 0;padding:14px 12px 12px;background:linear-gradient(180deg,rgba(255,247,249,.65),rgba(250,240,245,.45))}
+.interestedbox .vanityhead h3{font-size:16.5px}
+.ghostplank{height:9px;border-radius:4px;margin:2px 0 0;border:1.5px dashed #d9b7c6;background:rgba(255,255,255,.35)}
+img.thumb.interested,.pc-shelfrow img.interested{opacity:.55;filter:grayscale(.25)}
 .shelfempty{grid-column:1/-1;color:var(--muted);font-size:13px;text-align:center;padding:20px 10px 8px;line-height:1.5}
 .drawers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .drawer{border:1.5px solid #cfdde2;border-radius:12px;background:linear-gradient(180deg,#ffffff,#eef4f6);
@@ -254,7 +260,26 @@ a.btn{text-decoration:none}
  color:#fff;font-size:11px;font-weight:800;letter-spacing:1.6px;padding:7px 56px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
 .pc-bow{position:absolute;top:12px;right:14px;width:64px;height:44px;z-index:5;filter:drop-shadow(0 4px 5px rgba(70,40,60,.30))}
 .pc-spark{position:absolute;z-index:1;color:var(--pc-accent);pointer-events:none;line-height:1}
-.pc-sticker{position:absolute;z-index:5;width:50px;height:50px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(70,40,60,.30))}
+.pc-sticker{position:absolute;z-index:5;width:50px;height:50px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(70,40,60,.30));transform:translate(-50%,-50%)}
+.pc-sticker.draggable{pointer-events:auto;touch-action:none;cursor:grab;z-index:8}
+.pc-sticker.draggable:active{cursor:grabbing}
+.pc-sticker .pc-banner-in{display:flex;align-items:center;justify-content:center;width:104px;height:30px;margin-left:-27px;background:var(--pc-accent);color:#fff;font-size:9px;font-weight:800;letter-spacing:1.2px;transform:rotate(-14deg);border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.pc-sticker .pc-lace-in{display:block;width:58px;height:34px;margin-left:-4px;border-radius:8px;background:repeating-radial-gradient(circle at 7px 0,#fff 6px,#f3c9d8 7px);border:1px solid rgba(0,0,0,.06)}
+.pc-sticker .pc-spark-in{display:flex;align-items:center;justify-content:center;width:50px;height:50px;color:var(--pc-accent);font-size:38px;line-height:1}
+.moredetails{margin:2px 0 12px}.moredetails .md-body{display:none;margin-top:6px}
+.moredetails.open .md-body{display:block}
+.md-btn{border:0;background:none;color:var(--pink);font:inherit;font-size:13px;font-weight:800;padding:4px 0;cursor:pointer}
+.decor-tray{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
+.decor-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--pink);background:var(--pinksoft);color:var(--ink);border-radius:999px;padding:5px 6px 5px 11px;font-size:12px;font-weight:750}
+.decor-chip button{border:0;background:var(--pink);color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;line-height:1;cursor:pointer}
+.makeup-picker{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
+.makeup-picker .prodgrid{grid-template-columns:repeat(4,1fr);gap:10px 6px}
+.makeup-picker .pickprod{min-height:118px}.makeup-picker .pickprod img{height:74px;max-width:66px}
+.brandchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;max-height:260px;overflow-y:auto}
+.bigswbtn{border:0;padding:0;background:none;cursor:pointer;border-radius:16px}
+.colour-full{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center}
+.colour-full.open{display:flex}
+.colour-full .cf-label{margin:0 16px calc(28px + env(safe-area-inset-bottom));background:rgba(255,255,255,.88);color:#1c1a1c;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.18);text-align:center}
 .pc-sticker svg{width:100%;height:100%;display:block}
 .pc-sticker img{width:100%;height:100%;object-fit:contain;display:block}
 .pc-slot0{right:12px;top:54px;transform:rotate(8deg)}
@@ -351,6 +376,8 @@ html[data-theme="dark"] .item .nophoto{border-color:#48565f;background:rgba(255,
 html[data-theme="dark"] img.phload{background:radial-gradient(ellipse 60% 88% at 50% 55%,rgba(190,210,220,.35),rgba(190,210,220,.10) 68%,transparent 72%)}
 html[data-theme="dark"] .glassplank{background:linear-gradient(180deg,#4a585f,#2e3a40 55%,#232d32);
  box-shadow:0 4px 7px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+html[data-theme="dark"] .interestedbox{border-color:#5a3d4c;background:linear-gradient(180deg,rgba(43,28,37,.65),rgba(30,22,29,.45))}
+html[data-theme="dark"] .ghostplank{border-color:#5a3d4c;background:rgba(255,255,255,.04)}
 html[data-theme="dark"] .drawer{border-color:#333c42;background:linear-gradient(180deg,#20262c,#181e23);color:#a8bcc4}
 html[data-theme="dark"] .drawer .knob{background:linear-gradient(180deg,#7d5568,#5f3f4f);border-color:#6e4a5b}
 /* product panels: deep gradient, never a white box behind a cutout */
@@ -510,15 +537,16 @@ html.splash-lock,html.splash-lock body{overflow:hidden}
   <button class="gearbtn" aria-label="Settings" onclick="PPapp.openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></button>
 </div></header>
 <main class="wrap" id="view" aria-live="polite"></main>
+<div class="colour-full" id="colourFull" role="button" aria-label="Full screen colour. Tap to go back." onclick="PPapp.closeColourFull()"><div class="cf-label" id="colourFullLabel"></div></div>
 <div class="sheetbg" id="sheetbg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
 <nav class="tabs" aria-label="Main"><div class="inner" id="tabbar"></div></nav>
 <script src="catalogue.js"></script>
 <script>
 "use strict";
-/* ============ PrettyPort PP v2.6 — data + pure helpers (testable in Node) ============ */
-var PP_VERSION = "PrettyPort PP v2.6";
-var PP_CHUNK_VERSION = "2.6"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
+/* ============ PrettyPort PP v2.7 — data + pure helpers (testable in Node) ============ */
+var PP_VERSION = "PrettyPort PP v2.7";
+var PP_CHUNK_VERSION = "2.7"; /* bump with every release: versioned chunk URLs defeat stale SW/HTTP caches */
 var DICT = [
 {n:"Moisturiser",c:"Skincare",step:3,what:"A cream or gel that adds water and seals it into the skin.",use:"Stops skin feeling dry, tight or flaky, and helps makeup sit smoothly instead of clinging to dry patches.",how:"After cleansing (and serum), smooth a pea-to-coin amount over the whole face, morning and night.",result:"Skin feels soft and comfortable; foundation goes on more evenly."},
 {n:"Serum",c:"Skincare",step:2,what:"A thin, concentrated liquid with active ingredients (for example vitamin C or hyaluronic acid). It is the one sometimes mis-heard as “syrup”.",use:"Targets one concern — dullness, dryness, dark spots — with a stronger dose than a cream.",how:"A few drops pressed into clean skin before moisturiser. A little goes a long way.",result:"Over weeks, skin can look brighter or more hydrated, depending on the type."},
@@ -913,14 +941,48 @@ function itemPhotoSrc(i){if(!i)return "";
      saved photo itself is left untouched in the data. */
   if(i.example)return imgSrc(i.img);
   return i.photo||imgSrc(i.img);}
+/* Interested vs owned (v2.7): local item.status is "owned" (default) or
+   "interested". box_items has no status column and no schema change is
+   made: cloud sync encodes interested as a hidden marker prefix in the
+   existing note column, stripped again on pull / friend view, so the
+   user's own note text is preserved and never shows the marker. */
+var PP_INTERESTED_MARKER="[[pp:interested]]";
+function itemStatus(i){
+  if(!i)return "owned";
+  if(i.status==="interested")return "interested";
+  if(typeof i.note==="string"&&i.note.indexOf(PP_INTERESTED_MARKER)===0)return "interested";
+  return "owned";}
+function isInterested(i){return itemStatus(i)==="interested";}
+function encodeCloudNote(i){
+  var note=String((i&&i.note)||"");
+  if(note.indexOf(PP_INTERESTED_MARKER)===0)note=note.slice(PP_INTERESTED_MARKER.length).replace(/^\n/,"");
+  if(isInterested(i))return (PP_INTERESTED_MARKER+"\n"+note).slice(0,500);
+  return note.slice(0,500);}
+function decodeCloudNote(note){
+  note=String(note||"");
+  if(note.indexOf(PP_INTERESTED_MARKER)===0)
+    return {status:"interested",note:note.slice(PP_INTERESTED_MARKER.length).replace(/^\n/,"")};
+  return {status:"owned",note:note};}
+function normalizeItemStatus(i){
+  if(!i)return i;
+  var d=decodeCloudNote(i.note||"");
+  if(d.status==="interested"||i.status==="interested"){i.status="interested";i.note=d.note;}
+  else i.status="owned";
+  return i;}
+function boxCounts(items){
+  var owned=0,interested=0;
+  (items||[]).forEach(function(i){if(!i||i.example)return;
+    if(isInterested(i))interested++;else owned++;});
+  return {owned:owned,interested:interested,total:owned+interested};}
 function makeDraft(d){d=d||{};
   var photoUrl=(d.photo&&/^https?:\/\//.test(d.photo))?d.photo:"";
   return {brand:String(d.brand||""),type:String(d.type||""),name:String(d.name||""),
-    shade:String(d.shade||""),note:String(d.note||""),img:imgKey(d.img||""),photo:photoUrl};}
+    shade:String(d.shade||""),note:String(d.note||""),img:imgKey(d.img||""),photo:photoUrl,
+    status:d.status==="interested"?"interested":"owned"};}
 function parseDraft(text){
   try{var d=JSON.parse(text);if(!d||typeof d!=="object")return null;
     var out=makeDraft(d);
-    if(!out.brand&&!out.type&&!out.name&&!out.shade&&!out.note&&!out.img&&!out.photo)return null;
+    if(!out.brand&&!out.type&&!out.name&&!out.shade&&!out.note&&!out.img&&!out.photo&&out.status!=="interested")return null;
     return out;}catch(e){return null;}}
 function seedState(){return {profile:null,settings:defaultAppearance(),cloud:defaultCloudState(),customBrands:[],customTypes:[],friends:[],
  items:[
@@ -943,9 +1005,9 @@ function normalizeState(state){
   state.settings=normalizeAppearance(state.settings);
   state.cloud=normalizeCloudState(state.cloud);
   if(state.profile)state.profile.decor=normalizeCardDecor(state.profile.decor);
-  (state.items||[]).forEach(function(i){i.owner="main";backfillItemPhoto(i);});
+  (state.items||[]).forEach(function(i){i.owner="main";normalizeItemStatus(i);backfillItemPhoto(i);});
   (state.friends||[]).forEach(function(f){f.decor=normalizeCardDecor(f.decor);
-    (f.items||[]).forEach(function(i){i.owner="main";backfillItemPhoto(i);});});
+    (f.items||[]).forEach(function(i){i.owner="main";normalizeItemStatus(i);backfillItemPhoto(i);});});
   return state;}
 function shelfGroupFor(type){
   var base=["Primer","Colour Corrector","Foundation","BB / CC Cream","Concealer","Powder","Setting Spray","Blush","Bronzer","Highlighter","Contour"];
@@ -1015,7 +1077,7 @@ var TUTORIAL_STEPS=[
  {icon:"friends",title:"Friends and your QR card",chips:["Username","QR scan","Profile card"],
   body:"Add friends by username, or let them scan the QR code on your profile card to see your box. Your card is in Profile."},
  {icon:"heart",title:"Make it yours — privately",chips:["Decorate","Sharing off by default"],
-  body:"Decorate your profile card with colours, frames and up to 4 decorations at once — bows, hearts, lipstick and more. Sharing is private by default: your card and box are only visible when you turn sharing on in Profile. You are ready — enjoy!"}];
+  body:"Decorate your profile card with colours, frames and up to 10 decorations at once — drag them anywhere, even real product stickers from My makeup. Sharing is private by default: your card and box are only visible when you turn sharing on in Profile. You are ready — enjoy!"}];
 function tutorialShouldShow(seenMap,key,opts){
   opts=opts||{};
   if(opts.replay)return true;
@@ -1041,12 +1103,15 @@ var CARD_THEMES=[
  {id:"sunset",name:"Sunset",bg:"linear-gradient(150deg,#ffe9d6,#ffb3c2 52%,#c9a7eb)",stops:["#ffe9d6","#ffb3c2","#c9a7eb"],ink:"#3a2033",muted:"#7d5a74",soft:"rgba(255,255,255,.55)",accent:"rose"},
  {id:"rosewood",name:"Rosewood",bg:"linear-gradient(150deg,#5a2e3e,#7d4055 58%,#4a2434)",stops:["#5a2e3e","#7d4055","#4a2434"],ink:"#fff5f8",muted:"#e3bcc9",soft:"rgba(255,255,255,.14)",accent:"pink"},
  {id:"noir",name:"Black luxe",bg:"linear-gradient(150deg,#2b2b30,#141416 58%,#23201c)",stops:["#2b2b30","#141416","#23201c"],ink:"#faf7f0",muted:"#b8b0a2",soft:"rgba(255,255,255,.10)",accent:"gold"}];
-/* Decorations (v2.3): pick up to 4 at once. Stored as a comma list in
-   the existing ribbon field (local profile, cloud card_ribbon text —
-   no length limit in the schema — and QR payload d[1]), so old single
-   values ("bow") and "none" keep working unchanged. Product stickers
-   reuse real catalogue cutouts, resolved by brand + product name. */
-var CARD_DECOR_MAX=4;
+/* Decorations (v2.7): up to 10, each movable. Stored in the existing
+   ribbon field (local profile, cloud card_ribbon text, QR d[1]) as a
+   compact JSON list [{i:id,x:%,y:%}] — names/positions are tiny text,
+   product photos already live in the shared library, so no extra
+   storage per user. Old values keep working: "bow", "bow,heart",
+   "none", arrays of ids, and preset product ids. A My-makeup sticker
+   id is the catalogue product photo key itself ("p:<product>"). */
+var CARD_DECOR_MAX=10;
+var CARD_DECOR_SLOTS=[[88,14],[12,14],[88,86],[12,86],[50,8],[8,50],[92,50],[50,92],[28,20],[72,78]];
 var CARD_DECORATIONS=[
  {id:"bow",name:"Bow"},{id:"banner",name:"Ribbon banner"},
  {id:"lace",name:"Lace edge"},{id:"sparkle",name:"Sparkle"},
@@ -1063,19 +1128,61 @@ var CARD_DECORATIONS=[
  {id:"prod-foundation",name:"MUFE foundation",brand:"Make Up For Ever",product:"HD Skin Foundation"},
  {id:"prod-blush",name:"Rare blush",brand:"Rare Beauty",product:"Soft Pinch Liquid Blush"}];
 var CARD_RIBBONS=CARD_DECORATIONS; /* old name kept for compatibility */
-function parseCardDecorations(v){
-  var list=Array.isArray(v)?v:String(v==null?"":v).split(",");
+function validDecorId(id){
+  id=String(id||"").trim();
+  if(CARD_DECORATIONS.some(function(r){return r.id===id;}))return true;
+  if(!/^p:[a-z0-9\-]+$/.test(id))return false;
+  return typeof PP_KEY_BRAND==="undefined"||!Object.keys(PP_KEY_BRAND).length||!!PP_KEY_BRAND[id];}
+function clampDecorPos(v,fallback){
+  var n=Number(v);
+  if(!isFinite(n))n=fallback;
+  return Math.round(Math.max(4,Math.min(96,n))*10)/10;}
+function parseCardDecorationEntries(v){
+  var raw=[];
+  if(Array.isArray(v))raw=v;
+  else if(typeof v==="string"&&v.trim().charAt(0)==="["){
+    try{var parsed=JSON.parse(v);if(Array.isArray(parsed))raw=parsed;}catch(e){raw=[];}
+  }else if(v!=null)raw=String(v).split(",");
   var out=[];
-  list.forEach(function(id){id=String(id||"").trim();
-    if(id&&id!=="none"&&out.indexOf(id)<0&&
-       CARD_DECORATIONS.some(function(r){return r.id===id;}))out.push(id);});
+  raw.forEach(function(item){
+    var id,x,y;
+    if(item&&typeof item==="object"){id=item.i||item.id;x=item.x;y=item.y;}
+    else id=item;
+    id=String(id||"").trim();
+    if(!id||id==="none"||!validDecorId(id))return;
+    var slot=CARD_DECOR_SLOTS[out.length%CARD_DECOR_SLOTS.length];
+    out.push({i:id,x:clampDecorPos(x,slot[0]),y:clampDecorPos(y,slot[1])});});
   return out.slice(0,CARD_DECOR_MAX);}
+function serializeCardDecorations(entries){
+  return JSON.stringify(parseCardDecorationEntries(entries));}
+function parseCardDecorations(v){
+  return parseCardDecorationEntries(v).map(function(e){return e.i;});}
 function toggleCardDecoration(current,id){
-  var list=parseCardDecorations(current);
-  var i=list.indexOf(id);
-  if(i>=0){list.splice(i,1);return {list:list,added:false,full:false};}
-  if(list.length>=CARD_DECOR_MAX)return {list:list,added:false,full:true};
-  list.push(id);return {list:list,added:true,full:false};}
+  var entries=parseCardDecorationEntries(current);
+  var has=entries.some(function(e){return e.i===id;});
+  if(has){entries=entries.filter(function(e){return e.i!==id;});
+    return {list:entries.map(function(e){return e.i;}),entries:entries,added:false,full:false};}
+  if(entries.length>=CARD_DECOR_MAX)
+    return {list:entries.map(function(e){return e.i;}),entries:entries,added:false,full:true};
+  var slot=CARD_DECOR_SLOTS[entries.length%CARD_DECOR_SLOTS.length];
+  entries.push({i:id,x:slot[0],y:slot[1]});
+  return {list:entries.map(function(e){return e.i;}),entries:entries,added:true,full:false};}
+function addCardDecoration(current,id){
+  var entries=parseCardDecorationEntries(current);
+  if(!validDecorId(id))return {entries:entries,added:false,full:false,invalid:true};
+  if(entries.length>=CARD_DECOR_MAX)return {entries:entries,added:false,full:true};
+  var slot=CARD_DECOR_SLOTS[entries.length%CARD_DECOR_SLOTS.length];
+  entries.push({i:id,x:slot[0],y:slot[1]});
+  return {entries:entries,added:true,full:false};}
+function removeCardDecorationAt(current,index){
+  var entries=parseCardDecorationEntries(current);
+  if(index>=0&&index<entries.length)entries.splice(index,1);
+  return entries;}
+function moveCardDecoration(current,index,x,y){
+  var entries=parseCardDecorationEntries(current);
+  if(entries[index]){entries[index].x=clampDecorPos(x,entries[index].x);
+    entries[index].y=clampDecorPos(y,entries[index].y);}
+  return entries;}
 var CARD_FRAMES=[
  {id:"none",name:"No frame"},{id:"thin",name:"Fine line"},{id:"double",name:"Double line"},
  {id:"dashed",name:"Stitched"},{id:"gold",name:"Gold"}];
@@ -1092,10 +1199,11 @@ function normalizeCardDecor(d){
   if(Array.isArray(d))d={theme:d[0],ribbon:d[1],frame:d[2],accent:d[3]};
   if(!d||typeof d!=="object")return out;
   if(CARD_THEMES.some(function(t){return t.id===d.theme;}))out.theme=d.theme;
-  /* ribbon: comma list of up to 4 decoration ids. Missing = default bow;
+  /* ribbon: JSON list of up to 10 {i,x,y} decorations (v2.7); old comma
+     lists migrate with default slots. Missing = default bow;
      explicit ""/"none" = user chose no decorations. */
   if(d.ribbon!==undefined&&d.ribbon!==null)
-    out.ribbon=parseCardDecorations(d.ribbon).join(",");
+    out.ribbon=serializeCardDecorations(d.ribbon);
   if(CARD_FRAMES.some(function(f){return f.id===d.frame;}))out.frame=d.frame;
   out.accent=cardAccent(d.accent)?d.accent:"";
   return out;}
@@ -1104,16 +1212,17 @@ function cardDecorColors(decor){
   var a=cardAccent(d.accent)||cardAccent(t.accent)||CARD_ACCENTS[0];
   return {decor:d,theme:t,accent:a,accentHex:a.hex};}
 function profileStats(items){
-  items=(items||[]).filter(function(i){return i&&!i.example;});
+  var counts=boxCounts(items);
+  items=(items||[]).filter(function(i){return i&&!i.example&&!isInterested(i)});
   var brands={},shelves={};
   items.forEach(function(i){
     if(i.brand)brands[String(i.brand).toLowerCase()]=1;
     shelves[shelfGroupFor(i.type)]=1;});
-  return {products:items.length,brands:Object.keys(brands).length,
+  return {products:items.length,interested:counts.interested,brands:Object.keys(brands).length,
     shelves:Object.keys(shelves).length};}
 function cardShelfItems(items,limit){
   limit=limit||5;
-  var own=(items||[]).filter(function(i){return i&&!i.example;});
+  var own=(items||[]).filter(function(i){return i&&!i.example&&!isInterested(i)});
   var withPhoto=own.filter(function(i){return (imgKey(i.img)&&PP_KEY_BRAND[imgKey(i.img)])||i.photo;});
   return (withPhoto.length?withPhoto:own).slice(0,limit);}
 function memberSinceLabel(v){
@@ -1155,7 +1264,7 @@ function encodeProfileCode(state){var p=state.profile||{};
     d:[decor.theme,decor.ribbon,decor.frame,decor.accent],
     items:(state.items||[]).filter(function(i){return !i.example;}).map(function(i){
       var url=(i.photo&&/^https?:\/\//.test(i.photo)&&i.photo.length<=280)?i.photo:"";
-      return {o:"main",b:i.brand,t:i.type,n:i.name,s:i.shade,
+      return {o:"main",b:i.brand,t:i.type,n:i.name,s:i.shade,w:isInterested(i)?1:undefined,
         g:imgKey(i.img)||(i.photo?"":matchPhotoKey(i.brand,i.name)),u:url||undefined};})};
   return "PP1:"+b64urlEncode(JSON.stringify(payload));}
 function decodeProfileCode(code){code=String(code||"").trim();
@@ -1167,7 +1276,7 @@ function decodeProfileCode(code){code=String(code||"").trim();
   if(!p||p.app!=="PrettyPort")throw new Error("That code is not a PrettyPort profile code.");
   return {name:p.name||"",username:p.username||"",bio:p.bio||"",title:p.ti||"",
     memberSince:p.ms||"",decor:normalizeCardDecor(p.d),
-    items:(p.items||[]).map(function(i){return backfillItemPhoto({owner:"main",brand:i.b||"",type:i.t||"",name:i.n||"",shade:i.s||"",img:imgKey(i.g),photo:validPhotoUrl(i.u||"")});})};}
+    items:(p.items||[]).map(function(i){return backfillItemPhoto({owner:"main",brand:i.b||"",type:i.t||"",name:i.n||"",shade:i.s||"",status:i.w?"interested":"owned",img:imgKey(i.g),photo:validPhotoUrl(i.u||"")});})};}
 function serializeBackup(state){return JSON.stringify({app:"PrettyPort",kind:"backup",v:1,state:state},null,2);}
 function parseBackup(text){var data=JSON.parse(text);
   if(!data||data.app!=="PrettyPort"||!data.state)throw new Error("That file is not a PrettyPort backup.");
@@ -1209,7 +1318,7 @@ function normalizeUsername(v){
 function validUsername(v){return /^[a-z0-9_.]{3,24}$/.test(normalizeUsername(v));}
 function itemDedupeKey(i){
   i=i||{};
-  return [i.brand,i.name||i.type,i.shade].map(function(x){
+  return [itemStatus(i),i.brand,i.name||i.type,i.shade].map(function(x){
     return String(x||"").trim().toLowerCase();}).join("|");}
 function formatBytes(n){
   n=Math.max(0,Number(n)||0);
@@ -1241,8 +1350,8 @@ globalThis.PP={ptrDecision:ptrDecision,PP_VERSION:PP_VERSION,PP_SUPABASE_URL:PP_
  brandCountries:brandCountries,filterBrands:filterBrands,brandDepth:brandDepth,brandTypes:brandTypes,productsFor:productsFor,imgKey:imgKey,imgSrc:imgSrc,matchPhotoKey:matchPhotoKey,backfillItemPhoto:backfillItemPhoto,
  OFFICIAL_SITES:OFFICIAL_SITES,officialSiteFor:officialSiteFor,photoSearchUrls:photoSearchUrls,suggestProducts:suggestProducts,
  validPhotoUrl:validPhotoUrl,obfSearchUrl:obfSearchUrl,parseObfResults:parseObfResults,applyFoundPhoto:applyFoundPhoto,
- itemPhotoSrc:itemPhotoSrc,makeDraft:makeDraft,
- CARD_THEMES:CARD_THEMES,CARD_RIBBONS:CARD_RIBBONS,CARD_DECORATIONS:CARD_DECORATIONS,CARD_DECOR_MAX:CARD_DECOR_MAX,parseCardDecorations:parseCardDecorations,toggleCardDecoration:toggleCardDecoration,CARD_FRAMES:CARD_FRAMES,CARD_ACCENTS:CARD_ACCENTS,
+ itemPhotoSrc:itemPhotoSrc,makeDraft:makeDraft,itemStatus:itemStatus,isInterested:isInterested,encodeCloudNote:encodeCloudNote,decodeCloudNote:decodeCloudNote,normalizeItemStatus:normalizeItemStatus,boxCounts:boxCounts,PP_INTERESTED_MARKER:PP_INTERESTED_MARKER,
+ CARD_THEMES:CARD_THEMES,CARD_RIBBONS:CARD_RIBBONS,CARD_DECORATIONS:CARD_DECORATIONS,CARD_DECOR_MAX:CARD_DECOR_MAX,parseCardDecorations:parseCardDecorations,toggleCardDecoration:toggleCardDecoration,parseCardDecorationEntries:parseCardDecorationEntries,serializeCardDecorations:serializeCardDecorations,addCardDecoration:addCardDecoration,removeCardDecorationAt:removeCardDecorationAt,moveCardDecoration:moveCardDecoration,validDecorId:validDecorId,CARD_DECOR_SLOTS:CARD_DECOR_SLOTS,CARD_FRAMES:CARD_FRAMES,CARD_ACCENTS:CARD_ACCENTS,
  defaultCardDecor:defaultCardDecor,normalizeCardDecor:normalizeCardDecor,cardDecorColors:cardDecorColors,
  profileStats:profileStats,cardShelfItems:cardShelfItems,memberSinceLabel:memberSinceLabel,
  APP_BACKGROUNDS:APP_BACKGROUNDS,defaultAppearance:defaultAppearance,
@@ -1256,7 +1365,7 @@ catch(e){state=seedState();}
 function save(){try{localStorage.setItem(LSKEY,serializeBackup(state));}
   catch(e){toast("Storage is full — try removing a photo or post.");}}
 if(!hadSaved)save();
-var ui={tab:"box",tutorial:null,dictQ:"",dictCat:"All",brandQ:"",brandCountry:"All",brand:null,product:null,shade:null,scanned:null,editing:false};
+var ui={tab:"box",tutorial:null,decorMakeupOpen:false,decorMakeupBrand:"",decorMakeupQ:"",dictQ:"",dictCat:"All",brandQ:"",brandCountry:"All",brand:null,product:null,shade:null,scanned:null,editing:false};
 try{var _dl=parsePostDeepLink(location.search);
   if(_dl&&validPostId(_dl)){ui.tab="feed";
     try{localStorage.setItem("prettyport-pending-post",_dl);}catch(e){}}}catch(e){}
@@ -1308,11 +1417,11 @@ function itemPhotoHTML(i){
 /* Shelf tiles show ONLY the product standing on the shelf, like real life.
    Name/brand/shade appear when the user taps the product (itemDetail). */
 function itemTile(i){
-  var label=(i.brand?i.brand+" ":"")+(i.name||i.type)+(i.shade?", shade "+i.shade:"")+(i.example?" (example)":"");
-  return '<button class="item" onclick="PPapp.itemDetail(\''+i.id+'\')" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+
+  var label=(i.brand?i.brand+" ":"")+(i.name||i.type)+(i.shade?", shade "+i.shade:"")+(i.example?" (example)":"")+(isInterested(i)?" (interested, not owned yet)":"");
+  return '<button class="item'+(isInterested(i)?" interested":"")+'" onclick="PPapp.itemDetail(\''+i.id+'\')" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+
    itemPhotoHTML(i)+'</button>';}
 function shelfHTML(group){
-  var items=state.items.filter(function(i){return shelfGroupFor(i.type)===group;});
+  var items=state.items.filter(function(i){return !isInterested(i)&&shelfGroupFor(i.type)===group;});
   if(group==="Other"&&!items.length)return "";
   return '<section class="shelfrow" aria-label="'+group+' shelf">'+
    '<div class="shelflabel"><b>'+group+'</b><span>'+items.length+(items.length===1?" item":" items")+'</span></div>'+
@@ -1320,21 +1429,44 @@ function shelfHTML(group){
    (items.length?items.map(itemTile).join("")
      :'<div class="shelfempty">This shelf is empty — tap “Add to box” to put something here.</div>')+
    '</div><div class="glassplank" aria-hidden="true"></div></section>';}
+function interestedHTML(){
+  var items=state.items.filter(function(i){return isInterested(i);});
+  return '<section class="interestedbox" aria-label="Things I am interested in">'+
+   '<div class="vanityhead"><h3>Things I am interested in</h3>'+
+   '<p class="count">'+items.length+(items.length===1?" item":" items")+' · not owned yet</p></div>'+
+   '<p class="smallprint" style="margin:0 4px">Semi-transparent because you haven\'t bought them yet. Tap one and choose “I bought it” when it\'s yours.</p>'+
+   '<div class="shelfgrid">'+
+   (items.length?items.map(itemTile).join("")
+     :'<div class="shelfempty">Nothing here yet — add makeup you want to try or buy later.</div>')+
+   '</div><div class="ghostplank" aria-hidden="true"></div>'+
+   '<div style="margin-top:12px"><button class="btn ghost block" onclick="PPapp.addItemForm(\'interested\')">+ Add interested</button></div></section>';}
+/* v2.7: short line first, long explanation behind "More details" */
+function moreDetailsHTML(short,long){
+  return '<div class="moredetails"><p class="lead" style="margin-bottom:0">'+short+'</p>'+
+  '<button type="button" class="md-btn" aria-expanded="false" onclick="PPapp.toggleMore(this)">More details ▾</button>'+
+  '<div class="md-body"><p class="smallprint" style="margin:0">'+long+'</p></div></div>';}
+function toggleMore(btn){
+  var box=btn&&btn.parentElement;if(!box)return;
+  var open=box.classList.toggle("open");
+  btn.setAttribute("aria-expanded",open?"true":"false");
+  btn.textContent=open?"Less details ▴":"More details ▾";}
 function renderBox(){
-  var total=state.items.length;
-  view.innerHTML='<h2>Your cosmetic box</h2><p class="lead">Your vanity organiser: everything you actually own and bought, standing on the shelves like real life, no white boxes — tap any product to see its name. So you can see what you already have before buying more. For girls and boys, anyone who uses makeup.</p>'+
+  var counts=boxCounts(state.items),total=counts.owned;
+  view.innerHTML='<h2>Your cosmetic box</h2>'+moreDetailsHTML('Everything you own, on shelves like real life. Tap a product to see its name.',
+  'Your vanity organiser: everything you actually own and bought, standing on the shelves like real life, no white boxes. See what you already have before buying more. For girls and boys, anyone who uses makeup.')+
   (hasExamples(state)?'<div class="card"><span class="pill">Example</span> <span class="smallprint">The first few products are examples so the shelves are not empty. They are not yours — tap one to see.</span><div style="margin-top:10px"><button class="btn ghost small" onclick="PPapp.clearEx()">Clear examples</button></div></div>':"")+
   '<div class="vanity"><div class="vanityhead"><h3>Vanity organiser</h3>'+
-  '<p class="count">'+total+(total===1?" item":" items")+' you own</p></div>'+
+  '<p class="count">'+counts.owned+' owned · '+counts.interested+' interested</p></div>'+
   '<div class="mirrorbar" aria-hidden="true"></div>'+
   SHELF_GROUPS.map(shelfHTML).join("")+
-  '<div class="drawers"><button class="drawer" onclick="PPapp.addItemForm()"><span class="knob"></span>Drawer · Add</button>'+
-  '<button class="drawer" onclick="PPapp.addItemForm()"><span class="knob"></span>Drawer · Add</button></div></div>'+
-  (loadDraft()?'<div class="card"><b>Unfinished item</b><p class="smallprint">You started adding an item earlier. Nothing you typed was lost.</p><button class="btn pink block" onclick="PPapp.addItemForm()">Continue adding it</button></div>':"")+
-  '<button class="btn pink block" onclick="PPapp.addItemForm()">+ Add to box</button>'+
-  '<p class="smallprint" style="margin-top:12px">Tap any product on a shelf to see its name and details, or delete it. '+
-  (cloudSignedIn()?'Your box is saved on this phone and synced to your account.'
-                  :'Your box is saved on this phone. Log in in Profile to sync it across phones.')+'</p>';}
+  '<div class="drawers"><button class="drawer" onclick="PPapp.addItemForm()"><span class="knob"></span>Drawer · Add owned</button>'+
+  '<button class="drawer" onclick="PPapp.addItemForm(\'interested\')"><span class="knob"></span>Drawer · Interested</button></div></div>'+
+  interestedHTML()+
+  (loadDraft()?'<div class="card"><b>Unfinished item</b><p class="smallprint">You started adding an item earlier. Nothing you typed was lost.</p><button class="btn pink block" onclick="PPapp.manualAddForm()">Continue adding it</button></div>':"")+
+  '<div class="rowflex"><button class="btn pink" style="flex:1" onclick="PPapp.addItemForm()">+ Add to box</button>'+
+  '<button class="btn ghost" style="flex:1" onclick="PPapp.addItemForm(\'interested\')">+ Add interested</button></div>'+
+  moreDetailsHTML(cloudSignedIn()?'Saved on this phone and synced to your account.':'Saved on this phone. Log in in Profile to sync.',
+    'Tap any product on a shelf to see its name and details, or delete it. '+(cloudSignedIn()?'Your box syncs to your account and stays on this phone too.':'Create a free account in Profile to sync your box across phones.')); }
 var pendingItemPhoto="";var pendingItemImg="";
 function pickerHTML(id,label,options,optional){return '<label class="f" for="'+id+'">'+label+(optional?' <span class="opt">(optional)</span>':"")+'</label>'+
  '<select id="'+id+'" onchange="PPapp.pickerOther(\''+id+'\')"><option value="">Choose…</option>'+
@@ -1349,8 +1481,9 @@ var DRAFTKEY="prettyport-item-draft-v1";
 function loadDraft(){try{return parseDraft(localStorage.getItem(DRAFTKEY)||"");}catch(e){return null;}}
 function saveDraft(){try{var d=makeDraft({brand:pickerValue("itBrand"),type:pickerValue("itType"),
   name:document.getElementById("itName").value,shade:document.getElementById("itShade").value,
-  note:document.getElementById("itNote").value,img:pendingItemImg,photo:pendingItemPhoto});
-  if(d.brand||d.type||d.name||d.shade||d.note||d.img||d.photo)localStorage.setItem(DRAFTKEY,JSON.stringify(d));
+    note:document.getElementById("itNote").value,img:pendingItemImg,photo:pendingItemPhoto,
+    status:(typeof pick!=="undefined"&&pick.status==="interested")?"interested":"owned"});
+  if(d.brand||d.type||d.name||d.shade||d.note||d.img||d.photo||d.status==="interested")localStorage.setItem(DRAFTKEY,JSON.stringify(d));
   else localStorage.removeItem(DRAFTKEY);}catch(e){}}
 function clearDraft(){try{localStorage.removeItem(DRAFTKEY);}catch(e){}}
 function setPicker(id,value){var sel=document.getElementById(id),other=document.getElementById(id+"Other");
@@ -1410,15 +1543,17 @@ function findPhotoForm(id){var i=state.items.filter(function(x){return x.id===id
 
 /* ---------- Database picker: Brand -> Type -> Product -> Shade ----------
    Users never search the web themselves: everything comes from our database. */
-var pick={brand:null,type:null,product:null,shade:"",q:"",brandQ:"",applyItemId:""};
+var pick={brand:null,type:null,product:null,shade:"",q:"",brandQ:"",applyItemId:"",status:"owned"};
 function pickStepsHTML(step){
   var labels=["1 · Brand","2 · Type","3 · Product","4 · Shade"];
   return '<div class="picksteps">'+labels.map(function(l,i){
     return '<span class="'+(i+1===step?"on":(i+1<step?"done":""))+'">'+l+'</span>';}).join("")+'</div>';}
-function addItemForm(){pick={brand:null,type:null,product:null,shade:"",q:"",brandQ:"",applyItemId:""};pickBrandStep();}
+function addItemForm(status){pick={brand:null,type:null,product:null,shade:"",q:"",brandQ:"",applyItemId:"",
+  status:status==="interested"?"interested":"owned"};pickBrandStep();}
+function pickInterested(){return pick.status==="interested";}
 function pickBrandStep(){
-  openSheet('<h3>Add to box</h3><p class="smallprint">Pick from our product database — the exact product photo goes on your shelf, '+
-  'no photo-taking and no searching needed.</p>'+pickStepsHTML(1)+
+  openSheet('<h3>'+(pickInterested()?"Add interested":"Add to box")+'</h3><p class="smallprint">Pick from our product database — '+
+  (pickInterested()?'it will sit semi-transparent in “Things I am interested in” until you buy it.':'the exact product photo goes on your shelf, no photo-taking and no searching needed.')+'</p>'+pickStepsHTML(1)+
   '<label class="f" for="pickBrandQ" style="margin-top:0">Search brand</label>'+
   '<input type="search" id="pickBrandQ" placeholder="Try: Canmake, Judydoll, Rom&nd…" value="'+esc(pick.brandQ)+'" autocomplete="off">'+
   '<div id="pickBrandList"></div>'+
@@ -1452,7 +1587,7 @@ function pickProductStep(){var b=pick.brand;if(!b)return pickBrandStep();
   openSheet('<button class="backbtn" onclick="PPapp.pickTypeStep()">‹ '+esc(b.name)+' types</button>'+
   '<h3>'+esc(b.name)+(pick.type&&pick.type!=="All"?" · "+esc(pick.type):"")+'</h3>'+
   '<p class="smallprint">Every '+(pick.type&&pick.type!=="All"?esc(pick.type.toLowerCase())+" ":"")+
-  'product from '+esc(b.name)+' in our database. Tap yours — its exact photo stands on your shelf.</p>'+pickStepsHTML(3)+
+  'product from '+esc(b.name)+' in our database. Tap yours — '+(pickInterested()?'it goes to your interested shelf, semi-transparent.':'its exact photo stands on your shelf.')+'</p>'+pickStepsHTML(3)+
   '<label class="f" for="pickProdQ" style="margin-top:0">Filter by name</label>'+
   '<input type="search" id="pickProdQ" placeholder="Type part of the name…" value="'+esc(pick.q)+'" autocomplete="off">'+
   '<div id="pickProdList"></div>');
@@ -1480,7 +1615,7 @@ function pickShadeStep(){var b=pick.brand,pr=pick.product;if(!b||!pr)return pick
   openSheet('<button class="backbtn" onclick="PPapp.pickProductStep()">‹ Products</button>'+
   '<div class="proddetail"><div class="prodphoto"><div class="panel">'+
   photoImgTag(pr.img,"real","Photo of "+b.name+" "+pr.name)+
-  '<div class="cap">This exact product will stand on your shelf.</div></div></div>'+
+  '<div class="cap">'+(pickInterested()?'This will sit semi-transparent until you buy it.':'This exact product will stand on your shelf.')+'</div></div></div>'+
   '<div class="proddesc"><h3>'+esc(pr.name)+'</h3><div class="sub">'+esc(b.name)+' · '+esc(pr.type)+'</div>'+
   (pr.desc?'<p class="ln">'+esc(pr.desc)+'</p>':"")+'</div></div>'+pickStepsHTML(4)+
   (shades.length?'<label class="f">Shade / colour</label><div class="shades">'+shades.map(function(nm){
@@ -1489,23 +1624,27 @@ function pickShadeStep(){var b=pick.brand,pr=pick.product;if(!b||!pr)return pick
     :'<label class="f" for="pickShadeText">Shade / colour <span class="opt">(optional)</span></label>'+
      '<input type="text" id="pickShadeText" placeholder="e.g. 01, Warm 2" value="'+esc(pick.shade)+'">')+
   '<label class="f" for="pickNote">Note <span class="opt">(optional)</span></label>'+
-  '<input type="text" id="pickNote" placeholder="e.g. bought in Tokyo, nearly finished">'+
-  '<div style="margin-top:20px"><button class="btn pink block" onclick="PPapp.confirmPick()">Add to my shelf</button></div>');}
+  '<input type="text" id="pickNote" placeholder="'+(pickInterested()?'e.g. try in store first':'e.g. bought in Tokyo, nearly finished')+'">'+
+  '<div style="margin-top:20px"><button class="btn pink block" onclick="PPapp.confirmPick()">'+(pickInterested()?"Add to interested":"Add to my shelf")+'</button></div>');}
 function pickShadeChoice(nm){pick.shade=nm;pickShadeStep();}
 function confirmPick(){var b=pick.brand,pr=pick.product;if(!b||!pr)return;
   var shadeEl=document.getElementById("pickShadeText");
   var shade=shadeEl?shadeEl.value.trim():pick.shade;
   var note=(document.getElementById("pickNote")||{}).value||"";
   var picked={id:uid(),owner:"main",brand:b.name,type:pr.type,name:pr.name,
-    shade:shade,note:note.trim(),photo:"",img:pr.img,example:false};
+    shade:shade,note:note.trim(),photo:"",img:pr.img,example:false,
+    status:pickInterested()?"interested":"owned"};
   state.items.push(picked);
   clearDraft();save();cloudSyncItem(picked);closeSheet();go("box");
-  toast(pr.name+" is standing on the "+shelfGroupFor(pr.type)+" shelf.");}
+  toast(picked.status==="interested"
+    ? pr.name+" added to Things I am interested in — semi-transparent until you buy it."
+    : pr.name+" is standing on the "+shelfGroupFor(pr.type)+" shelf.");}
 
 function manualAddForm(){finderMode="add";finderItemId="";currentSuggestions=[];currentObf=[];
   var draft=loadDraft();
+  if(draft&&draft.status)pick.status=draft.status;
   pendingItemPhoto="";pendingItemImg="";
-  openSheet('<h3>Add manually</h3><p class="smallprint">For something not in our database yet. Type the brand and product name — if it matches the database, its exact photo is offered. '+
+  openSheet('<h3>'+(pickInterested()?"Add interested manually":"Add manually")+'</h3><p class="smallprint">For something not in our database yet. Type the brand and product name — if it matches the database, its exact photo is offered. '+
   'Only the product name or type is needed, and adding your own photo last will not erase anything you typed.</p>'+
   (draft?'<p class="smallprint"><b>Draft restored</b> — this is the item you started earlier. <button class="removerow" onclick="PPapp.startFresh()">Start fresh instead</button></p>':"")+
   pickerHTML("itBrand","Brand",allBrandNames(state),true)+
@@ -1517,7 +1656,7 @@ function manualAddForm(){finderMode="add";finderItemId="";currentSuggestions=[];
   '<label class="f">Photo <span class="opt">(optional)</span></label>'+
   '<label class="filebtn" for="itPhoto">Choose photo</label><input class="hidden" type="file" id="itPhoto" accept="image/*">'+
   '<img class="photoprev" id="itPrev" alt="Preview of the product photo for your shelf">'+
-  '<div style="margin-top:20px"><button class="btn pink block" onclick="PPapp.saveItem()">Save to box</button></div>');
+  '<div style="margin-top:20px"><button class="btn pink block" onclick="PPapp.saveItem()">'+(pickInterested()?"Save to interested":"Save to box")+'</button></div>');
   if(draft){setPicker("itBrand",draft.brand);setPicker("itType",draft.type);
     document.getElementById("itName").value=draft.name;
     document.getElementById("itShade").value=draft.shade;
@@ -1542,24 +1681,57 @@ function saveItem(){var name=document.getElementById("itName").value.trim();
   var img=pendingItemPhoto?"":(pendingItemImg||matchPhotoKey(brand,name));
   var manual={id:uid(),owner:"main",brand:brand,type:type,name:name,
     shade:document.getElementById("itShade").value.trim(),
-    note:document.getElementById("itNote").value.trim(),photo:pendingItemPhoto,img:img,example:false};
+    note:document.getElementById("itNote").value.trim(),photo:pendingItemPhoto,img:img,example:false,
+    status:pickInterested()?"interested":"owned"};
   state.items.push(manual);
   clearDraft();save();cloudSyncItem(manual);closeSheet();render();
-  toast(img||pendingItemPhoto
+  toast(manual.status==="interested"
+    ? "Saved to Things I am interested in — semi-transparent until you buy it."
+    : img||pendingItemPhoto
     ? "Saved — it is standing on the "+shelfGroupFor(type)+" shelf with its real photo."
     : "Saved on the "+shelfGroupFor(type)+" shelf. Tap it any time and choose Find photo.");}
 function itemDetail(id){var i=state.items.filter(function(x){return x.id===id;})[0];if(!i)return;
-  openSheet('<h3>'+esc(i.name||i.type)+'</h3>'+(i.example?'<span class="pill">Example</span> <span class="smallprint">Sample item, not yours.</span>':"")+
-  (itemPhotoSrc(i)?'<img src="'+esc(itemPhotoSrc(i))+'" alt="Photo of '+esc((i.brand?i.brand+" ":"")+(i.name||i.type))+'" style="width:100%;max-height:320px;object-fit:contain;background:linear-gradient(180deg,#fdfbfc,#f4edf0);border-radius:14px;margin:12px 0;filter:drop-shadow(0 8px 7px rgba(55,75,85,.3))">':'<p class="smallprint" style="margin:12px 0">No photo yet for this item.</p>')+
+  var interested=isInterested(i);
+  openSheet('<h3>'+esc(i.name||i.type)+'</h3>'+
+  (i.example?'<span class="pill">Example</span> <span class="smallprint">Sample item, not yours.</span>':
+   interested?'<span class="pill">Interested</span> <span class="smallprint">Not owned yet — semi-transparent on your shelf.</span>':
+   '<span class="pill">Owned</span>')+
+  (itemPhotoSrc(i)?'<img src="'+esc(itemPhotoSrc(i))+'" alt="Photo of '+esc((i.brand?i.brand+" ":"")+(i.name||i.type))+'" style="width:100%;max-height:320px;object-fit:contain;background:linear-gradient(180deg,#fdfbfc,#f4edf0);border-radius:14px;margin:12px 0;filter:drop-shadow(0 8px 7px rgba(55,75,85,.3))'+(interested?';opacity:.55':'')+'">':
+   (imgKey(i.img)&&PP_KEY_BRAND[imgKey(i.img)]?'<div class="prodphoto" style="margin:12px 0'+(interested?';opacity:.55':'')+'"><div class="panel">'+photoImgTag(i.img,"real","Photo of "+(i.brand?i.brand+" ":"")+(i.name||i.type))+'</div></div>'
+   :'<p class="smallprint" style="margin:12px 0">No photo yet for this item.</p>'))+
   '<div class="kv" style="margin-top:10px">'+
   (i.brand?'<div><b>Brand</b>'+esc(i.brand)+'</div>':"")+
   (i.type?'<div><b>Type</b>'+esc(i.type)+'</div>':"")+
   (i.shade?'<div><b>Shade</b>'+esc(i.shade)+'</div>':"")+
-  '<div><b>Shelf</b>'+esc(shelfGroupFor(i.type))+'</div>'+
+  '<div><b>Shelf</b>'+(interested?"Things I am interested in":esc(shelfGroupFor(i.type)))+'</div>'+
   (i.note?'<div><b>Note</b>'+esc(i.note)+'</div>':"")+'</div>'+
-  '<div style="margin-top:18px"><button class="btn pink block" onclick="PPapp.findPhotoForm(\''+i.id+'\')">'+
+  (i.example?"":'<div style="margin-top:18px"><button class="btn pink block" onclick="PPapp.toggleItemStatus(\''+i.id+'\')">'+
+   (interested?"I bought it — move to my shelf":"Move to interested")+'</button></div>'+
+   '<div style="margin-top:10px"><button class="btn ghost block" onclick="PPapp.editItemForm(\''+i.id+'\')">Edit shade / note</button></div>')+
+  '<div style="margin-top:10px"><button class="btn '+(i.example?"pink":"ghost")+' block" onclick="PPapp.findPhotoForm(\''+i.id+'\')">'+
   (itemPhotoSrc(i)?"Change photo from database":"Find photo in database")+'</button></div>'+
-  '<div style="margin-top:10px"><button class="btn danger block" onclick="PPapp.deleteItem(\''+i.id+'\')">Delete this item</button></div>');}
+  '<div style="margin-top:10px"><button class="btn danger block" onclick="PPapp.deleteItem(\''+i.id+'\')">'+
+  (interested?"Remove from interested":"Delete this item")+'</button></div>');}
+function toggleItemStatus(id){
+  var i=state.items.filter(function(x){return x.id===id;})[0];if(!i||i.example)return;
+  i.status=isInterested(i)?"owned":"interested";
+  save();cloudSyncItem(i);closeSheet();render();
+  toast(i.status==="owned"
+    ? "Yours now — "+(i.name||i.type)+" is on the "+shelfGroupFor(i.type)+" shelf at full colour."
+    : (i.name||i.type)+" moved to Things I am interested in.");}
+function editItemForm(id){
+  var i=state.items.filter(function(x){return x.id===id;})[0];if(!i)return;
+  openSheet('<h3>Edit '+(esc(i.name||i.type))+'</h3>'+
+  '<label class="f" for="edShade">Shade / colour <span class="opt">(optional)</span></label>'+
+  '<input type="text" id="edShade" value="'+esc(i.shade||"")+'">'+
+  '<label class="f" for="edNote">Note <span class="opt">(optional)</span></label>'+
+  '<input type="text" id="edNote" value="'+esc(i.note||"")+'">'+
+  '<div style="margin-top:20px"><button class="btn pink block" onclick="PPapp.saveItemEdit(\''+i.id+'\')">Save</button></div>');}
+function saveItemEdit(id){
+  var i=state.items.filter(function(x){return x.id===id;})[0];if(!i)return;
+  i.shade=document.getElementById("edShade").value.trim();
+  i.note=document.getElementById("edNote").value.trim();
+  save();cloudSyncItem(i);closeSheet();render();toast("Saved.");}
 function deleteItem(id){
   var gone=state.items.filter(function(i){return i.id===id;})[0];
   state.items=state.items.filter(function(i){return i.id!==id;});
@@ -1605,7 +1777,8 @@ function dictListHTML(){var list=filterDict(ui.dictQ,ui.dictCat);
    '<div class="ln"><dt>How to use: </dt><dd>'+esc(d.how)+'</dd></div>'+
    '<div class="ln"><dt>The result: </dt><dd>'+esc(d.result)+'</dd></div></dl></div></article>';}).join("");}
 function renderDict(){var cats=["All"];DICT.forEach(function(d){if(cats.indexOf(d.c)<0)cats.push(d.c);});
-  view.innerHTML='<h2>Makeup dictionary</h2><p class="lead">'+DICT.length+' types of makeup, in plain words, each with a real example product photo: what it is, what it is for, how to use it, and what the result looks like. Tap an example to see that product.</p>'+
+  view.innerHTML='<h2>Makeup dictionary</h2>'+moreDetailsHTML(DICT.length+' makeup types in plain words, each with a real example photo.',
+  'What it is, what it is for, how to use it, and what the result looks like. Tap an example photo to see that product.')+
   '<label class="f" for="dictSearch" style="margin-top:0">Search</label>'+
   '<input type="search" id="dictSearch" placeholder="Try: foundation, serum, wing…" value="'+esc(ui.dictQ)+'">'+
   '<div class="chips" id="dictCats">'+cats.map(function(c){
@@ -1636,9 +1809,8 @@ function renderBrands(){
   if(ui.brand&&ui.product)return renderProduct();
   if(ui.brand)return renderBrandProducts();
   var countries=brandCountries();
-  view.innerHTML='<h2>Brands</h2><p class="lead">'+BRANDS.length+' makeup brands from '+countries.length+' countries, with '+
-  productCount()+' real products in our database, with real product photos. Tap a brand to see its products and shades. '+
-  'The small flag on each logo shows which country the brand is from.</p>'+
+  view.innerHTML='<h2>Brands</h2>'+moreDetailsHTML(BRANDS.length+' brands · '+productCount()+' real products. Tap a brand for products and shades.',
+  BRANDS.length+' makeup brands from '+countries.length+' countries, with real product photos. The small flag on each logo shows which country the brand is from.')+
   '<label class="f" for="brandSearch" style="margin-top:0">Search brands or products</label>'+
   '<input type="search" id="brandSearch" placeholder="Try: Judydoll, Canmake, lip tint…" value="'+esc(ui.brandQ)+'">'+
   '<div class="chips" id="brandCountries">'+
@@ -1647,7 +1819,8 @@ function renderBrands(){
     return '<button class="chip '+(ui.brandCountry===c.country?"on":"")+'" onclick="PPapp.brandCountry(\''+c.country+'\')">'+
     c.flag+' '+esc(c.country)+' · '+c.count+'</button>';}).join("")+'</div>'+
   '<div id="brandGrid">'+brandGridHTML()+'</div>'+
-  '<p class="smallprint">Brand logos and product photos are the brands’ own, shown only so you can recognise each brand and product exactly as it looks in store. Shade lists show popular shades, not every shade ever made — always check the real product.</p>';
+  moreDetailsHTML('Photos help you recognise the real product.',
+    'Brand logos and product photos are the brands’ own, shown only so you can recognise each brand and product exactly as it looks in store. Shade lists show popular shades, not every shade ever made — always check the real product.');
   document.getElementById("brandSearch").addEventListener("input",function(e){
     ui.brandQ=e.target.value;document.getElementById("brandGrid").innerHTML=brandGridHTML();});}
 function brandCountry(c){ui.brandCountry=c;renderBrands();
@@ -1691,33 +1864,55 @@ function renderProduct(){var b=brandByName(ui.brand),pr=currentProduct();
     var g=generic.filter(function(s){return s.name===nm;})[0];
     return '<button class="shade '+(nm===ui.shade?"on":"")+'" onclick="PPapp.pickShade(\''+esc(nm).replace(/'/g,"\\'")+'\')">'+
     (g?'<span class="sw" style="background:'+g.hex+'"></span>':"")+esc(nm)+'</button>';}).join("")+'</div>'+
-  '<button class="btn ghost block" onclick="PPapp.addThisToBox()">Add this to your cosmetic box</button>';}
+  '<div class="rowflex"><button class="btn ghost" style="flex:1" onclick="PPapp.addThisToBox()">Add to my box</button>'+
+  '<button class="btn ghost" style="flex:1" onclick="PPapp.addThisToBox(\'interested\')">I\'m interested</button></div>';}
 function pickShade(n){ui.shade=n;render();}
-function addThisToBox(){var b=ui.brand,pr=currentProduct(),shade=ui.shade;
+function addThisToBox(status){var b=ui.brand,pr=currentProduct(),shade=ui.shade;
   if(!pr)return;
   var added={id:uid(),owner:"main",brand:b,type:pr.type,name:pr.name,
-    shade:shade||"",note:"",photo:"",img:pr.img,example:false};
+    shade:shade||"",note:"",photo:"",img:pr.img,example:false,
+    status:status==="interested"?"interested":"owned"};
   state.items.push(added);
-  save();cloudSyncItem(added);go("box");toast(pr.name+" is standing on the "+shelfGroupFor(pr.type)+" shelf.");}
+  save();cloudSyncItem(added);go("box");
+  toast(added.status==="interested"
+    ? pr.name+" added to Things I am interested in — semi-transparent until you buy it."
+    : pr.name+" is standing on the "+shelfGroupFor(pr.type)+" shelf.");}
 /* ---------- Colours ---------- */
 function renderColours(){
-  view.innerHTML='<h2>Colour board</h2><p class="lead">Every colour with its number, so “Warm 2” or “L04” stops being a mystery. Tap any swatch for detail.</p>'+
-  '<div class="card"><b>Cold vs Warm, in plain words</b><p class="smallprint" style="margin:6px 0 0">'+
+  view.innerHTML='<h2>Colour board</h2>'+moreDetailsHTML('Every colour with its number. Tap a swatch, then tap the colour for full screen.',
+    'So “Warm 2” or “L04” stops being a mystery. In the detail, tap the big colour to fill your whole screen and compare it with your skin; tap again to come back.')+
+  '<div class="card"><b>Cold vs Warm, in plain words</b>'+
+  moreDetailsHTML('Cold = pink undertone. Warm = yellow/golden undertone.',
+  '<span class="smallprint">'+
   '<b>Cold</b> skin has a pink undertone — veins on the wrist look blue/purple and silver jewellery usually looks better. '+
   '<b>Warm</b> skin has a yellow/golden undertone — veins look greenish and gold jewellery usually looks better. '+
   '<b>Neutral</b> is a mix of both. <b>Olive</b> has a green-grey cast. The number after the word is depth: '+
-  '1 is fairest, higher numbers are deeper. This is a guide, not a rule — the real test is swatching on the jawline in daylight.</p></div>'+
+  '1 is fairest, higher numbers are deeper. This is a guide, not a rule — the real test is swatching on the jawline in daylight.</span>')+'</div>'+
   COLOUR_GROUPS.map(function(g,gi){return '<h3>'+esc(g.title)+'</h3><div class="swgrid">'+
     g.items.map(function(c,ci){return '<button class="swatch" style="background:'+c.hex+'" '+
       'onclick="PPapp.colourDetail('+gi+','+ci+')" aria-label="'+esc(c.code+" "+c.name)+'"><span>'+esc(c.code)+'</span></button>';}).join("")+
     '</div>';}).join("")+
-  '<p class="smallprint" style="margin-top:14px">Swatches are screen colours to learn the naming system — real products vary by brand, and phone screens shift colour. Check in store when it matters.</p>';}
+  moreDetailsHTML('Screen colours are a guide — check in store when it matters.',
+    'Swatches are screen colours to learn the naming system — real products vary by brand, and phone screens shift colour. Turn brightness up for the full-screen compare.');}
 function colourDetail(gi,ci){var c=COLOUR_GROUPS[gi].items[ci];
   openSheet('<h3>'+esc(c.code)+' — '+esc(c.name)+'</h3>'+
-  '<div class="rowflex" style="margin-top:12px"><span class="bigsw" style="background:'+c.hex+'"></span><div class="kv">'+
+  '<div class="rowflex" style="margin-top:12px"><button type="button" class="bigswbtn" '+
+  'onclick="PPapp.colourFull(\''+esc(c.hex)+'\',\''+esc(c.code)+'\')" '+
+  'aria-label="Show '+esc(c.code)+' full screen"><span class="bigsw" style="background:'+c.hex+';display:block"></span></button>'+
+  '<div class="kv">'+
   '<div><b>Number</b>'+esc(c.code)+'</div><div><b>Group</b>'+esc(c.group)+'</div>'+
   '<div><b>Undertone</b>'+esc(c.under)+'</div></div></div>'+
+  '<p class="smallprint" style="margin-top:8px">Tap the colour for full screen — compare with your skin, tap again to come back.</p>'+
   '<p style="line-height:1.6"><b>Who it suits:</b> '+esc(c.suits)+'</p>');}
+function colourFull(hex,code){
+  var el=document.getElementById("colourFull"),label=document.getElementById("colourFullLabel");
+  if(!el)return;
+  el.style.background=hex;
+  if(label)label.textContent=code+" · tap anywhere to go back";
+  el.classList.add("open");}
+function closeColourFull(){
+  var el=document.getElementById("colourFull");
+  if(el)el.classList.remove("open");}
 /* ---------- Feed ---------- */
 function exampleArt(n){var g=n===1?["#f9d5e0","#e75480","#f6e3d3"]:["#dbeafe","#7fb3d5","#fde68a"];
   return '<svg class="postphoto" viewBox="0 0 400 300" role="img" aria-label="Example illustration of a makeup look">'+
@@ -1769,10 +1964,9 @@ function renderFeed(){
      cloud.feed.length?cloud.feed.map(cloudPostHTML).join(""):
      '<div class="empty">No cloud posts yet. Post today’s makeup, or add friends in Profile to see theirs.</div>');
   }
-  view.innerHTML='<h2>Feed</h2><p class="lead">Post today’s makeup look, choose what you used, and share the brands. Every row is optional — foundation only, lips only, or everything.</p>'+
+  view.innerHTML='<h2>Feed</h2>'+moreDetailsHTML('Post today’s look and what you used. Every row is optional.',
+    'Foundation only, lips only, or everything. '+(signedIn?'You are logged in — new posts go to your account feed. Choose who sees each post when you write it.':'You are not logged in, so posts stay on this phone only. Create a free account in Profile to share with friends.'))+
   '<button class="btn pink block" onclick="PPapp.composeForm()">+ Post today’s makeup</button>'+
-  (signedIn?'<p class="smallprint" style="margin-top:12px">You are logged in — new posts go to your account feed. Choose who sees each post when you write it.</p>'
-           :'<p class="smallprint" style="margin-top:12px">You are not logged in, so posts stay <b>on this phone only</b>. Create a free account in Profile to share with friends.</p>')+
   linkedPostHTML()+
   cloudSection+
   '<h3>'+(signedIn?"Saved on this phone":"On this phone only")+'</h3>'+
@@ -1911,27 +2105,39 @@ function decorStickerSVG(id,accent){
   if(id==="bow")return bowSVG(a).replace('class="pc-bow"','');
   if(!art[id])return "";
   return '<svg viewBox="0 0 60 60" aria-hidden="true">'+art[id]+'</svg>';}
-function decorStickerHTML(id,accentHex,slot){
+function productByImgKey(key){
+  if(typeof BRANDS==="undefined")return null;
+  for(var i=0;i<BRANDS.length;i++){var b=BRANDS[i];
+    for(var j=0;j<b.products.length;j++)
+      if(b.products[j].img===key)return {brand:b,product:b.products[j]};}
+  return null;}
+function decorEntryName(id){
   var def=CARD_DECORATIONS.filter(function(r){return r.id===id;})[0];
-  if(!def)return "";
+  if(def)return def.name;
+  var hit=productByImgKey(id);
+  return hit?(hit.brand.name+" "+hit.product.name):"Makeup sticker";}
+function decorStickerHTML(entry,accentHex,index,editable){
+  var id=entry.i,def=CARD_DECORATIONS.filter(function(r){return r.id===id;})[0];
   var inner="";
-  if(def.brand&&def.product){
+  if(/^p:/.test(id)){
+    if(!PP_KEY_BRAND[id])return "";
+    inner=photoImgTag(id,"",""); /* lazy-loads that brand pack */
+  }else if(def&&def.brand&&def.product){
     var hit=catalogueProduct(def.brand,def.product);
     if(!hit)return "";
-    inner=photoImgTag(hit.product.img,"",""); /* lazy-loads that brand pack */
-  }else inner=decorStickerSVG(id,accentHex);
-  return '<span class="pc-sticker pc-slot'+slot+'" aria-hidden="true">'+inner+'</span>';}
-function cardDecorHTML(decor,accentHex){
-  var ids=parseCardDecorations(decor&&decor.ribbon),out="",slot=0;
-  ids.forEach(function(id){
-    if(id==="banner"){out+='<div class="pc-banner" aria-hidden="true">PRETTYPORT</div>';return;}
-    if(id==="lace"){out+='<div class="pc-lace top" aria-hidden="true"></div><div class="pc-lace bottom" aria-hidden="true"></div>';return;}
-    if(id==="sparkle"){
-      var pts=[[8,16,17],[88,10,13],[76,30,20],[14,72,14],[92,66,17],[58,8,11],[34,88,13],[84,88,11]];
-      out+=pts.map(function(p){return '<span class="pc-spark" aria-hidden="true" style="left:'+p[0]+'%;top:'+p[1]+'%;font-size:'+p[2]+'px;opacity:.75">✦</span>';}).join("");
-      return;}
-    out+=decorStickerHTML(id,accentHex,slot++%4);});
-  return out;}
+    inner=photoImgTag(hit.product.img,"","");
+  }else if(id==="banner")inner='<span class="pc-banner-in">PRETTYPORT</span>';
+  else if(id==="lace")inner='<span class="pc-lace-in"></span>';
+  else if(id==="sparkle")inner='<span class="pc-spark-in">✦</span>';
+  else if(def)inner=decorStickerSVG(id,accentHex);
+  else return "";
+  var rot=((index%5)-2)*4;
+  return '<span class="pc-sticker'+(editable?" draggable":"")+'" data-decor-index="'+index+'" '+
+   (editable?'role="button" aria-label="Drag '+esc(decorEntryName(id))+' decoration" ':"aria-hidden=\"true\" ")+
+   'style="left:'+entry.x+'%;top:'+entry.y+'%;transform:translate(-50%,-50%) rotate('+rot+'deg)">'+inner+'</span>';}
+function cardDecorHTML(decor,accentHex,editable){
+  return parseCardDecorationEntries(decor&&decor.ribbon).map(function(entry,i){
+    return decorStickerHTML(entry,accentHex,i,editable);}).join("");}
 function profileCardHTML(person,items,opts){
   opts=opts||{};person=person||{};
   var c=cardDecorColors(person.decor),d=c.decor,t=c.theme;
@@ -1946,7 +2152,7 @@ function profileCardHTML(person,items,opts){
     :'<div class="pc-shelfempty">My shelf is waiting for its first product.</div><div class="pc-plank"></div>';
   return '<div class="pcard pc-frame-'+d.frame+'" style="background:'+t.bg+';color:'+t.ink+
     ';--pc-accent:'+c.accentHex+';--pc-muted:'+t.muted+';--pc-soft:'+t.soft+'" aria-label="PrettyPort profile card for '+esc(person.name||"")+'">'+
-  cardDecorHTML(d,c.accentHex)+
+  cardDecorHTML(d,c.accentHex,!!opts.editableDecor)+
   '<div class="pc-top"><span class="pc-logo" aria-hidden="true">P<i>P</i></span>'+
   '<span class="pc-brand">PrettyPort PP</span>'+
   (since?'<span class="pc-since">'+esc(since)+'</span>':"")+'</div>'+
@@ -1966,30 +2172,79 @@ function profileCardHTML(person,items,opts){
   '</div>'+
   '<div class="pc-foot"><span>'+(opts.qr?"Scan to see my cosmetic box":"My cosmetic box, on show")+'</span><span>PrettyPort PP</span></div>'+
   '</div>';}
+function decorMakeupResultsHTML(){
+  var q=String(ui.decorMakeupQ||"").trim().toLowerCase();
+  function prodBtn(b,pr){
+    return '<button class="pickprod" onclick="PPapp.addDecorProduct(\''+esc(pr.img)+'\')" '+
+     'aria-label="Add '+esc(b.name+" "+pr.name)+' sticker">'+photoImgTag(pr.img,"","")+
+     '<span class="pn">'+esc(pr.name)+'</span><span class="pt2">'+esc(b.name)+'</span></button>';}
+  if(q){
+    var hits=[];
+    BRANDS.forEach(function(b){b.products.forEach(function(pr){
+      if((b.name+" "+pr.name+" "+pr.type).toLowerCase().indexOf(q)>=0)hits.push([b,pr]);});});
+    if(!hits.length)return '<div class="empty">No product matches “'+esc(ui.decorMakeupQ)+'”. Try a brand or product name.</div>';
+    return '<p class="smallprint">'+hits.length+' product(s)'+(hits.length>60?" — showing first 60, keep typing to narrow":"")+'. Tap one to add it as a sticker.</p>'+
+     '<div class="prodgrid">'+hits.slice(0,60).map(function(h){return prodBtn(h[0],h[1]);}).join("")+'</div>';}
+  if(ui.decorMakeupBrand){
+    var b=brandByName(ui.decorMakeupBrand);
+    if(b)return '<button class="backbtn" onclick="PPapp.decorMakeupBrand(\'\')">‹ All brands</button>'+
+     '<p class="smallprint"><b>'+esc(b.name)+'</b> · '+b.products.length+' products. Tap one to add it as a sticker.</p>'+
+     '<div class="prodgrid">'+b.products.map(function(pr){return prodBtn(b,pr);}).join("")+'</div>';}
+  var own=[],seen={};
+  state.items.forEach(function(i){var k=imgKey(i.img);
+    if(k&&PP_KEY_BRAND[k]&&!seen[k]){seen[k]=1;own.push(k);}});
+  var html="";
+  if(own.length)html+='<div class="decorlabel">From your box</div><div class="prodgrid">'+
+    own.slice(0,12).map(function(k){var hit=productByImgKey(k);
+      return hit?prodBtn(hit.brand,hit.product):"";}).join("")+'</div>';
+  html+='<div class="decorlabel">Popular</div><div class="prodgrid">'+
+    CARD_DECORATIONS.filter(function(r){return r.brand;}).map(function(r){
+      var hit=catalogueProduct(r.brand,r.product);
+      return hit?prodBtn(hit.brand,hit.product):"";}).join("")+'</div>';
+  html+='<div class="decorlabel">All brands</div><div class="brandchips">'+
+    BRANDS.map(function(b){
+      return '<button class="chip" onclick="PPapp.decorMakeupBrand(\''+esc(b.name).replace(/'/g,"\\'")+'\')">'+
+       b.flag+' '+esc(b.name)+' · '+b.products.length+'</button>';}).join("")+'</div>';
+  return html;}
+function decorMakeupHTML(){
+  if(!ui.decorMakeupOpen)return "";
+  return '<div class="makeup-picker"><b>My makeup stickers</b>'+
+   '<p class="smallprint" style="margin:4px 0 8px">Real product photos from all '+BRANDS.length+' brands ('+productCount()+' products). Tap a product to add it, then drag it on your card.</p>'+
+   '<input type="search" id="decorMakeupSearch" placeholder="Search brand or product — e.g. Canmake, tint…" '+
+   'value="'+esc(ui.decorMakeupQ)+'" aria-label="Search makeup stickers" oninput="PPapp.decorMakeupSearch(this.value)">'+
+   '<div id="decorMakeupResults">'+decorMakeupResultsHTML()+'</div></div>';}
 function decorateSheetHTML(){
   var p=state.profile,items=state.items.filter(function(i){return !i.example;});
   var d=normalizeCardDecor(p.decor);
+  var entries=parseCardDecorationEntries(d.ribbon);
   function opt(group,id,name,inner){
     return '<button class="decoropt'+(d[group]===id?" on":"")+'" aria-pressed="'+(d[group]===id)+
       '" onclick="PPapp.setDecor(\''+group+'\',\''+id+'\')">'+inner+esc(name)+'</button>';}
+  var drawn=CARD_DECORATIONS.filter(function(r){return !r.brand;});
   return '<h3>Decorate your card</h3>'+
-  '<p class="smallprint">Tap to preview live. Your design is saved on this phone and travels inside your QR code, so friends see your card exactly like this.</p>'+
-  '<div id="decorPreview">'+profileCardHTML(p,items,{})+'</div>'+
+  moreDetailsHTML('Pick up to '+CARD_DECOR_MAX+' decorations. Drag them anywhere on the card.',
+    'Tap to preview live. Drag each decoration on the preview to move it; tap × in the list to remove one. Your design is saved on this phone, syncs to your account, and travels inside your QR code, so friends see your card exactly like this. Decoration names and positions are tiny text — product photos already live in the shared library, so they do not use your photo space.')+
+  '<div id="decorPreview">'+profileCardHTML(p,items,{editableDecor:true})+'</div>'+
   '<div class="decorlabel">Background</div><div class="decorgrid wide">'+
   CARD_THEMES.map(function(t){return opt("theme",t.id,t.name,'<span class="sw" style="background:'+t.bg+'"></span>');}).join("")+'</div>'+
-  '<div class="decorlabel">Decorations · '+parseCardDecorations(d.ribbon).length+'/'+CARD_DECOR_MAX+
-  ' <span style="font-weight:650;color:var(--muted)">(pick up to 4, tap again to remove)</span></div>'+
+  '<div class="decorlabel">Decorations · '+entries.length+'/'+CARD_DECOR_MAX+
+  ' <span style="font-weight:650;color:var(--muted)">(drag on the card to move)</span></div>'+
+  (entries.length?'<div class="decor-tray">'+entries.map(function(e,i){
+      return '<span class="decor-chip">'+esc(decorEntryName(e.i))+
+       '<button type="button" aria-label="Remove '+esc(decorEntryName(e.i))+'" onclick="PPapp.removeDecor('+i+')">×</button></span>';}).join("")+'</div>'
+    :'<p class="smallprint">No decorations yet — pick some below.</p>')+
   '<div class="decorgrid stickers">'+
-  CARD_DECORATIONS.map(function(r){
-    var on=parseCardDecorations(d.ribbon).indexOf(r.id)>=0,inner;
-    if(r.brand&&r.product){var hit=catalogueProduct(r.brand,r.product);
-      inner='<span class="stk">'+(hit?photoImgTag(hit.product.img,"",""):"")+'</span>';}
-    else if(r.id==="banner")inner='<span class="stk"><span style="background:'+cardDecorColors(d).accentHex+';color:#fff;font-size:8px;font-weight:800;letter-spacing:1px;padding:4px 7px;transform:rotate(-14deg);border-radius:3px">PRETTYPORT</span></span>';
+  drawn.map(function(r){
+    var on=entries.some(function(e){return e.i===r.id;}),inner;
+    if(r.id==="banner")inner='<span class="stk"><span style="background:'+cardDecorColors(d).accentHex+';color:#fff;font-size:8px;font-weight:800;letter-spacing:1px;padding:4px 7px;transform:rotate(-14deg);border-radius:3px">PRETTYPORT</span></span>';
     else if(r.id==="lace")inner='<span class="stk"><span style="display:block;width:44px;height:26px;border-radius:6px;background:repeating-radial-gradient(circle at 7px 0,#fff 6px,#f3c9d8 7px)"></span></span>';
     else if(r.id==="sparkle")inner='<span class="stk" style="color:'+cardDecorColors(d).accentHex+';font-size:30px">✦</span>';
     else inner='<span class="stk">'+decorStickerSVG(r.id,cardDecorColors(d).accentHex)+'</span>';
     return '<button class="decoropt'+(on?" on":"")+'" aria-pressed="'+on+
       '" onclick="PPapp.toggleDecor(\''+r.id+'\')"><span class="tick">✓</span>'+inner+esc(r.name)+'</button>';}).join("")+'</div>'+
+  '<button class="btn pink block" style="margin-top:14px" aria-expanded="'+(!!ui.decorMakeupOpen)+
+   '" onclick="PPapp.toggleDecorMakeup()">My makeup '+(ui.decorMakeupOpen?"▴":"▾")+'</button>'+
+  decorMakeupHTML()+
   '<div class="decorlabel">Frame</div><div class="decorgrid">'+
   CARD_FRAMES.map(function(f){return opt("frame",f.id,f.name,'<span class="sw" style="background:#fff;'+
     (f.id==="none"?"":f.id==="double"?"border:4px double "+cardDecorColors(d).accentHex:
@@ -1999,10 +2254,38 @@ function decorateSheetHTML(){
   '<button class="decoropt'+(!d.accent?" on":"")+'" aria-pressed="'+(!d.accent)+'" onclick="PPapp.setDecor(\'accent\',\'\')"><span class="dot" style="background:linear-gradient(135deg,#e75480,#8b6fc7,#2e9e72)"></span>Theme</button>'+
   CARD_ACCENTS.map(function(a){return opt("accent",a.id,a.name,'<span class="dot" style="background:'+a.hex+'"></span>');}).join("")+'</div>'+
   '<div style="margin-top:20px"><button class="btn pink block" onclick="PPapp.doneDecorate()">Done</button></div>';}
-function openDecorate(){if(!state.profile)return;openSheet(decorateSheetHTML());}
+function bindDecorDrag(){
+  var card=document.querySelector("#decorPreview .pcard");
+  if(!card)return;
+  card.querySelectorAll(".pc-sticker.draggable").forEach(function(el){
+    el.addEventListener("pointerdown",function(ev){
+      ev.preventDefault();ev.stopPropagation();
+      var index=Number(el.getAttribute("data-decor-index"));
+      var rect=card.getBoundingClientRect();
+      try{el.setPointerCapture(ev.pointerId);}catch(e){}
+      function move(e2){
+        var x=(e2.clientX-rect.left)/rect.width*100;
+        var y=(e2.clientY-rect.top)/rect.height*100;
+        x=clampDecorPos(x,50);y=clampDecorPos(y,50);
+        el.style.left=x+"%";el.style.top=y+"%";
+        el._decorPos={x:x,y:y};}
+      function up(){
+        el.removeEventListener("pointermove",move);
+        el.removeEventListener("pointerup",up);
+        el.removeEventListener("pointercancel",up);
+        if(el._decorPos&&state.profile){
+          var d=normalizeCardDecor(state.profile.decor);
+          d.ribbon=serializeCardDecorations(
+            moveCardDecoration(d.ribbon,index,el._decorPos.x,el._decorPos.y));
+          state.profile.decor=normalizeCardDecor(d);save();}
+        el._decorPos=null;}
+      el.addEventListener("pointermove",move);
+      el.addEventListener("pointerup",up);
+      el.addEventListener("pointercancel",up);});});}
+function openDecorate(){if(!state.profile)return;openSheet(decorateSheetHTML());bindDecorDrag();}
 function refreshDecorateSheet(){
   var top=sheet.scrollTop;sheet.innerHTML='<button class="x" aria-label="Close" onclick="PPapp.closeSheet()">✕</button>'+decorateSheetHTML();
-  sheet.scrollTop=top;}
+  sheet.scrollTop=top;bindDecorDrag();}
 function setDecor(group,value){
   if(!state.profile)return;
   var d=normalizeCardDecor(state.profile.decor);d[group]=value;
@@ -2011,9 +2294,29 @@ function toggleDecor(id){
   if(!state.profile)return;
   var d=normalizeCardDecor(state.profile.decor);
   var res=toggleCardDecoration(d.ribbon,id);
-  if(res.full){toast("You can pick up to 4 decorations. Remove one first.");return;}
-  d.ribbon=res.list.join(",");
+  if(res.full){toast("You can pick up to "+CARD_DECOR_MAX+" decorations. Remove one first.");return;}
+  d.ribbon=serializeCardDecorations(res.entries);
   state.profile.decor=normalizeCardDecor(d);save();refreshDecorateSheet();}
+function removeDecor(index){
+  if(!state.profile)return;
+  var d=normalizeCardDecor(state.profile.decor);
+  d.ribbon=serializeCardDecorations(removeCardDecorationAt(d.ribbon,index));
+  state.profile.decor=normalizeCardDecor(d);save();refreshDecorateSheet();}
+function toggleDecorMakeup(){ui.decorMakeupOpen=!ui.decorMakeupOpen;refreshDecorateSheet();}
+function decorMakeupBrand(name){ui.decorMakeupBrand=name||"";ui.decorMakeupQ="";refreshDecorateSheet();}
+function decorMakeupSearch(q){
+  ui.decorMakeupQ=q||"";
+  var box=document.getElementById("decorMakeupResults");
+  if(box)box.innerHTML=decorMakeupResultsHTML();}
+function addDecorProduct(key){
+  if(!state.profile)return;
+  var d=normalizeCardDecor(state.profile.decor);
+  var res=addCardDecoration(d.ribbon,key);
+  if(res.full){toast("You can pick up to "+CARD_DECOR_MAX+" decorations. Remove one first.");return;}
+  if(!res.added){toast("That sticker could not be added.");return;}
+  d.ribbon=serializeCardDecorations(res.entries);
+  state.profile.decor=normalizeCardDecor(d);save();refreshDecorateSheet();
+  toast(decorEntryName(key)+" added — drag it on your card.");}
 function doneDecorate(){closeSheet();render();cloudSyncProfile();toast("Card design saved.");}
 /* ---- download / share the card as an image (canvas) ---- */
 function loadCardImage(src){
@@ -2042,8 +2345,10 @@ function drawCardCanvas(){
   var c=cardDecorColors(p.decor),d=c.decor,t=c.theme,stats=profileStats(items);
   var shelf=cardShelfItems(items,5);
   shelf.forEach(function(i){var k=imgKey(i.img);if(k)ensurePhotoKey(k);});
-  var decorIds=parseCardDecorations(d.ribbon);
+  var decorEntries=parseCardDecorationEntries(d.ribbon);
+  var decorIds=decorEntries.map(function(e){return e.i;});
   var decorProducts=decorIds.map(function(id){
+    if(/^p:/.test(id)){ensurePhotoKey(id);return id;}
     var def=CARD_DECORATIONS.filter(function(r){return r.id===id;})[0];
     if(!def||!def.brand)return null;
     var hit=catalogueProduct(def.brand,def.product);
@@ -2070,25 +2375,26 @@ function drawCardCanvas(){
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     ctx.fillStyle=t.ink;ctx.strokeStyle=t.ink;
     var F='-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
-    /* decorations (v2.3: up to 4, same slots as the on-screen card) */
+    /* decorations (v2.7: up to 10, same % positions as on-screen) */
     var glyphs={lipstick:"💄",kiss:"💋",stars:"✨",heart:"♥",pearl:"○",
       flower:"🌸",butterfly:"🦋",cherry:"🍒",crown:"👑",gem:"💎",
       cloud:"☁",moon:"☾",catears:"🐱",paw:"🐾",perfume:"🧴",mirror:"🪞"};
-    var slots=[[W-118,214],[118,214],[W-118,H-176],[118,H-176]],slotI=0;
-    decorIds.forEach(function(id,di){
-      if(id==="lace"){ctx.fillStyle="rgba(255,255,255,.95)";
-        for(var x=24;x<W;x+=44){ctx.beginPath();ctx.arc(x,0,21,0,Math.PI);ctx.fill();
-          ctx.beginPath();ctx.arc(x,H,21,Math.PI,2*Math.PI);ctx.fill();}
-        return;}
-      if(id==="sparkle"){ctx.fillStyle=c.accentHex;ctx.globalAlpha=.8;
-        [[90,210,44],[950,150,34],[830,400,50],[150,960,36],[990,900,44],[630,110,28],[370,1180,34],[910,1180,28]]
-        .forEach(function(pt){ctx.font=pt[2]+"px "+F;ctx.fillText("✦",pt[0],pt[1]);});
+    decorEntries.forEach(function(entry,di){
+      var id=entry.i;
+      var pos=[entry.x/100*W,entry.y/100*H];
+      if(id==="lace"){ctx.save();ctx.translate(pos[0],pos[1]);
+        ctx.fillStyle="rgba(255,255,255,.95)";
+        for(var x=-70;x<=70;x+=36){ctx.beginPath();ctx.arc(x,-24,19,0,Math.PI);ctx.fill();
+          ctx.beginPath();ctx.arc(x,24,19,Math.PI,2*Math.PI);ctx.fill();}
+        ctx.restore();return;}
+      if(id==="sparkle"){ctx.fillStyle=c.accentHex;ctx.globalAlpha=.9;
+        ctx.font="92px "+F;ctx.textAlign="center";
+        ctx.fillText("✦",pos[0],pos[1]+34);ctx.textAlign="left";
         ctx.globalAlpha=1;return;}
-      if(id==="banner"){ctx.save();ctx.translate(W-40,120);ctx.rotate(.66);
-        ctx.fillStyle=c.accentHex;ctx.fillRect(-260,-34,520,68);
-        ctx.fillStyle="#fff";ctx.font="800 30px "+F;ctx.textAlign="center";
-        ctx.fillText("P R E T T Y P O R T",0,11);ctx.restore();ctx.textAlign="left";return;}
-      var pos=slots[slotI++%4];
+      if(id==="banner"){ctx.save();ctx.translate(pos[0],pos[1]);ctx.rotate(-.24);
+        ctx.fillStyle=c.accentHex;rr(ctx,-150,-32,300,64,10);ctx.fill();
+        ctx.fillStyle="#fff";ctx.font="800 27px "+F;ctx.textAlign="center";
+        ctx.fillText("PRETTYPORT",0,10);ctx.restore();ctx.textAlign="left";return;}
       if(id==="bow"){ctx.save();ctx.translate(pos[0],pos[1]-40);ctx.scale(.72,.72);
         ctx.fillStyle=c.accentHex;
         ctx.beginPath();ctx.ellipse(-62,0,66,40,-.5,0,2*Math.PI);ctx.fill();
@@ -2212,7 +2518,8 @@ function shareCard(){
     },"image/png");})
   .catch(function(){toast("Card image could not be made.");});}
 function renderProfile(){var p=state.profile;
-  if(!p){view.innerHTML='<h2>Profile</h2><p class="lead">Create your profile card so anyone can scan your QR code and see the makeup in your box. PrettyPort is for girls and boys — anyone who uses makeup. Only your name is required — then decorate your card your way.</p>'+
+  if(!p){view.innerHTML='<h2>Profile</h2>'+moreDetailsHTML('Create your card — only your name is required.',
+  'Anyone can scan your QR code and see the makeup in your box. PrettyPort is for girls and boys — anyone who uses makeup. Then decorate your card your way.')+
     accountHTML()+
     '<h3>Or just on this phone</h3>'+profileFormHTML({},true)+
     '<div style="margin-top:20px"><button class="btn pink block" onclick="PPapp.createProfile()">Create profile</button></div>'+
@@ -2220,7 +2527,8 @@ function renderProfile(){var p=state.profile;
     bindProfilePhoto();return;}
   var myItems=state.items.filter(function(i){return !i.example;});
   view.innerHTML='<h2>My profile card</h2>'+
-  '<p class="lead">Your shareable PrettyPort card. A friend scans the QR code on the card (PrettyPort → Profile → Scan) and sees your name and the '+myItems.length+' item(s) in your cosmetic box, with your card design.</p>'+
+  moreDetailsHTML('Your shareable card — friends scan the QR code to see your box.',
+    'A friend scans the QR code on the card (PrettyPort → Profile → Scan) and sees your name and the '+myItems.length+' item(s) in your cosmetic box, with your card design.')+
   accountHTML()+
   profileCardHTML(Object.assign({},p,{photo:p.photo||cloud.avatarUrl}),myItems,{qr:true})+
   '<div id="qrMsg" class="smallprint" style="text-align:center"></div>'+
@@ -2230,16 +2538,18 @@ function renderProfile(){var p=state.profile;
   '<div class="rowflex" style="margin-top:10px">'+
   '<button class="btn ghost" style="flex:1" onclick="PPapp.shareCard()">Share card</button>'+
   '<button class="btn ghost" style="flex:1" onclick="PPapp.editProfile()">Edit profile</button></div>'+
-  '<p class="smallprint" style="margin-top:14px">Your own uploaded product photos are not included in the QR code, to keep it scannable — catalogue products carry a tiny photo reference, and linked photos found online are included when the link is short, so the exact product photo still shows on their phone.</p>'+
+  moreDetailsHTML('QR code carries your card design and box list.',
+    'Your own uploaded product photos are not included in the QR code, to keep it scannable — catalogue products carry a tiny photo reference, and linked photos found online are included when the link is short, so the exact product photo still shows on their phone.')+
   '<label class="f" for="myCode">Or share this text code instead</label>'+
   '<textarea class="code" id="myCode" readonly></textarea>'+
   '<button class="btn ghost block" onclick="PPapp.copyCode()">Copy my code</button>'+
-  '<h3>My cosmetic box ('+myItems.length+')</h3>'+
-  (myItems.length?myItems.map(function(i){return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(i)||imgKey(i.img)?(i.photo?'<img class="thumb" src="'+esc(i.photo)+'" alt="" loading="lazy">':photoImgTag(i.img,"thumb","")):'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+' · '+esc(shelfGroupFor(i.type))+' shelf'+'</div></span></div>';}).join("")
+  '<h3>My cosmetic box ('+boxCounts(myItems).owned+' owned · '+boxCounts(myItems).interested+' interested)</h3>'+
+  (myItems.length?myItems.map(function(i){return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(i)||imgKey(i.img)?(i.photo?'<img class="thumb'+(isInterested(i)?" interested":"")+'" src="'+esc(i.photo)+'" alt="" loading="lazy">':photoImgTag(i.img,"thumb"+(isInterested(i)?" interested":""),"")):'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+' · '+(isInterested(i)?'Interested — not owned yet':esc(shelfGroupFor(i.type))+' shelf')+'</div></span></div>';}).join("")
     :'<div class="empty">Your box is empty. Add items on the Box page and they will appear on your card and in your QR code.</div>')+
   scanSectionHTML()+friendsHTML()+backupHTML()+updateHTML()+versionFooter();
   drawQR();}
-function updateHTML(){return '<h3>App updates</h3><p class="smallprint">PrettyPort checks for a new version by itself when you open it. If a friend says there is an update and you cannot see it yet, tap this button — it fetches the newest version and restarts the app. Your box, posts and profile stay saved on this phone.</p>'+
+function updateHTML(){return '<h3>App updates</h3>'+moreDetailsHTML('PrettyPort updates itself when you open it.',
+  'If a friend says there is an update and you cannot see it yet, tap this button — it fetches the newest version and restarts the app. Your box, posts and profile stay saved on this phone.')+
  '<button class="btn ghost block" onclick="PPapp.checkUpdates()">Check for updates</button>';}
 function checkUpdates(){save();toast("Checking for updates…");
   if(!("serviceWorker" in navigator)){location.reload();return;}
@@ -2293,9 +2603,8 @@ function saveProfile(){var name=document.getElementById("pfName").value.trim();
   save();cloudSyncProfile();cloudUploadAvatar();
   closeSheet();render();toast("Profile saved.");}
 function scanSectionHTML(){return '<h3>Scan a friend’s QR code</h3>'+
- '<p class="smallprint">Scan a friend’s PrettyPort QR code to see the makeup in their box. '+
- 'When you tap “Start camera”, your phone will ask for camera permission. On iPhone that prompt shows the website address '+
- '(it will say <b>ivanngai627.github.io</b> until PrettyPort has its own domain) — that is this app asking, and the camera is only used to read the QR code.</p>'+
+ moreDetailsHTML('Scan a friend’s QR code to see their box.',
+ 'When you tap “Start camera”, your phone will ask for camera permission. On iPhone that prompt shows the website address (it will say ivanngai627.github.io until PrettyPort has its own domain) — that is this app asking, and the camera is only used to read the QR code.')+
  '<button class="btn block" onclick="PPapp.startScan()">Start camera to scan</button>'+
  '<video class="scan" id="scanVideo" playsinline muted aria-label="Camera view for scanning a QR code"></video>'+
  '<div id="scanMsg" class="smallprint" style="margin-top:8px"></div>'+
@@ -2306,9 +2615,9 @@ function scanSectionHTML(){return '<h3>Scan a friend’s QR code</h3>'+
 function showScanned(data){ui.scanned=data;var box=document.getElementById("scannedBox");
   if(!box)return;
   box.innerHTML=profileCardHTML(data,data.items,{})+
-  '<div class="card"><h3 style="margin-top:0">Their cosmetic box ('+data.items.length+')</h3>'+
+  '<div class="card"><h3 style="margin-top:0">Their cosmetic box ('+boxCounts(data.items).owned+' owned · '+boxCounts(data.items).interested+' interested)</h3>'+
   (data.items.length?data.items.map(function(i){
-     return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(i)||imgKey(i.img)?(i.photo?'<img class="thumb" src="'+esc(i.photo)+'" alt="" loading="lazy">':photoImgTag(i.img,"thumb","")):'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+'</div></span></div>';}).join("")
+     return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(i)||imgKey(i.img)?(i.photo?'<img class="thumb'+(isInterested(i)?" interested":"")+'" src="'+esc(i.photo)+'" alt="" loading="lazy">':photoImgTag(i.img,"thumb"+(isInterested(i)?" interested":""),"")):'<span class="dot" style="background:'+(TYPE_COLORS[i.type]||"#c9a0b4")+'">'+esc((i.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(i.name||i.type)+'</span><div class="ps">'+esc([i.brand,i.type,i.shade].filter(Boolean).join(" · "))+(isInterested(i)?' · Interested — not owned yet':'')+'</div></span></div>';}).join("")
     :'<div class="empty">Their box is empty.</div>')+
   '<div style="margin-top:14px"><button class="btn pink block" onclick="PPapp.saveFriend()">Save as friend</button></div></div>';
   box.scrollIntoView({behavior:"smooth"});}
@@ -2324,15 +2633,16 @@ function friendsHTML(){if(!state.friends.length)return "";
    return '<div class="rowflex" style="border-bottom:1px solid var(--line)"><button class="friendrow" style="flex:1;border:0" onclick="PPapp.viewFriend('+i+')">'+
    '<span class="avatar">'+esc((f.name||"?").slice(0,1))+'</span><span><b>'+esc(f.name)+'</b>'+
    (f.username?'<div class="sub">@'+esc(f.username.replace(/^@/,""))+'</div>':"")+
-   '<div class="sub">'+f.items.length+' item(s) in their box — tap to view</div></span></button>'+
+   '<div class="sub">'+boxCounts(f.items).owned+' owned · '+boxCounts(f.items).interested+' interested — tap to view</div></span></button>'+
    '<button class="removerow" onclick="PPapp.deleteFriend('+i+')">Remove</button></div>';}).join("");}
 function viewFriend(i){var f=state.friends[i];if(!f)return;
   openSheet(profileCardHTML(f,f.items,{})+
-  '<h3>Their cosmetic box ('+f.items.length+')</h3>'+
-  (f.items.length?f.items.map(function(it){return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(it)||imgKey(it.img)?(it.photo?'<img class="thumb" src="'+esc(itemPhotoSrc(it))+'" alt="" loading="lazy">':photoImgTag(it.img,"thumb","")):'<span class="dot" style="background:'+(TYPE_COLORS[it.type]||"#c9a0b4")+'">'+esc((it.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(it.name||it.type)+'</span><div class="ps">'+esc([it.brand,it.type,it.shade].filter(Boolean).join(" · "))+'</div></span></div>';}).join("")
+  '<h3>Their cosmetic box ('+boxCounts(f.items).owned+' owned · '+boxCounts(f.items).interested+' interested)</h3>'+
+  (f.items.length?f.items.map(function(it){return '<div class="prodrow" style="cursor:default">'+(itemPhotoSrc(it)||imgKey(it.img)?(it.photo?'<img class="thumb'+(isInterested(it)?" interested":"")+'" src="'+esc(itemPhotoSrc(it))+'" alt="" loading="lazy">':photoImgTag(it.img,"thumb"+(isInterested(it)?" interested":""),"")):'<span class="dot" style="background:'+(TYPE_COLORS[it.type]||"#c9a0b4")+'">'+esc((it.type||"?").slice(0,2).toUpperCase())+'</span>')+'<span><span class="pt">'+esc(it.name||it.type)+'</span><div class="ps">'+esc([it.brand,it.type,it.shade].filter(Boolean).join(" · "))+(isInterested(it)?' · Interested — not owned yet':'')+'</div></span></div>';}).join("")
    :'<div class="empty">Their box is empty.</div>'));}
 function deleteFriend(i){state.friends.splice(i,1);save();render();toast("Friend removed.");}
-function backupHTML(){return '<h3>Backup</h3><p class="smallprint">Export saves your profile, box, posts and friends as one file. Import brings it back on a new phone or after reinstalling.</p>'+
+function backupHTML(){return '<h3>Backup</h3>'+moreDetailsHTML('Export one file; import it on a new phone.',
+  'Export saves your profile, box, posts and friends as one file. Import brings it back on a new phone or after reinstalling.')+
  '<div class="rowflex"><button class="btn ghost" style="flex:1" onclick="PPapp.exportBackup()">Export backup</button>'+
  '<button class="btn ghost" style="flex:1" onclick="PPapp.importClick()">Import backup</button></div>'+
  '<input class="hidden" type="file" id="importFile" accept=".json,application/json" aria-label="Choose a PrettyPort backup file">';}
@@ -2567,7 +2877,7 @@ function cloudItemPayload(i,sortOrder){
     product_key:imgKey(i.img)||null,
     brand:(i.brand||"").slice(0,120),name:(i.name||i.type||"Item").slice(0,200),
     type:(i.type||"").slice(0,80),shade:(i.shade||"").slice(0,120),
-    note:(i.note||"").slice(0,500),
+    note:encodeCloudNote(i),
     custom_photo_path:i.cloudPhotoPath||null,
     sort_order:sortOrder||0,updated_at:new Date().toISOString()};}
 function cloudUploadItemPhoto(i){
@@ -2598,6 +2908,7 @@ function cloudSyncItem(i,opts){
   if(!cloudSignedIn()||!i||i.example)
     return Promise.resolve({ok:true,skipped:true});
   var sortOrder=state.items.filter(function(x){return !x.example;}).indexOf(i);
+  var payloadAt=new Date().toISOString();
   var wasNew=!i.cloudId;
   var rowJob;
   if(i.cloudId){
@@ -2611,6 +2922,7 @@ function cloudSyncItem(i,opts){
         i.cloudId=rows[0].id;save();});
   }
   return rowJob.then(function(){
+    i.cloudUpdatedAt=payloadAt;save();
     return cloudUploadItemPhoto(i).then(function(){
       save();
       return {ok:true,rowSaved:true,wasNew:wasNew,photoPending:!!i.photoPending};
@@ -2646,17 +2958,35 @@ function cloudPullBox(){
         return i.example||!i.cloudId||byId[i.cloudId];});
     }
     state.items.forEach(function(i){
-      if(i.example||i.cloudId)return;
+      if(i.example)return;
+      if(i.cloudId){
+        var row=byId[i.cloudId];
+        /* Another phone changed it (e.g. I bought it): apply the newer row.
+           Local unsynced edits have a newer cloudUpdatedAt after their own
+           sync attempt, so they are not reverted by an older cloud row. */
+        if(row&&row.updated_at&&(!i.cloudUpdatedAt||row.updated_at>i.cloudUpdatedAt)){
+          var dec=decodeCloudNote(row.note||"");
+          i.brand=row.brand||i.brand;i.type=row.type||i.type;
+          i.name=row.name||i.name;i.shade=row.shade||"";
+          i.note=dec.note;i.status=dec.status;
+          if(row.product_key)i.img=imgKey(row.product_key);
+          i.cloudPhotoPath=row.custom_photo_path||i.cloudPhotoPath||"";
+          i.cloudUpdatedAt=row.updated_at;
+        }
+        return;}
       var r=byKey[itemDedupeKey(i)];
-      if(r){i.cloudId=r.id;i.cloudPhotoPath=r.custom_photo_path||i.cloudPhotoPath||"";}
+      if(r){i.cloudId=r.id;i.cloudPhotoPath=r.custom_photo_path||i.cloudPhotoPath||"";
+        i.cloudUpdatedAt=r.updated_at||i.cloudUpdatedAt||"";}
     });
     var localCloudIds={};
     state.items.forEach(function(i){if(i.cloudId)localCloudIds[i.cloudId]=1;});
     var jobs=[];
     rows.forEach(function(r){
       if(localCloudIds[r.id])return;
+      var dec=decodeCloudNote(r.note||"");
       var item={id:uid(),owner:"main",cloudId:r.id,brand:r.brand||"",
-        type:r.type||"",name:r.name||"",shade:r.shade||"",note:r.note||"",
+        type:r.type||"",name:r.name||"",shade:r.shade||"",note:dec.note,
+        status:dec.status,cloudUpdatedAt:r.updated_at||"",
         photo:"",img:imgKey(r.product_key||""),
         cloudPhotoPath:r.custom_photo_path||"",example:false};
       state.items.push(item);
@@ -3028,8 +3358,9 @@ function cloudViewFriend(otherId){
   sbFetch("/rest/v1/box_items?user_id=eq."+otherId+"&select=*&order=sort_order.asc")
     .then(function(rows){
       rows=rows||[];
-      var items=rows.map(function(r){return {brand:r.brand||"",type:r.type||"",
-        name:r.name||"",shade:r.shade||"",note:r.note||"",photo:"",
+      var items=rows.map(function(r){var dec=decodeCloudNote(r.note||"");
+        return {brand:r.brand||"",type:r.type||"",
+        name:r.name||"",shade:r.shade||"",note:dec.note,status:dec.status,photo:"",
         img:imgKey(r.product_key||""),cloudPhotoPath:r.custom_photo_path||""};});
       var person=prof?{name:prof.display_name||"Friend",
         username:prof.username||"",bio:prof.bio||"",photo:"",
@@ -3044,15 +3375,15 @@ function cloudViewFriend(otherId){
         return Promise.resolve();});
       return Promise.all(signJobs).then(function(){
       openSheet(profileCardHTML(person,items,{})+
-        '<h3>Their cosmetic box ('+items.length+')</h3>'+
+        '<h3>Their cosmetic box ('+boxCounts(items).owned+' owned · '+boxCounts(items).interested+' interested)</h3>'+
         (items.length?items.map(function(it){
           return '<div class="prodrow" style="cursor:default">'+
-          (it.photo?'<img class="thumb" src="'+esc(it.photo)+'" alt="" loading="lazy">':
-           imgKey(it.img)?photoImgTag(it.img,"thumb",""):
+          (it.photo?'<img class="thumb'+(isInterested(it)?" interested":"")+'" src="'+esc(it.photo)+'" alt="" loading="lazy">':
+           imgKey(it.img)?photoImgTag(it.img,"thumb"+(isInterested(it)?" interested":""),""):
             '<span class="dot" style="background:'+(TYPE_COLORS[it.type]||"#c9a0b4")+'">'+
             esc((it.type||"?").slice(0,2).toUpperCase())+'</span>')+
           '<span><span class="pt">'+esc(it.name||it.type)+'</span><div class="ps">'+
-          esc([it.brand,it.type,it.shade].filter(Boolean).join(" · "))+'</div></span></div>';}).join("")
+          esc([it.brand,it.type,it.shade].filter(Boolean).join(" · "))+(isInterested(it)?' · Interested — not owned yet':'')+'</div></span></div>';}).join("")
         :'<div class="empty">'+(shareOff?
           "Their box is private right now. Ask them to turn on “Share my box” in Profile.":
           "Their box is empty.")+'</div>'));
@@ -3273,10 +3604,8 @@ function accountHTML(){
   if(!cloudSignedIn()){
     var p=state.profile||{};
     return '<div class="card"><h3 style="margin-top:0">PrettyPort account</h3>'+
-    '<p class="smallprint">Optional. An account syncs your box and card across phones, '+
-    'lets friends find you by username, and opens the shared feed. '+
-    'No account? Everything still works on this phone, and QR sharing is unchanged. '+
-    'Only your name is required.</p>'+
+    moreDetailsHTML('Optional — sync across phones and find friends. Only your name is required.',
+    'An account syncs your box and card across phones, lets friends find you by username, and opens the shared feed. No account? Everything still works on this phone, and QR sharing is unchanged.')+
     (cloud.msg?'<p class="smallprint" style="color:var(--pink);font-weight:650">'+esc(cloud.msg)+'</p>':"")+
     '<label class="f" for="authName">Name</label>'+
     '<input type="text" id="authName" placeholder="e.g. Mei" value="'+esc(p.name||"")+'" autocomplete="name">'+
@@ -3301,10 +3630,8 @@ function accountHTML(){
   var needsMerge=state.cloud.mergedFor!==cloudUid()&&!cloud.mergeSnoozed&&
     (localCount>0||!!state.profile);
   return '<div class="card"><h3 style="margin-top:0">Your account</h3>'+
-  '<p class="smallprint">Logged in as <b>'+esc(cloudEmail())+'</b>'+
-  (cloud.profile&&cloud.profile.username?
-    ' · @'+esc(cloud.profile.username):"")+
-  '. Your box and card sync to this account; the copy on this phone stays too.</p>'+
+  moreDetailsHTML('Logged in as '+esc(cloudEmail())+(cloud.profile&&cloud.profile.username?' · @'+esc(cloud.profile.username):"")+'.',
+  'Your box and card sync to this account; the copy on this phone stays too. Sharing is off unless you turn it on below.')+
   (cloud.msg?'<p class="smallprint" style="color:var(--pink);font-weight:650">'+esc(cloud.msg)+'</p>':"")+
   (needsMerge?
     '<div class="card" style="margin:12px 0"><b>Upload what is on this phone?</b>'+
@@ -3321,9 +3648,8 @@ function accountHTML(){
     "Friends (and anyone with your card link) can see the products in your box. Off = only you.",
     state.cloud.shareBox)+
   '<div style="margin-top:16px"><b>Photo space</b>'+
-  '<div class="smallprint">'+formatBytes(used)+" of "+formatBytes(cloud.quota)+
-  ' used for your uploaded photos (avatar, feed, own product photos). '+
-  'Catalogue product photos are shared by everyone and do not use your space.</div>'+
+  moreDetailsHTML(formatBytes(used)+" of "+formatBytes(cloud.quota)+' used for your uploaded photos.',
+  'Avatar, feed and your own product photos count. Catalogue product photos and My-makeup stickers are shared by everyone and do not use your space.')+
   '<div class="meter" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Photo space used">'+
   '<div class="meterbar" style="width:'+pct+'%"></div></div></div>'+
   '<div class="rowflex" style="margin-top:14px">'+
@@ -3345,8 +3671,8 @@ function cloudFriendsHTML(){
   function userOf(e){
     return e.profile&&e.profile.username?"@"+e.profile.username:"";}
   var html='<h3>Friends in the app</h3>'+
-  '<p class="smallprint">Find a friend by their exact username. They need “Share my profile card” on to be findable. '+
-  'QR-code friends below still work without accounts.</p>'+
+  moreDetailsHTML('Find a friend by exact username.',
+  'They need “Share my profile card” on to be findable. QR-code friends below still work without accounts.')+
   '<label class="f" for="friendSearch">Friend’s username</label>'+
   '<div class="rowflex"><input type="text" id="friendSearch" placeholder="e.g. mei.makeup" style="flex:1">'+
   '<button class="btn" '+(cloud.busy?"disabled":"")+
@@ -3532,12 +3858,14 @@ function settingsSheetHTML(){
   var modes=[["light","Light"],["dark","Dark"],["system","System"]];
   return '<h3>Settings</h3>'+
   '<div class="decorlabel" style="margin-top:6px">Appearance</div>'+
-  '<p class="smallprint">Light is the classic white PrettyPort look. Dark is easy on the eyes at night — your shelves, dictionary, feed, brands, colours and profile card all follow. System follows your phone.</p>'+
+  moreDetailsHTML('Light, Dark, or follow your phone.',
+  'Light is the classic white PrettyPort look. Dark is easy on the eyes at night — your shelves, dictionary, feed, brands, colours and profile card all follow. System follows your phone.')+
   '<div class="seg" role="group" aria-label="Appearance mode">'+
   modes.map(function(m){return '<button class="'+(appearance.mode===m[0]?"on":"")+'" aria-pressed="'+(appearance.mode===m[0])+
     '" onclick="PPapp.setAppearanceMode(\''+m[0]+'\')">'+m[1]+'</button>';}).join("")+'</div>'+
   '<div class="decorlabel">App background</div>'+
-  '<p class="smallprint">A soft tint behind everything. In dark mode the same tint becomes a deep version. Your profile card keeps its own colours.</p>'+
+  moreDetailsHTML('A soft tint behind everything.',
+  'In dark mode the same tint becomes a deep version. Your profile card keeps its own colours.')+
   '<div class="decorgrid" style="grid-template-columns:repeat(3,1fr)">'+
   APP_BACKGROUNDS.map(function(b){
     return '<button class="decoropt'+(appearance.bg===b.id?" on":"")+'" aria-pressed="'+(appearance.bg===b.id)+
@@ -3547,7 +3875,8 @@ function settingsSheetHTML(){
   '<input type="checkbox" class="switch" '+(openingAnimationOn()?"checked ":"")+
   'onchange="PPapp.setOpeningAnimation(this.checked)" aria-label="Opening animation"></label>'+
   '<div class="decorlabel">Tutorial</div>'+
-  '<p class="smallprint">The quick tour of your box, dictionary, feed, friends and profile card.</p>'+
+  moreDetailsHTML('Box, dictionary, feed, friends and profile card — under a minute.',
+  'The quick tour you saw on first login. Replay it any time; nothing changes.')+
   '<button class="btn ghost block" onclick="PPapp.openTutorial(true)">Replay tutorial</button>'+
   updateHTML()+backupHTML()+
   '<p class="smallprint" style="margin-top:16px">'+PP_VERSION+' · '+
@@ -3560,12 +3889,12 @@ function refreshSettings(){var top=sheet.scrollTop;
 function setAppearanceMode(mode){appearance.mode=mode;applyAppearance();refreshSettings();}
 function setAppearanceBg(bg){appearance.bg=bg;applyAppearance();refreshSettings();}
 window.PPapp={go:go,closeSheet:closeSheet,addItemForm:addItemForm,manualAddForm:manualAddForm,pickBrandStep:pickBrandStep,pickBrand:pickBrand,pickTypeStep:pickTypeStep,pickType:pickType,pickProductStep:pickProductStep,pickProduct:pickProduct,pickShadeChoice:pickShadeChoice,confirmPick:confirmPick,saveItem:saveItem,
- itemDetail:itemDetail,deleteItem:deleteItem,clearEx:clearEx,pickerOther:pickerOther,dictCat:dictCat,openDictExample:openDictExample,brandCountry:brandCountry,
+ itemDetail:itemDetail,toggleItemStatus:toggleItemStatus,editItemForm:editItemForm,saveItemEdit:saveItemEdit,deleteItem:deleteItem,clearEx:clearEx,pickerOther:pickerOther,dictCat:dictCat,openDictExample:openDictExample,brandCountry:brandCountry,
  openBrand:openBrand,backBrands:backBrands,openProduct:openProduct,pickShade:pickShade,addThisToBox:addThisToBox,
- colourDetail:colourDetail,composeForm:composeForm,addOthersRow:addOthersRow,savePost:savePost,
+ colourDetail:colourDetail,colourFull:colourFull,closeColourFull:closeColourFull,toggleMore:toggleMore,composeForm:composeForm,addOthersRow:addOthersRow,savePost:savePost,
  deletePost:deletePost,sharePost:sharePost,copyShare:copyShare,createProfile:createProfile,
  editProfile:editProfile,saveProfile:saveProfile,copyCode:copyCode,startScan:startScan,pasteScan:pasteScan,
- saveFriend:saveFriend,viewFriend:viewFriend,openSettings:openSettings,setAppearanceMode:setAppearanceMode,setAppearanceBg:setAppearanceBg,setOpeningAnimation:setOpeningAnimation,openDecorate:openDecorate,setDecor:setDecor,toggleDecor:toggleDecor,doneDecorate:doneDecorate,downloadCard:downloadCard,shareCard:shareCard,deleteFriend:deleteFriend,exportBackup:exportBackup,importClick:importClick,checkUpdates:checkUpdates,
+ saveFriend:saveFriend,viewFriend:viewFriend,openSettings:openSettings,setAppearanceMode:setAppearanceMode,setAppearanceBg:setAppearanceBg,setOpeningAnimation:setOpeningAnimation,openDecorate:openDecorate,setDecor:setDecor,toggleDecor:toggleDecor,removeDecor:removeDecor,toggleDecorMakeup:toggleDecorMakeup,decorMakeupBrand:decorMakeupBrand,decorMakeupSearch:decorMakeupSearch,addDecorProduct:addDecorProduct,doneDecorate:doneDecorate,downloadCard:downloadCard,shareCard:shareCard,deleteFriend:deleteFriend,exportBackup:exportBackup,importClick:importClick,checkUpdates:checkUpdates,
  pickSuggestion:pickSuggestion,
  findPhotoForm:findPhotoForm,startFresh:startFresh,
  cloudSignUp:cloudSignUp,cloudLogIn:cloudLogIn,cloudLogOut:cloudLogOut,
@@ -3604,7 +3933,7 @@ if(window.__prettyportSplashReady){
   if(document.querySelector(".sheetbg.open"))return true;
   if(document.querySelector("#prettyport-splash.splash-on"))return true;
   if(!t||!t.closest)return true;
-  return !!t.closest("input,textarea,select,[contenteditable],.tabs,#prettyport-splash,.sheetbg");}
+  return !!t.closest("input,textarea,select,[contenteditable],.tabs,#prettyport-splash,.sheetbg,.pc-sticker.draggable,.colour-full");}
  function refresh(){
   if(refreshing)return;refreshing=true;
   el.classList.add("ptr-anim","ptr-refreshing");el.classList.remove("ptr-ready");
